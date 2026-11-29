@@ -522,6 +522,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "window-film/retail-window-film-ipswich",
     "architectural-wrap-student-accommodation-ipswich",
     "architectural-wrap-care-homes-ipswich",
+    "window-film/gym-window-film-peterborough",
+    "subcontract-window-film-installation-peterborough",
+    "window-film/retail-window-film-peterborough",
+    "architectural-wrap-student-accommodation-peterborough",
   ];
 
   const furnitureLocations = siteConfig.areas.map((city) =>
