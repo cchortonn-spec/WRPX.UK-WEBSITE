@@ -409,6 +409,7 @@ export default function GymWindowFilmPage() {
               { href: "/window-film/gym-window-film-walsall/", label: "Walsall" },
               { href: "/window-film/gym-window-film-ipswich/", label: "Ipswich" },
               { href: "/window-film/gym-window-film-peterborough/", label: "Peterborough" },
+              { href: "/window-film/gym-window-film-cambridge/", label: "Cambridge" },
             ].map(({ href, label }) => (
               <Link key={href} href={href} className="card-float p-3 hover:border-accent/40 transition-colors">
                 <p className="text-sm font-medium text-foreground">{label}</p>
