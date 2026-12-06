@@ -9,7 +9,7 @@ import { VercelAnalytics } from "@/components/VercelAnalytics";
 import { getLocalBusinessSchema } from "@/lib/schema";
 import { googleReviews } from "@/lib/google-reviews";
 
-const GA_MEASUREMENT_ID = "G-4D32FG8MK0";
+const GA_MEASUREMENT_ID = "G-4D32FGBMK0";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
