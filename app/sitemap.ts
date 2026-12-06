@@ -526,6 +526,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "subcontract-window-film-installation-peterborough",
     "window-film/retail-window-film-peterborough",
     "architectural-wrap-student-accommodation-peterborough",
+    "window-film/gym-window-film-cambridge",
+    "subcontract-window-film-installation-cambridge",
+    "window-film/retail-window-film-cambridge",
+    "architectural-wrap-student-accommodation-cambridge",
+    "architectural-wrap-care-homes-cambridge",
   ];
 
   const furnitureLocations = siteConfig.areas.map((city) =>

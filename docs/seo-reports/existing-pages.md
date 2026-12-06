@@ -1458,3 +1458,32 @@ _Last updated by automation run on 2026-11-15_
 - `/subcontract-window-film-installation/` — Ipswich link added (now 26 cities)
 
 _Last updated by automation run on 2026-11-22_
+
+## Run 117 additions (2026-11-29)
+| Slug | Title / Purpose |
+|---|---|
+| `/window-film/gym-window-film-peterborough/` | Gym window film Peterborough — PE postcodes; Peterborough Arena PE2; Queensgate Shopping Centre PE1; Bretton Centre PE3; Building Regulations manifestation (England); ~1h40m via A1(M); 30th gym WF city; FIRST Peterborough gym WF page; Pillar 1 |
+| `/window-film/retail-window-film-peterborough/` | Retail window film Peterborough — PE postcodes; Queensgate PE1; Bretton Centre PE3; Serpentine Green PE7; Rivergate PE1; Building Regulations manifestation (England); ~1h40m via A1(M); 40th retail WF city; FIRST Peterborough retail WF page; Pillar 1/3 |
+| `/subcontract-window-film-installation-peterborough/` | Subcontract window film Peterborough — PE postcodes; Queensgate PE1; Bretton Centre PE3; Peterborough Arena PE2; ARU Peterborough PE1; Building Regulations manifestation (England); ~1h40m via A1(M); 27th B2B WF city; FIRST Peterborough B2B WF page; Pillar 2 |
+| `/architectural-wrap-student-accommodation-peterborough/` | Student accommodation vinyl wrap Peterborough — PE postcodes; Anglia Ruskin University Peterborough campus PE1 (opened 2022); student HMO zones PE1–PE4; ~1h40m via A1(M); 40th PBSA city; FIRST Peterborough PBSA wrap page; Pillar 4 |
+
+**Hub maintenance (Run 117):**
+- `/window-film/gym-window-film/` — Peterborough link added (now 30 cities)
+- `/subcontract-window-film-installation/` — Peterborough link added (now 27 cities)
+
+_Last updated by automation run on 2026-11-29_
+
+## Run 118 additions (2026-12-06)
+| Slug | Title / Purpose |
+|---|---|
+| `/window-film/gym-window-film-cambridge/` | Gym window film Cambridge — CB postcodes; Cambridge Leisure Centre CB1; Kelsey Kerridge Sports Centre CB2; Grand Arcade CB2; Grafton Centre CB1; Cambridge Science Park CB4; Building Regulations manifestation (England); ~1h45m via A1(M)/A14; 31st gym WF city; FIRST Cambridge gym WF page; Pillar 1 |
+| `/window-film/retail-window-film-cambridge/` | Retail window film Cambridge — CB postcodes; Grand Arcade CB2; Lion Yard CB2; Grafton Centre CB1; Beehive Centre CB1; Building Regulations manifestation (England); ~1h45m via A1(M)/A14; 41st retail WF city; FIRST Cambridge retail WF page; Pillar 1/3 |
+| `/subcontract-window-film-installation-cambridge/` | Subcontract window film Cambridge — CB postcodes; Grand Arcade CB2; Grafton Centre CB1; Cambridge Science Park CB4; Cambridge Research Park CB25; Building Regulations manifestation (England); ~1h45m via A1(M)/A14; 28th B2B WF city; FIRST Cambridge B2B WF page; Pillar 2 |
+| `/architectural-wrap-student-accommodation-cambridge/` | Student accommodation vinyl wrap Cambridge — CB postcodes; University of Cambridge (24,000+ students across 31 colleges); Anglia Ruskin University Cambridge CB1; Newnham CB3; Hills Road CB2; Mill Road CB1; ~1h45m via A1(M)/A14; 41st PBSA city; FIRST Cambridge PBSA wrap page; Pillar 4 |
+| `/architectural-wrap-care-homes-cambridge/` | Care home vinyl wrapping Cambridge — CB postcodes; CQC (England); Cambridge Biomedical Campus CB2; Addenbrooke's Hospital CB2 cluster; Newnham CB3; Cherry Hinton CB1; Milton CB4; Trumpington CB2; ~1h45m via A1(M)/A14; 41st care homes city; FIRST Cambridge care homes wrap page; Pillar 4 |
+
+**Hub maintenance (Run 118):**
+- `/window-film/gym-window-film/` — Cambridge link added (now 31 cities)
+- `/subcontract-window-film-installation/` — Cambridge link added (now 28 cities)
+
+_Last updated by automation run on 2026-12-06_
