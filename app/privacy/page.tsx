@@ -24,7 +24,7 @@ export default function PrivacyPage() {
               When you contact us (via the form, phone or email), we use your details only to respond to your enquiry and, if you go ahead, to deliver and guarantee your kitchen wrapping job. We keep contact and job records only as long as needed for that purpose and for our legal obligations.
             </p>
             <p>
-              We do not use cookies for tracking or advertising. Our site may use essential cookies for basic operation only.
+              Our site uses essential cookies so basic features work. With your consent, we also use Google Analytics cookies to understand how people use the website (for example which pages are visited). You can Accept or Reject analytics cookies in the banner on the site. We do not use cookies for advertising, and we do not sell your data.
             </p>
             <p>
               For a full privacy policy or to ask about your data, please contact us at{" "}

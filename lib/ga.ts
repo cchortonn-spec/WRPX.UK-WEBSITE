@@ -1,11 +1,15 @@
 // Small helper for sending events to Google Analytics (GA4).
-// The Google tag itself is loaded once in app/layout.tsx.
+// The Google tag itself is loaded by components/GoogleAnalytics.tsx after cookie consent.
 
 import { isOwnerBrowser } from "@/lib/track-client";
+
+/** WRPX Google Analytics 4 measurement ID (property: WRPX). */
+export const GA_MEASUREMENT_ID = "G-4D32FGBMK0";
 
 declare global {
   interface Window {
     gtag?: (...args: unknown[]) => void;
+    dataLayer?: unknown[];
   }
 }
 
