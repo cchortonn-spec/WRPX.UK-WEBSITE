@@ -357,9 +357,9 @@ export default function RetailWindowFilmLiverpoolPage() {
               <h3 className="font-semibold text-foreground">Hotel window film</h3>
               <p className="mt-2 text-sm text-muted">Frosted privacy film and solar-control glazing for Liverpool and Merseyside hotels — bedroom and public area glazing.</p>
             </Link>
-            <Link href="/architectural-wrap-retail-liverpool/" className="card-float p-5 hover:border-accent/60 transition-colors">
-              <h3 className="font-semibold text-foreground">Architectural wrap for retail Liverpool</h3>
-              <p className="mt-2 text-sm text-muted">Vinyl wrapping for Liverpool retail interiors — shopfit surfaces, counters, display units and fixtures.</p>
+            <Link href="/architectural-wrap-retail/" className="card-float p-5 hover:border-accent/60 transition-colors">
+              <h3 className="font-semibold text-foreground">Architectural wrap for retail</h3>
+              <p className="mt-2 text-sm text-muted">Vinyl wrapping for retail interiors — shopfit surfaces, counters, display units and fixtures.</p>
             </Link>
           </div>
         </div>

@@ -386,9 +386,9 @@ export default function SubcontractWindowFilmBristolPage() {
               <p className="font-medium text-foreground text-sm">Retail Window Film Bristol</p>
               <p className="mt-1 text-xs text-muted">Retail window film across Bristol and the South West</p>
             </Link>
-            <Link href="/subcontract-vinyl-installer-bristol/" className="card-float p-4 hover:border-accent/40 transition-colors">
-              <p className="font-medium text-foreground text-sm">Subcontract Vinyl Installer Bristol</p>
-              <p className="mt-1 text-xs text-muted">White-label vinyl and graphics installation in Bristol</p>
+            <Link href="/subcontract-vinyl-installation-yorkshire/" className="card-float p-4 hover:border-accent/40 transition-colors">
+              <p className="font-medium text-foreground text-sm">Subcontract Vinyl Installation</p>
+              <p className="mt-1 text-xs text-muted">White-label vinyl and graphics installation services</p>
             </Link>
             <Link href="/contact/" className="card-float p-4 hover:border-accent/40 transition-colors">
               <p className="font-medium text-foreground text-sm">Request a Quote</p>

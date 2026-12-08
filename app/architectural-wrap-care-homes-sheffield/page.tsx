@@ -271,7 +271,7 @@ export default function CareHomeWrapSheffieldPage() {
               <h3 className="font-semibold text-foreground">Hotel vinyl wrapping Sheffield</h3>
               <p className="mt-2 text-sm text-muted">Architectural wrap for Sheffield hotels — similar applications to care homes but for hospitality environments.</p>
             </Link>
-            <Link href="/commercial/" className="card-float p-5 hover:border-accent/60 transition-colors">
+            <Link href="/commercial-installation/" className="card-float p-5 hover:border-accent/60 transition-colors">
               <h3 className="font-semibold text-foreground">Commercial vinyl installation Sheffield</h3>
               <p className="mt-2 text-sm text-muted">Full commercial graphics and vinyl installation services across Sheffield and South Yorkshire.</p>
             </Link>
