@@ -3,8 +3,13 @@
 
 import { isOwnerBrowser } from "@/lib/track-client";
 
-/** WRPX Google Analytics 4 measurement ID (property: WRPX). */
-export const GA_MEASUREMENT_ID = "G-4D32FGBMK0";
+/**
+ * WRPX Google Tag ID.
+ * Google combined both properties under this tag, so loading G-XK2PXVX5XM
+ * sends visits to both WRPX.UK-WEBSITE (G-XK2PXVX5XM) and WRPX (G-4D32FG8MK0).
+ */
+export const GA_MEASUREMENT_ID = "G-XK2PXVX5XM";
+export const GA_LINKED_DESTINATION_IDS = ["G-XK2PXVX5XM", "G-4D32FG8MK0"] as const;
 
 declare global {
   interface Window {

@@ -6,7 +6,7 @@ import {
   COOKIE_CONSENT_EVENT,
   hasAnalyticsConsent,
 } from "@/lib/cookie-consent";
-import { GA_MEASUREMENT_ID } from "@/lib/ga";
+import { GA_LINKED_DESTINATION_IDS, GA_MEASUREMENT_ID } from "@/lib/ga";
 
 /**
  * Loads Google Analytics only after the visitor accepts cookies.
@@ -39,7 +39,11 @@ export function GoogleAnalytics() {
       <Script id="gtag-config" strategy="afterInteractive">
         {`
           window.dataLayer = window.dataLayer || [];
-          try { if (localStorage.getItem('wrpx_ignore') === '1') { window['ga-disable-${GA_MEASUREMENT_ID}'] = true; } } catch (e) {}
+          try {
+            if (localStorage.getItem('wrpx_ignore') === '1') {
+              ${GA_LINKED_DESTINATION_IDS.map((id) => `window['ga-disable-${id}'] = true;`).join(" ")}
+            }
+          } catch (e) {}
           function gtag(){dataLayer.push(arguments);}
           gtag('js', new Date());
           gtag('config', '${GA_MEASUREMENT_ID}');
