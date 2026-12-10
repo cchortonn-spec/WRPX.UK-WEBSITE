@@ -56,12 +56,17 @@ const YORK_OAK = "/images/oak-effect-worktop-wrap-york";
 const LEEDS_GREEN = "/images/forest-green-kitchen-wrap-leeds";
 const MANCHESTER_NAVY = "/images/navy-kitchen-wrap-manchester";
 const SHEFFIELD_MARBLE = "/images/marble-worktop-splashback-wrap-sheffield";
+const WALL_GRAPHICS_LIVERPOOL = "/images/wall-graphics-liverpool";
 
 /**
  * Newest jobs first. Each job lists its finished photos first, then before / during.
  * Waverley is in Sheffield; the front-door frosted film (Memood) is in Nottingham.
  */
 const novemberProjects: PortfolioPhoto[] = [
+  // Printed wall graphic, Liverpool. Supplied and fitted in a fan venue.
+  { src: `${WALL_GRAPHICS_LIVERPOOL}/wall-graphics-liverpool-01.jpg`, alt: "Large printed wall graphic above a bench and tables in a fan venue, Liverpool", caption: "Printed wall graphic, Liverpool", projectLine: "Full-height printed vinyl across a feature wall", categories: ["commercial"], town: "Liverpool" },
+  { src: `${WALL_GRAPHICS_LIVERPOOL}/wall-graphics-liverpool-02.jpg`, alt: "Close view of a large printed text wall graphic", caption: "Detail of the printed wall graphic", projectLine: "Closer view of the same printed wall", categories: ["commercial"], town: "Liverpool" },
+
   // Grey kitchen — Huddersfield. Doors, drawer fronts and end panels only.
   { src: `${GREY_KITCHEN}/kitchen-wrap-grey-huddersfield-01.jpg`, alt: "Long view down a finished kitchen wrapped in a smooth grey, Huddersfield", caption: "Finished kitchen, Huddersfield", projectLine: "Doors, drawer fronts and end panels in smooth grey", categories: ["kitchens"], town: "Huddersfield", href: GREY_KITCHEN_PAGE },
   { src: `${GREY_KITCHEN}/kitchen-wrap-grey-huddersfield-02.jpg`, alt: "L-shaped run of grey cabinet doors beside a dark worktop, with an integrated washer", caption: "L-shaped run", projectLine: "Grey doors and an end panel along the run", categories: ["kitchens"], town: "Huddersfield", href: GREY_KITCHEN_PAGE },
