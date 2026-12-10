@@ -18,7 +18,40 @@ const nextConfig: NextConfig = {
     ];
   },
   async redirects() {
+    // Page paths only: no file extension, and not /api or /_next.
+    // Next's own trailing-slash redirect is left off (skipTrailingSlashRedirect)
+    // because it also 308s API routes and Meta drops the POST body.
+    // This pattern is host-qualified so it cannot loop: a user redirect's
+    // trailing slash is optional, and a same-host "/path" -> "/path/" rule
+    // would match the destination as well.
+    const apexPage =
+      "/:path((?!api(?:/|$)|_next(?:/|$)|\\.well-known(?:/.*)?)(?:[^/]+/)*[^/\\.]+)";
     return [
+      {
+        // Before the broad apex rule, so this legacy URL does not stop on
+        // the www copy of itself and redirect again.
+        source: "/blog/kitchen-wrapping-cost-guide",
+        has: [{ type: "host", value: "wrpx.co.uk" }],
+        destination: "https://www.wrpx.co.uk/kitchen-wrapping-cost/",
+        statusCode: 301,
+      },
+      {
+        source: "/blog/kitchen-wrapping-cost-guide/",
+        has: [{ type: "host", value: "wrpx.co.uk" }],
+        destination: "https://www.wrpx.co.uk/kitchen-wrapping-cost/",
+        statusCode: 301,
+      },
+      {
+        source: apexPage,
+        has: [
+          {
+            type: "host",
+            value: "wrpx.co.uk",
+          },
+        ],
+        destination: "https://www.wrpx.co.uk/:path/",
+        permanent: true,
+      },
       {
         source: "/:path*",
         has: [
