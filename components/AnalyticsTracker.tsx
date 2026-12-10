@@ -4,8 +4,9 @@ import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { isInternalAnalyticsPath } from "@/lib/analytics-helpers";
 import type { LeadEventType } from "@/lib/analytics-types";
+import { placementOf } from "@/lib/ga";
+import { trackPublicEvent } from "@/lib/public-analytics";
 import { trackEvent } from "@/lib/track-client";
-import { placementOf, sendGaEvent } from "@/lib/ga";
 
 function getFormEventType(
   pathname: string,
@@ -75,17 +76,16 @@ export function AnalyticsTracker() {
         return;
       }
 
-      const href = link.getAttribute("href") ?? "";
-
-      const hrefLower = href.trim().toLowerCase();
+      const hrefLower = (link.getAttribute("href") ?? "").trim().toLowerCase();
+      const linkLocation = placementOf(link);
 
       if (hrefLower.startsWith("tel:")) {
         trackEvent({
           event_type: "phone_click",
           page_url: pageUrl,
-          link_location: placementOf(link),
+          link_location: linkLocation,
         });
-        sendGaEvent("phone_click", { link_location: placementOf(link) });
+        trackPublicEvent("phone_click", { link_location: linkLocation });
         return;
       }
 
@@ -93,19 +93,24 @@ export function AnalyticsTracker() {
         trackEvent({
           event_type: "email_click",
           page_url: pageUrl,
-          link_location: placementOf(link),
+          link_location: linkLocation,
         });
-        sendGaEvent("email_click", { link_location: placementOf(link) });
+        trackPublicEvent("email_click", { link_location: linkLocation });
         return;
       }
 
-      if (hrefLower.includes("wa.me") || hrefLower.includes("whatsapp.com")) {
+      if (
+        hrefLower.includes("wa.me") ||
+        hrefLower.includes("api.whatsapp.com") ||
+        hrefLower.includes("whatsapp.com") ||
+        hrefLower.startsWith("whatsapp:")
+      ) {
         trackEvent({
           event_type: "whatsapp_click",
           page_url: pageUrl,
-          link_location: placementOf(link),
+          link_location: linkLocation,
         });
-        sendGaEvent("whatsapp_click", { link_location: placementOf(link) });
+        trackPublicEvent("whatsapp_click", { link_location: linkLocation });
       }
     }
 
@@ -129,7 +134,6 @@ export function AnalyticsTracker() {
         event_type: eventType,
         page_url: pageUrl,
       });
-      sendGaEvent(`${eventType}_submit`);
     }
 
     document.addEventListener("click", handleClick);

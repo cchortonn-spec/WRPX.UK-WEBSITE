@@ -9,9 +9,12 @@ export const runtime = "nodejs";
 // It emails the enquiry to LEAD_TO_EMAIL using the same Resend setup as the
 // kitchen quote form (/api/kitchen-wrapping-quote).
 
+const EMAIL_ERROR = "Please enter a valid email address so we can reply.";
+
 const enquirySchema = z.object({
   name: z.string().trim().min(2).max(100),
   phone: z.string().trim().min(10).max(30),
+  email: z.string().trim().email(),
   postcode: z.string().trim().min(3).max(12),
   description: z.string().trim().max(2000).optional().default(""),
   contact_time: z.enum(["morning", "afternoon", "evening", "any"]).default("any"),
@@ -41,8 +44,11 @@ export async function POST(request: Request) {
     const body = await request.json().catch(() => null);
     const parsed = enquirySchema.safeParse(body);
     if (!parsed.success) {
+      const emailInvalid = parsed.error.issues.some((issue) =>
+        issue.path.includes("email")
+      );
       return NextResponse.json(
-        { error: "Please check your details and try again." },
+        { error: emailInvalid ? EMAIL_ERROR : "Please check your details and try again." },
         { status: 400 }
       );
     }
@@ -63,6 +69,7 @@ export async function POST(request: Request) {
       type: enquiry.customer_type,
       name: enquiry.name,
       phone: enquiry.phone,
+      email: enquiry.email,
       location: enquiry.postcode,
       source: "Contact page",
       contactTime: CONTACT_TIME_LABELS[enquiry.contact_time],
@@ -72,6 +79,7 @@ export async function POST(request: Request) {
     const emailResult = await resend.emails.send({
       from: `WRPX Leads <${leadFromEmail}>`,
       to: [leadToEmail],
+      replyTo: enquiry.email,
       subject,
       html,
     });
