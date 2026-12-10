@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Kitchen Wrapping Bradford | 5-Year Guarantee | Free Survey | WRPX",
+  title: "Kitchen Wrapping in Bradford | A New Finish | WRPX",
   description:
-    "WRPX wraps kitchens across Bradford — doors, drawer fronts, worktops and frames in premium 3M and CoverStyl vinyl. 5-year guarantee. Free survey, fixed quote. Call 07398 395417.",
+    "Transform a dated Bradford kitchen without ripping it out. Supply and fit doors, worktops and panels in premium wood, stone and matt finishes. Free survey.",
   alternates: { canonical: "https://www.wrpx.co.uk/kitchen-wrapping-bradford/" },
 };
 

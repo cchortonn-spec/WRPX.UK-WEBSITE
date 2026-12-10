@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Worktop Wrapping Cost Guide 2026 — What to Expect | WRPX",
+  title: "Worktop Wrapping Cost UK: Clear Prices for 2026 | WRPX",
   description:
-    "How much does worktop wrapping cost in 2026? A detailed breakdown of prices per metre, by kitchen size, and what affects the final quote. South Yorkshire guide.",
+    "What does it cost to wrap kitchen worktops? Prices from £350, what changes the figure, and how wrapping compares with replacing. Supply and fit by WRPX.",
   alternates: { canonical: "https://www.wrpx.co.uk/blog/worktop-wrapping-cost/" },
 };
 

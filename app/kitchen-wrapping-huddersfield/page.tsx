@@ -11,9 +11,9 @@ const huddersfieldKitchenPhotos = photosByName(
 
 
 export const metadata: Metadata = {
-  title: "Kitchen Wrapping Huddersfield | 5-Year Guarantee | Free Survey",
+  title: "Kitchen Wrapping Huddersfield | Stone and Wood | WRPX",
   description:
-    "WRPX wraps kitchens across Huddersfield — doors, drawer fronts, worktops and frames in premium 3M and CoverStyl vinyl. 5-year guarantee. Free survey, fixed quote. Call 07398 395417.",
+    "Thinking about wrapping a Huddersfield kitchen? We survey first, then supply and fit premium wood, stone and matt finishes if the surfaces are right.",
   alternates: { canonical: "https://www.wrpx.co.uk/kitchen-wrapping-huddersfield/" },
 };
 

@@ -14,9 +14,9 @@ const doncasterPhotos = photosByName(
 );
 
 export const metadata: Metadata = {
-  title: "Kitchen Wrapping Doncaster | 5-Year Guarantee | Free Survey",
+  title: "Doncaster Kitchen Wrapping | Doors and Worktops | WRPX",
   description:
-    "WRPX wraps kitchens across Doncaster — doors, drawer fronts, worktops and frames in premium 3M and CoverStyl vinyl. 5-year guarantee. Free survey, fixed quote. Call 07398 395417.",
+    "Keep the Doncaster cabinets and change the finish. Doors, worktops and splashbacks in matt, wood and stone, supply and fit. Book a free survey.",
   alternates: { canonical: "https://www.wrpx.co.uk/kitchen-wrapping-doncaster/" },
 };
 

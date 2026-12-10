@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Kitchen Wrapping Wakefield | 5-Year Guarantee | Free Survey | WRPX",
+  title: "Wakefield Kitchen Wrapping | Supply and Fit | WRPX",
   description:
-    "WRPX wraps kitchens across Wakefield — doors, drawer fronts, worktops and frames in premium 3M and CoverStyl vinyl. 5-year guarantee. Free survey, fixed quote. Call 07398 395417.",
+    "A Wakefield kitchen with an outdated finish can look completely different. Supply and fit doors and worktops in matt, wood and stone. Book a free survey.",
   alternates: { canonical: "https://www.wrpx.co.uk/kitchen-wrapping-wakefield/" },
 };
 

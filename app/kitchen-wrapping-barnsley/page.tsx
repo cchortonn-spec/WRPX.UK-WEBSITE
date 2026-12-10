@@ -3,9 +3,9 @@ import Link from "next/link";
 import Image from "next/image";
 
 export const metadata: Metadata = {
-  title: "Kitchen Wrapping Barnsley | 5-Year Guarantee | Free Survey",
+  title: "Kitchen Wrapping Barnsley | Book a Free Survey | WRPX",
   description:
-    "WRPX wraps kitchens across Barnsley — doors, drawer fronts, worktops and frames in premium 3M and CoverStyl vinyl. 5-year guarantee. Free survey, fixed quote. Call 07398 395417.",
+    "We will tell you if a Barnsley kitchen is right to wrap. If it is, we supply and fit premium matt, wood and stone finishes after a free survey.",
   alternates: { canonical: "https://www.wrpx.co.uk/kitchen-wrapping-barnsley/" },
 };
 
