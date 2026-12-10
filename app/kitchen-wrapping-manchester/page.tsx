@@ -10,9 +10,9 @@ const manchesterPhotos = photosByName(
 );
 
 export const metadata: Metadata = {
-  title: "Kitchen Wrapping Manchester | 5-Year Guarantee | Free Survey | WRPX",
+  title: "Kitchen Wrapping in Manchester | Premium Finishes | WRPX",
   description:
-    "WRPX wraps kitchens across Manchester — doors, drawer fronts, worktops and frames in premium 3M and CoverStyl vinyl. 5-year guarantee. Free survey, fixed quote. Call 07398 395417.",
+    "A kitchen that looks brand new, for a fraction of the cost of replacing it. Supply and fit kitchen wrapping across Manchester. Free survey, fixed quote.",
   alternates: { canonical: "https://www.wrpx.co.uk/kitchen-wrapping-manchester/" },
 };
 

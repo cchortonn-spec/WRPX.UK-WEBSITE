@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Kitchen Wrapping Nottingham | 5-Year Guarantee | Free Survey | WRPX",
+  title: "Kitchen Wrapping Nottingham | Premium Vinyl | WRPX",
   description:
-    "WRPX wraps kitchens across Nottingham — doors, drawer fronts, worktops and frames in premium 3M and CoverStyl vinyl. 5-year guarantee. Free survey, fixed quote. Call 07398 395417.",
+    "Love your layout but not the look? We wrap kitchens across Nottingham in premium matt, wood and stone finishes, supply and fit. Book a free survey.",
   alternates: { canonical: "https://www.wrpx.co.uk/kitchen-wrapping-nottingham/" },
 };
 

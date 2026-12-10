@@ -16,9 +16,9 @@ const yorkTvPhotos = photosByName(
 ).map((photo) => ({ ...photo, href: "/furniture-wrapping/" }));
 
 export const metadata: Metadata = {
-  title: "Kitchen Wrapping York | 5-Year Guarantee | Free Survey | WRPX",
+  title: "Kitchen Wrapping in York | Keep Your Layout | WRPX",
   description:
-    "WRPX wraps kitchens across York — doors, drawer fronts, worktops and frames in premium 3M and CoverStyl vinyl. 5-year guarantee. Free survey, fixed quote. Call 07398 395417.",
+    "Your York kitchen can work perfectly and still look tired. We supply and fit a new matt, wood or stone finish, with a free survey before any quote.",
   alternates: { canonical: "https://www.wrpx.co.uk/kitchen-wrapping-york/" },
 };
 
