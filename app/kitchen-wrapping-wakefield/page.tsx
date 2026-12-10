@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Wakefield Kitchen Wrapping | Supply and Fit | WRPX",
   description:
-    "A Wakefield kitchen can look completely different in a few days. Supply and fit doors and worktops in matt, wood and stone finishes. Book a free survey.",
+    "A Wakefield kitchen with an outdated finish can look completely different. Supply and fit doors and worktops in matt, wood and stone. Book a free survey.",
   alternates: { canonical: "https://www.wrpx.co.uk/kitchen-wrapping-wakefield/" },
 };
 
