@@ -3,10 +3,9 @@
 import { DragEvent, FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { track } from "@vercel/analytics";
 import { RESOURCES_HASH } from "@/components/QuoteResources";
 import { formatFrom, formatPounds, kitchenPricing } from "@/lib/pricing";
-import { sendGaEvent } from "@/lib/ga";
+import { trackPublicEvent } from "@/lib/public-analytics";
 import { trackEvent } from "@/lib/track-client";
 
 type QuoteType = "complete" | "cabinet" | "worktop" | "";
@@ -231,13 +230,13 @@ export function KitchenWrappingQuoteWizard() {
           const data = (await response.json().catch(() => null)) as { error?: string } | null;
           throw new Error(data?.error || "Something went wrong while sending your quote.");
         }
-        track("Quote Form Submitted", {
-          path: window.location.pathname,
-          form: "kitchen-wrapping",
-        });
         // Counted once, only after the server has confirmed the quote was sent.
-        trackEvent({ event_type: "quote_form", page_url: window.location.pathname });
-        sendGaEvent("quote_form_submit", { form: "kitchen-wrapping" });
+        const pagePath = window.location.pathname;
+        trackPublicEvent("generate_lead", {
+          form_name: "kitchen-wrapping-quote",
+          form_location: pagePath,
+        });
+        trackEvent({ event_type: "quote_form", page_url: pagePath });
         setSubmitted(true);
         requestAnimationFrame(() => scrollBelowHeader(topRef.current, false));
       })
@@ -629,6 +628,7 @@ export function KitchenWrappingQuoteWizard() {
                   label="Email address"
                   type="email"
                   autoComplete="email"
+                  required
                   value={contact.email}
                   onChange={(v) => setContact({ ...contact, email: v })}
                   wide
@@ -747,6 +747,7 @@ function Field({
   onChange,
   type = "text",
   autoComplete,
+  required = false,
   wide = false,
 }: {
   label: string;
@@ -754,6 +755,7 @@ function Field({
   onChange: (value: string) => void;
   type?: string;
   autoComplete: string;
+  required?: boolean;
   wide?: boolean;
 }) {
   return (
@@ -762,6 +764,7 @@ function Field({
       <input
         type={type}
         autoComplete={autoComplete}
+        required={required}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         className="qw-input"
