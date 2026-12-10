@@ -258,38 +258,31 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "architectural-wrap-hotels-coventry",
     "subcontract-vinyl-installer-thirsk",
     "subcontract-vinyl-installer-kirkham",
-    "blog/vinyl-wrapping-for-academy-trusts-multi-site-schools",
     "architectural-wrap-education-nottingham",
     "window-film/school-window-film-leeds",
     "architectural-wrap-hotels-derby",
     "subcontract-vinyl-installer-fleetwood",
     "subcontract-vinyl-installer-richmond",
-    "blog/school-window-film-compliance-guide",
     "window-film/school-window-film-nottingham",
     "architectural-wrap-education-manchester",
     "subcontract-vinyl-installer-boroughbridge",
     "subcontract-vinyl-installer-leyburn",
-    "blog/architectural-wrap-for-education-specification-guide",
     "window-film/school-window-film-manchester",
     "architectural-wrap-education-birmingham",
     "subcontract-vinyl-installer-bedale",
     "subcontract-vinyl-installer-great-harwood",
-    "blog/vinyl-wrap-for-student-accommodation-specification-guide",
     "window-film/school-window-film-birmingham",
     "architectural-wrap-education-coventry",
     "subcontract-vinyl-installer-pateley-bridge",
     "subcontract-vinyl-installer-masham",
-    "blog/window-film-for-care-homes-specification-guide",
     "window-film/school-window-film-coventry",
     "window-film/hotel-window-film-coventry",
     "subcontract-vinyl-installer-helmsley",
     "subcontract-vinyl-installer-hawes",
-    "blog/architectural-wrap-for-care-homes-specification-guide",
     "window-film/hotel-window-film-sheffield",
     "window-film/hotel-window-film-leeds",
     "subcontract-vinyl-installer-pickering",
     "subcontract-vinyl-installer-malton",
-    "blog/hotel-architectural-wrap-and-window-film-specifying-both",
     "kitchen-wrapping-training-sheffield",
     "window-film/hotel-window-film-nottingham",
     "window-film/hotel-window-film-manchester",
@@ -305,11 +298,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "kitchen-wrapping-training-birmingham",
     "window-film/restaurant-window-film-leeds",
     "subcontract-vinyl-installer-beverley",
-    "blog/vinyl-wrapping-for-school-canteens-and-education-serveries",
     "kitchen-wrapping-training-nottingham",
     "window-film/restaurant-window-film-nottingham",
     "subcontract-vinyl-installer-selby",
-    "blog/vinyl-wrapping-for-hotel-bathrooms-and-wet-areas",
     "kitchen-wrapping-training-coventry",
     "window-film/restaurant-window-film-manchester",
     "architectural-wrap-offices-coventry",
@@ -578,9 +569,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...projectCaseStudies,
   ];
 
+  // Blog dates come from lib/blog-posts.ts. The case study date is the
+  // stable date already recorded for that page. Other pages have no
+  // per-page date in the content data, so lastmod is omitted rather than
+  // stamped with the build time.
+  const blogLastModified = new Map<string, string>(
+    blogPosts.map((post) => [`blog/${post.slug}`, post.date])
+  );
   const fixedLastMod: Record<string, string> = {
     "projects/grey-kitchen-wrap-huddersfield": "2026-11-22",
   };
+
+  const seen = new Set<string>();
+  const uniquePaths = paths.filter((path) => {
+    if (seen.has(path)) return false;
+    seen.add(path);
+    return true;
+  });
 
   const highPriorityPaths = new Set([
     "kitchen-wrapping",
@@ -593,16 +598,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "kitchen-wrapping-training",
   ]);
 
-  return paths.map((path) => ({
-    url: path ? `${base}/${path}/` : `${base}/`,
-    lastModified: fixedLastMod[path] ? new Date(fixedLastMod[path]) : new Date(),
-    changeFrequency: "monthly" as const,
-    priority: path === "" ? 1
-      : highPriorityPaths.has(path) ? 0.9
-      : path === "blog" ? 0.85
-      : path.startsWith("blog/") ? 0.75
-      : path.startsWith("locations/") ? 0.7
-      : path.startsWith("worktop-wrapping-") ? 0.8
-      : 0.8,
-  }));
+  return uniquePaths.map((path) => {
+    const lastModified = blogLastModified.get(path) ?? fixedLastMod[path];
+    return {
+      url: path ? `${base}/${path}/` : `${base}/`,
+      ...(lastModified ? { lastModified } : {}),
+      changeFrequency: "monthly" as const,
+      priority: path === "" ? 1
+        : highPriorityPaths.has(path) ? 0.9
+        : path === "blog" ? 0.85
+        : path.startsWith("blog/") ? 0.75
+        : path.startsWith("locations/") ? 0.7
+        : path.startsWith("worktop-wrapping-") ? 0.8
+        : 0.8,
+    };
+  });
 }
