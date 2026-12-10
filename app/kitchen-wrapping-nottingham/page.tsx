@@ -175,7 +175,7 @@ export default function KitchenWrappingNottinghamPage() {
             Most Nottingham kitchen wraps start from around <strong>£1,350</strong> with worktops.
             Worktop-only wraps start from around £350. See our{" "}
             <Link href="/kitchen-wrapping-cost/" className="text-accent hover:underline">
-              kitchen wrapping cost guide
+              kitchen wrap prices
             </Link>{" "}
             for a full breakdown.
           </p>

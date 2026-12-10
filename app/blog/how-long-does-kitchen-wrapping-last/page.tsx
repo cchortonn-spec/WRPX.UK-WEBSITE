@@ -84,9 +84,9 @@ export default function HowLongKitchenWrappingLastsPage() {
                 stronger adhesives, better UV stability and more durable surface coatings than
                 budget alternatives. The difference in material cost between a cheap film and a
                 premium film on a typical kitchen is £100–£200 at most. The difference in lifespan
-                can be 5–8 years. Current job starting prices are on the{" "}
+                can be 5–8 years. For the prices we quote, see{" "}
                 <Link href="/kitchen-wrapping-cost/" className="text-accent hover:underline">
-                  kitchen wrapping cost guide
+                  how much kitchen wrapping costs
                 </Link>
                 .
               </p>

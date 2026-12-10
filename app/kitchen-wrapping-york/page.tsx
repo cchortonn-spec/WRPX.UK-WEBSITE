@@ -211,11 +211,11 @@ export default function KitchenWrappingYorkPage() {
           <p className="mt-4 text-muted leading-relaxed">
             Most York kitchen wraps start from around <strong>£1,350</strong> with worktops. Worktop-only
             wraps start from around £350. Fixed price after the free survey — not a rough guide
-            that shifts. See our{" "}
+            that shifts. See{" "}
             <Link href="/kitchen-wrapping-cost/" className="text-accent hover:underline">
-              kitchen wrapping cost guide
-            </Link>{" "}
-            for a full breakdown.
+              how much a full kitchen wrap costs
+            </Link>
+            .
           </p>
         </div>
       </section>

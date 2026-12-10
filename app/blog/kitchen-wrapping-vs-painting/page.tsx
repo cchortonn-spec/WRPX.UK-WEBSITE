@@ -51,9 +51,9 @@ export default function BlogVsPaintingPage() {
             <p>
               Painting can be cheaper upfront if you do it yourself, but DIY paint jobs often don&apos;t last as long or look as good as a professional wrap. A professional wrap includes prep, film and labour — you get a fixed quote and a guarantee. For a like-for-like professional job, wrapping and painting can be in a similar ballpark; wrap tends to last longer so cost per year can favour wrap. See our{" "}
               <Link href="/kitchen-wrapping-cost/" className="text-accent hover:underline">
-                cost guide
+                kitchen wrapping prices
               </Link>{" "}
-              for typical wrap prices.
+              for a typical job.
             </p>
 
             <h2>When painting might make sense</h2>

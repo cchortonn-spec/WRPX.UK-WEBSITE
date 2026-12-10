@@ -205,7 +205,11 @@ export default function GreyKitchenWrapIdeasPage() {
             </ul>
             <p className="mt-4">
               Two-tone wraps use exactly the same process — we simply apply different vinyl to
-              different doors. No extra complication, same fixed-price approach.
+              different doors. No extra complication, same fixed-price approach. See{" "}
+              <Link href="/kitchen-wrapping-cost/" className="text-accent hover:underline">
+                how much kitchen wrapping costs
+              </Link>
+              .
             </p>
           </section>
 

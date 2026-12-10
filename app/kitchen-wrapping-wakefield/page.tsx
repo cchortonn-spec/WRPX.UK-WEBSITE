@@ -185,11 +185,11 @@ export default function KitchenWrappingWakefieldPage() {
             Most Wakefield kitchen wraps start from around <strong>£1,350</strong> with worktops depending
             on door count, finish and whether worktops are included. Worktop-only wraps start from
             around £350. We give a fixed price after the free survey — not a ballpark that shifts
-            once we&apos;re on site. See our{" "}
+            once we&apos;re on site. See{" "}
             <Link href="/kitchen-wrapping-cost/" className="text-accent hover:underline">
-              kitchen wrapping cost guide
-            </Link>{" "}
-            for a full breakdown.
+              what kitchen wrapping prices look like
+            </Link>
+            .
           </p>
         </div>
       </section>

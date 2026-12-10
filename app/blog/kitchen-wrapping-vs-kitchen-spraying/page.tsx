@@ -189,7 +189,7 @@ export default function KitchenWrappingVsSprayingPage() {
               </Link>
               {" · "}
               <Link href="/kitchen-wrapping-cost/" className="text-accent hover:underline">
-                Kitchen wrapping cost
+                How much kitchen wrapping costs
               </Link>
             </p>
           </div>

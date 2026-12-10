@@ -187,6 +187,11 @@ export default function WorktopWrappingCostPage() {
               A typical complete kitchen wrap (doors, drawer fronts, plinths and worktops) in South
               Yorkshire start from around £1,350 with worktops. That&apos;s still 70–80% less than a new kitchen.
             </p>
+            <div className="mt-6 text-center">
+              <Link href="/kitchen-wrapping-cost/" className="btn-primary inline-block">
+                See kitchen wrapping prices
+              </Link>
+            </div>
           </section>
 
           <section>

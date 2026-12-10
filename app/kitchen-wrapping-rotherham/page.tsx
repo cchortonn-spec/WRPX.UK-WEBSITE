@@ -186,11 +186,11 @@ export default function KitchenWrappingRotherhamPage() {
           <p className="mt-4 text-muted leading-relaxed">
             Most Rotherham kitchen wraps start from around <strong>£1,350</strong> with worktops.
             Worktop-only wraps start from around £350. Fixed price after free survey -
-            see the{" "}
+            see{" "}
             <Link href="/kitchen-wrapping-cost/" className="text-accent hover:underline">
-              kitchen wrapping cost guide
-            </Link>{" "}
-            for details.
+              the cost of kitchen wrapping
+            </Link>
+            .
           </p>
         </div>
       </section>
