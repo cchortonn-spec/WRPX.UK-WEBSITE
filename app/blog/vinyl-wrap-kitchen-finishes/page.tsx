@@ -55,7 +55,7 @@ export default function BlogFinishesPage() {
             <p>
               Think about the style you want (modern matt, classic wood, statement marble), how much natural light you have (gloss can bounce light; matt can feel softer), and whether you want doors and worktops to match or contrast. At the free survey we&apos;ll show you samples and help you narrow it down. For typical costs by job size, see our{" "}
               <Link href="/kitchen-wrapping-cost/" className="text-accent hover:underline">
-                kitchen wrapping cost page
+                kitchen wrapping prices
               </Link>
               .
             </p>

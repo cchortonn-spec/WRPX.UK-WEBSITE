@@ -252,9 +252,9 @@ export default function KitchenWrappingDoncasterPage() {
             Worktop-only wraps start from around £350. We give a fixed price after
             the free survey - not a rough guide that expands on site. See our{" "}
             <Link href="/kitchen-wrapping-cost/" className="text-accent hover:underline">
-              kitchen wrapping cost guide
-            </Link>{" "}
-            for a full breakdown.
+              full kitchen wrapping prices
+            </Link>
+            .
           </p>
         </div>
       </section>

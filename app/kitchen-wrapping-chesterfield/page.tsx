@@ -129,8 +129,8 @@ export default function KitchenWrappingChesterfieldPage() {
           </h2>
           <p className="mt-4 text-muted leading-relaxed">
             Most Chesterfield jobs start from around <strong>£1,350</strong> with worktops. Travel included in quote.
-            Worktop-only wraps from around £350. See the{" "}
-            <Link href="/kitchen-wrapping-cost/" className="text-accent hover:underline">kitchen wrapping cost guide</Link>.
+            Worktop-only wraps from around £350. See{" "}
+            <Link href="/kitchen-wrapping-cost/" className="text-accent hover:underline">how much it costs to wrap a kitchen</Link>.
           </p>
           <p className="mt-4 text-muted leading-relaxed">
             See recent completed jobs in our{" "}

@@ -139,8 +139,8 @@ export default function KitchenWrappingLeedsPage() {
           </h2>
           <p className="mt-4 text-muted leading-relaxed">
             Full kitchens with worktops from around <strong>£1,350</strong>. Price depends on door count, finish and worktops.
-            Travel to LS postcodes is included in the quote. Worktop-only wraps from around £350. See the{" "}
-            <Link href="/kitchen-wrapping-cost/" className="text-accent hover:underline">kitchen wrapping cost guide</Link>.
+            Travel to LS postcodes is included in the quote. Worktop-only wraps from around £350. See{" "}
+            <Link href="/kitchen-wrapping-cost/" className="text-accent hover:underline">typical kitchen wrapping prices</Link>.
           </p>
           <p className="mt-4 text-muted leading-relaxed">
             See completed jobs in our{" "}

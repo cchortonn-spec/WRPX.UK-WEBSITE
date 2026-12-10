@@ -517,9 +517,9 @@ export default function HomePage() {
               Ready to transform your kitchen?
             </h2>
             <p className="mt-4 text-muted">
-              {siteConfig.yearsInBusiness}+ years in the vinyl and sign wrapping industry. Free survey, no obligation.{" "}
+              {siteConfig.yearsInBusiness}+ years in the vinyl and sign wrapping industry. Free survey, no obligation. See{" "}
               <Link href="/kitchen-wrapping-cost/" className="link-subtle">
-                See our kitchen wrapping cost guide
+                how much kitchen wrapping costs
               </Link>
               .
             </p>

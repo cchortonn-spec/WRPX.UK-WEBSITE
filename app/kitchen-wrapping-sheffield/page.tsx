@@ -274,7 +274,7 @@ export default function KitchenWrappingSheffieldPage() {
             shifts once we&apos;re on site. For a full breakdown of what affects
             the price, see our{" "}
             <Link href="/kitchen-wrapping-cost/" className="text-accent hover:underline">
-              kitchen wrapping cost guide
+              kitchen wrapping prices
             </Link>
             .
           </p>

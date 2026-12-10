@@ -54,9 +54,9 @@ export default function BlogVsNewKitchenPage() {
 
             <h2>When to replace instead</h2>
             <p>
-              Replace if: units are damaged, warped or falling apart; you want a new layout or more storage; you&apos;re doing a full renovation anyway. Wrap if: the kitchen is dated but sound, you want a new look without the cost and mess of replacement, and you&apos;re happy with the current layout. For typical wrap costs, see our{" "}
+              Replace if: units are damaged, warped or falling apart; you want a new layout or more storage; you&apos;re doing a full renovation anyway. Wrap if: the kitchen is dated but sound, you want a new look without the cost and mess of replacement, and you&apos;re happy with the current layout. For typical wrap costs, see{" "}
               <Link href="/kitchen-wrapping-cost/" className="text-accent hover:underline">
-                kitchen wrapping cost guide
+                how much kitchen wrapping costs
               </Link>
               .
             </p>
