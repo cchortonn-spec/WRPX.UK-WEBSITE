@@ -320,8 +320,15 @@ body::before {
 
 .wrpx-trust-featured-media {
   position: relative;
-  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  width: 100%;
   min-height: 16rem;
+}
+
+@media (max-width: 767px) {
+  .wrpx-trust-featured-media {
+    aspect-ratio: 16 / 9;
+  }
 }
 
 .wrpx-trust-featured-copy {
@@ -402,6 +409,7 @@ body::before {
   }
 
   .wrpx-trust-featured-media {
+    aspect-ratio: auto;
     min-height: 100%;
   }
 
