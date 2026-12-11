@@ -629,6 +629,7 @@ export function KitchenWrappingQuoteWizard() {
                   label="Email address"
                   type="email"
                   autoComplete="email"
+                  required
                   value={contact.email}
                   onChange={(v) => setContact({ ...contact, email: v })}
                   wide
@@ -747,6 +748,7 @@ function Field({
   onChange,
   type = "text",
   autoComplete,
+  required = false,
   wide = false,
 }: {
   label: string;
@@ -754,6 +756,7 @@ function Field({
   onChange: (value: string) => void;
   type?: string;
   autoComplete: string;
+  required?: boolean;
   wide?: boolean;
 }) {
   return (
@@ -761,6 +764,7 @@ function Field({
       <span className="qw-label">{label}</span>
       <input
         type={type}
+        required={required}
         autoComplete={autoComplete}
         value={value}
         onChange={(e) => onChange(e.target.value)}
