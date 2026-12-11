@@ -101,6 +101,7 @@ export default function RootLayout({
       <head>
         {/* Google Search Console: add your property at https://www.wrpx.co.uk, choose HTML tag, copy the content value and paste below */}
         <meta name="google-site-verification" content="" />
+        <meta name="business-profile-verification" content="meBX6rTeyJeIEEY-goG1viVWzT564TberCMnLY89TcM" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
