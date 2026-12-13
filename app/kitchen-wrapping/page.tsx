@@ -6,6 +6,7 @@ import { getServiceSchema } from "@/lib/schema";
 import { faqItems } from "@/lib/faq-data";
 import { googleReviews } from "@/lib/google-reviews";
 import { photosByName } from "@/lib/portfolio";
+import { ProjectPhotos } from "@/components/ProjectPhotos";
 import { BeforeAfterShowcase } from "@/components/BeforeAfterShowcase";
 import { VideoReels } from "@/components/VideoReels";
 import { GoogleReviewsBar } from "@/components/GoogleReviewsBar";
@@ -110,6 +111,11 @@ const galleryPhotos = photosByName(
   "oak-effect-worktop-wrap-york-after-01",
   "navy-marble-kitchen-wrap-doncaster-after-01",
   "black-kitchen-wrap-sheffield-after-02",
+);
+
+const greenOakPhotos = photosByName(
+  "kitchen-wrap-green-oak-splashback-01",
+  "kitchen-wrap-green-oak-splashback-02",
 );
 
 const comparison = [
@@ -528,6 +534,16 @@ export default function KitchenWrappingPage() {
               See more of our work in the portfolio <span aria-hidden="true">→</span>
             </Link>
           </p>
+        </div>
+      </section>
+
+      <section className="px-4 py-16">
+        <div className="container mx-auto max-w-3xl">
+          <ProjectPhotos
+            title="Sage green and light oak"
+            intro="Sage green doors with light oak-effect worktops and a splashback in the same oak."
+            photos={greenOakPhotos}
+          />
         </div>
       </section>
 

@@ -1,5 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { photosByName } from "@/lib/portfolio";
+import { ProjectPhotos } from "@/components/ProjectPhotos";
+
+const bradfordWorktops = photosByName(
+  "worktop-wrap-white-marble-bradford-01",
+  "worktop-wrap-white-marble-bradford-02",
+  "worktop-wrap-white-marble-bradford-03",
+);
 
 export const metadata: Metadata = {
   title: "Kitchen Wrapping in Bradford | A New Finish | WRPX",
@@ -93,6 +101,16 @@ export default function KitchenWrappingBradfordPage() {
               5-year guarantee on materials and workmanship. Named on every job.
             </p>
           </div>
+        </div>
+      </section>
+
+      <section className="py-12">
+        <div className="container mx-auto max-w-3xl px-4">
+          <ProjectPhotos
+            title="Recent work in Bradford"
+            intro="Worktops and a curved island top wrapped in a white marble effect. The doors were left as they were."
+            photos={bradfordWorktops}
+          />
         </div>
       </section>
 

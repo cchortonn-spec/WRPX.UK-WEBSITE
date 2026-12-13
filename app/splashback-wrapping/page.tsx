@@ -2,6 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { siteConfig } from "@/lib/site-config";
+import { photosByName } from "@/lib/portfolio";
+import { ProjectPhotos } from "@/components/ProjectPhotos";
+
+const splashbackPhotos = photosByName(
+  "kitchen-wrap-green-oak-splashback-02",
+  "kitchen-wrap-green-oak-splashback-01",
+);
 
 export const metadata: Metadata = {
   title: "Splashback Wrapping South Yorkshire | Vinyl Tile & Glass Splashback Wrap | WRPX",
@@ -200,6 +207,12 @@ export default function SplashbackWrappingPage() {
               Not every surface is suitable — we assess at the free survey and give you an honest answer.
             </p>
           </div>
+
+          <ProjectPhotos
+            title="Light oak splashback"
+            intro="A stepped splashback in the same light oak effect as the worktop. A thin board was fitted over the existing tiles and wrapped to match."
+            photos={splashbackPhotos}
+          />
 
           <div className="card-float p-8">
             <h2 className="text-xl font-semibold text-foreground">
