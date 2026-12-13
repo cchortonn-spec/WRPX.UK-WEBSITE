@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import { photosByName } from "@/lib/portfolio";
+import { ProjectPhotos } from "@/components/ProjectPhotos";
+
+const sageKitchenPhotos = photosByName("kitchen-wrap-sage-green-barnsley-01");
 
 export const metadata: Metadata = {
   title: "Kitchen Wrapping Barnsley | Book a Free Survey | WRPX",
@@ -182,6 +186,16 @@ export default function KitchenWrappingBarnsleyPage() {
               </figure>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="py-12">
+        <div className="container mx-auto max-w-3xl px-4">
+          <ProjectPhotos
+            title="Sage green kitchen, Barnsley"
+            intro="Doors and drawers wrapped in sage green, with white worktops."
+            photos={sageKitchenPhotos}
+          />
         </div>
       </section>
 

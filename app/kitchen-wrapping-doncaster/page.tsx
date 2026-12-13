@@ -13,6 +13,11 @@ const doncasterPhotos = photosByName(
   "dressing-table-wrap-doncaster-after-01",
 );
 
+const blackKitchenPhotos = photosByName(
+  "kitchen-wrap-black-doncaster-01",
+  "kitchen-wrap-black-doncaster-02",
+);
+
 export const metadata: Metadata = {
   title: "Doncaster Kitchen Wrapping | Doors and Worktops | WRPX",
   description:
@@ -156,6 +161,13 @@ export default function KitchenWrappingDoncasterPage() {
               title="More recent work in Doncaster"
               intro="A marble-effect worktop and splashback kitchen, white gloss tall units, plus fitted bedroom furniture and a dressing table wrapped for Doncaster customers."
               photos={doncasterPhotos}
+            />
+          </div>
+          <div className="mt-8">
+            <ProjectPhotos
+              title="Matt black kitchen, Doncaster"
+              intro="Wall cabinets, doors and drawer fronts wrapped in matt black, with brushed handles."
+              photos={blackKitchenPhotos}
             />
           </div>
         </div>

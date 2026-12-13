@@ -15,6 +15,12 @@ const worktopPhotos = photosByName(
   "forest-green-kitchen-island-wrap-leeds-after-04",
 );
 
+const bradfordWorktops = photosByName(
+  "worktop-wrap-white-marble-bradford-01",
+  "worktop-wrap-white-marble-bradford-02",
+  "worktop-wrap-white-marble-bradford-03",
+);
+
 export const metadata: Metadata = {
   title: "Worktop Wrapping South Yorkshire | Stone, Marble & Wood Effect",
   description:
@@ -112,6 +118,12 @@ export default function WorktopWrappingPage() {
             title="Recent worktop wraps"
             intro="Oak, marble and stone-effect worktops wrapped on site in York, Sheffield, Doncaster and Leeds. Same worktops, new finish."
             photos={worktopPhotos}
+          />
+
+          <ProjectPhotos
+            title="White marble worktops, Bradford"
+            intro="The island top, with its curved end, and the main run wrapped in a white marble effect. Only the worktops were wrapped."
+            photos={bradfordWorktops}
           />
 
           <div className="card-float p-8">
