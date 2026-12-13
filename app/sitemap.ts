@@ -522,6 +522,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "window-film/retail-window-film-cambridge",
     "architectural-wrap-student-accommodation-cambridge",
     "architectural-wrap-care-homes-cambridge",
+    "window-film/gym-window-film-exeter",
+    "subcontract-window-film-installation-exeter",
+    "window-film/gym-window-film-southampton",
+    "subcontract-window-film-installation-southampton",
   ];
 
   const furnitureLocations = siteConfig.areas.map((city) =>
