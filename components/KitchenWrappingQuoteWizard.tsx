@@ -763,8 +763,8 @@ function Field({
       <span className="qw-label">{label}</span>
       <input
         type={type}
-        autoComplete={autoComplete}
         required={required}
+        autoComplete={autoComplete}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         className="qw-input"

@@ -14,7 +14,7 @@ const EMAIL_ERROR = "Please enter a valid email address so we can reply.";
 const enquirySchema = z.object({
   name: z.string().trim().min(2).max(100),
   phone: z.string().trim().min(10).max(30),
-  email: z.string().trim().email(),
+  email: z.string().trim().email().max(254),
   postcode: z.string().trim().min(3).max(12),
   description: z.string().trim().max(2000).optional().default(""),
   contact_time: z.enum(["morning", "afternoon", "evening", "any"]).default("any"),
