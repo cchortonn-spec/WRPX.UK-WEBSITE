@@ -1,9 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { track } from "@vercel/analytics";
 import { siteConfig } from "@/lib/site-config";
-import { sendGaEvent } from "@/lib/ga";
+import { trackPublicEvent } from "@/lib/public-analytics";
 import { trackEvent } from "@/lib/track-client";
 
 const FIELD_CLASS =
@@ -70,12 +69,12 @@ export function QuoteForm() {
       }
 
       // Counted once, only after the enquiry has really been sent.
-      track("Contact Form Submitted", {
-        path: window.location.pathname,
-        form: "contact",
+      const pagePath = window.location.pathname;
+      trackPublicEvent("generate_lead", {
+        form_name: "contact",
+        form_location: pagePath,
       });
-      trackEvent({ event_type: "contact_form", page_url: window.location.pathname });
-      sendGaEvent("contact_form_submit", { form: "contact", customer_type: payload.customer_type });
+      trackEvent({ event_type: "contact_form", page_url: pagePath });
 
       setStatus("sent");
     } catch (err) {
@@ -159,7 +158,7 @@ export function QuoteForm() {
       </div>
       <div>
         <label htmlFor="quote-email" className="mb-1 block text-sm text-muted">
-          Email
+          Email address
         </label>
         <input
           id="quote-email"
