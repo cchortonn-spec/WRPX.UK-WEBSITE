@@ -12,6 +12,7 @@ export const runtime = "nodejs";
 const enquirySchema = z.object({
   name: z.string().trim().min(2).max(100),
   phone: z.string().trim().min(10).max(30),
+  email: z.string().trim().email().max(254),
   postcode: z.string().trim().min(3).max(12),
   description: z.string().trim().max(2000).optional().default(""),
   contact_time: z.enum(["morning", "afternoon", "evening", "any"]).default("any"),
@@ -63,6 +64,7 @@ export async function POST(request: Request) {
       type: enquiry.customer_type,
       name: enquiry.name,
       phone: enquiry.phone,
+      email: enquiry.email,
       location: enquiry.postcode,
       source: "Contact page",
       contactTime: CONTACT_TIME_LABELS[enquiry.contact_time],
@@ -73,6 +75,7 @@ export async function POST(request: Request) {
       from: `WRPX Leads <${leadFromEmail}>`,
       to: [leadToEmail],
       subject,
+      replyTo: enquiry.email,
       html,
     });
 
