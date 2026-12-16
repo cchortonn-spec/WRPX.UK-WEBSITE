@@ -1081,6 +1081,22 @@ a[href^="tel"]:hover {
   outline-offset: 2px;
 }
 
+/* Extra commercial fields shown when "Business" is selected on the quote form */
+.commercial-enquiry-fields {
+  animation: commercial-fields-in 0.2s ease-out;
+}
+
+@keyframes commercial-fields-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* =========================================================
    Owner dashboard (/dashboard)
    Fluid layout: works on a narrow cover screen (~360px), a wide

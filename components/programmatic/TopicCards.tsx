@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { TopicCard } from "@/lib/programmatic-pages";
+import { resolveLocationHref } from "@/lib/location-redirects";
 
 type TopicCardsProps = {
   cards: TopicCard[];
@@ -18,7 +19,7 @@ export default function TopicCards({ cards, citySlug, cityName }: TopicCardsProp
           {cards.map((card) => (
             <Link
               key={card.title}
-              href={`/locations/${citySlug}/${card.serviceSlug}`}
+              href={resolveLocationHref(`/locations/${citySlug}/${card.serviceSlug}`)}
               className="rounded-lg border border-border bg-card p-6 transition-colors hover:border-accent"
             >
               <p className="font-bold text-foreground">{card.title}</p>

@@ -1,4 +1,11 @@
 import type { NextConfig } from "next";
+import { locationRedirects } from "./lib/location-redirects";
+
+// skipTrailingSlashRedirect is on, so each old URL needs a rule with and without the slash.
+const locationRedirectRules = locationRedirects.flatMap(({ from, to }) => [
+  { source: from, destination: to, statusCode: 301 as const },
+  { source: from.replace(/\/$/, ""), destination: to, statusCode: 301 as const },
+]);
 
 const nextConfig: NextConfig = {
   trailingSlash: true,
@@ -40,6 +47,7 @@ const nextConfig: NextConfig = {
         destination: "/kitchen-wrapping-cost/",
         statusCode: 301,
       },
+      ...locationRedirectRules,
     ];
   },
 };

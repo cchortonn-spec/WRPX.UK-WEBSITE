@@ -10,7 +10,7 @@ export function Footer() {
   return (
     <footer className="border-t border-border bg-card">
       <div className="container mx-auto max-w-6xl px-4 py-12">
-        <div className="grid gap-8 sm:grid-cols-3">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <h3 className="mb-3 text-sm font-semibold text-card-foreground">
               Services
@@ -32,18 +32,50 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/commercial-installation/" className="text-muted hover:text-accent">
-                  Commercial Installation
-                </Link>
-              </li>
-              <li>
-                <Link href="/white-label-graphics-installation/" className="text-muted hover:text-accent">
-                  White-label install
-                </Link>
-              </li>
-              <li>
                 <Link href="/window-film/" className="text-muted hover:text-accent">
                   Window Film
+                </Link>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3 className="mb-3 text-sm font-semibold text-card-foreground">
+              Commercial
+            </h3>
+            <ul className="space-y-2">
+              <li>
+                <Link href="/architectural-vinyl-film/" className="text-muted hover:text-accent">
+                  Architectural Wrapping
+                </Link>
+              </li>
+              <li>
+                <Link href="/architectural-wrap-retail/" className="text-muted hover:text-accent">
+                  Retail Counters &amp; Fixtures
+                </Link>
+              </li>
+              <li>
+                <Link href="/architectural-wrap-hotels/" className="text-muted hover:text-accent">
+                  Hotels
+                </Link>
+              </li>
+              <li>
+                <Link href="/architectural-wrap-offices/" className="text-muted hover:text-accent">
+                  Offices
+                </Link>
+              </li>
+              <li>
+                <Link href="/architectural-wrap-restaurants/" className="text-muted hover:text-accent">
+                  Restaurants &amp; Pubs
+                </Link>
+              </li>
+              <li>
+                <Link href="/projects/" className="text-muted hover:text-accent">
+                  Projects
+                </Link>
+              </li>
+              <li>
+                <Link href="/commercial-installation/" className="text-muted hover:text-accent">
+                  Commercial Graphics
                 </Link>
               </li>
             </ul>

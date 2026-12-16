@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cities, services, isReleasedCity } from "@/lib/programmatic-pages";
+import { resolveLocationHref } from "@/lib/location-redirects";
 
 type CityParams = {
   city: string;
@@ -64,7 +65,7 @@ export default async function CityHubPage({ params }: { params: Promise<CityPara
             {services.map((service) => (
               <Link
                 key={service.slug}
-                href={`/locations/${city.slug}/${service.slug}`}
+                href={resolveLocationHref(`/locations/${city.slug}/${service.slug}`)}
                 className="rounded-lg border border-border bg-card p-6 transition-colors hover:border-accent"
               >
                 <p className="font-bold text-foreground">{service.name}</p>

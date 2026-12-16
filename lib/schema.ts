@@ -24,6 +24,8 @@ export function getLocalBusinessSchema() {
       "Appliance Wrapping",
       "Window Film Installation",
       "Architectural Vinyl Film",
+      "Commercial Architectural Wrapping",
+      "Retail Counter Wrapping",
       "Commercial Vinyl Graphics",
       "Wall Wraps",
       "Floor Graphics",
@@ -110,6 +112,15 @@ export function getLocalBusinessSchema() {
             "@type": "Service",
             name: "Window Film Installation",
             description: "Frosted, privacy, solar control, one-way mirror and decorative window film installation.",
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Commercial Architectural Wrapping",
+            description:
+              "Architectural vinyl wrapping for retail counters, hotel and office furniture, restaurant and pub interiors, washrooms and fitted commercial surfaces across Yorkshire.",
           },
         },
         {

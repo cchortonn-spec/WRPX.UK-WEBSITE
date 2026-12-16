@@ -271,24 +271,17 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
             </button>
             {commercialOpen && (
               <ul className="mt-1 space-y-1 pl-4">
-                <li>
-                  <Link
-                    href="/architectural-vinyl-film/"
-                    className="block py-1.5 text-sm text-card-foreground hover:text-accent"
-                    onClick={onClose}
-                  >
-                    Architectural Vinyl Film
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/architectural-vinyl-finishes/"
-                    className="block py-1.5 text-sm text-card-foreground hover:text-accent"
-                    onClick={onClose}
-                  >
-                    Vinyl Finishes
-                  </Link>
-                </li>
+                {nav.commercial.map((item) => (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      className="block py-1.5 text-sm text-card-foreground hover:text-accent"
+                      onClick={onClose}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
                 <li>
                   <Link
                     href="/window-film/"
@@ -296,33 +289,6 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
                     onClick={onClose}
                   >
                     Window Film
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/commercial-installation/"
-                    className="block py-1.5 text-sm text-card-foreground hover:text-accent"
-                    onClick={onClose}
-                  >
-                    Commercial & Retail
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/white-label-graphics-installation/"
-                    className="block py-1.5 text-sm text-card-foreground hover:text-accent"
-                    onClick={onClose}
-                  >
-                    White-Label Install
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/kitchen-wrapping-training/"
-                    className="block py-1.5 text-sm text-card-foreground hover:text-accent"
-                    onClick={onClose}
-                  >
-                    Kitchen Wrapping Training
                   </Link>
                 </li>
               </ul>
@@ -378,12 +344,14 @@ export function Header() {
   const pathname = usePathname();
   const overHero = pathname === "/" && useImmersiveHero;
   const [servicesOpen, setServicesOpen] = useState(false);
+  const [commercialNavOpen, setCommercialNavOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
   const [locationsOpen, setLocationsOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const closeAll = () => {
     setServicesOpen(false);
+    setCommercialNavOpen(false);
     setAboutOpen(false);
     setLocationsOpen(false);
   };
@@ -435,9 +403,22 @@ export function Header() {
             links={nav.services}
             open={servicesOpen}
             onToggle={() => {
+              setCommercialNavOpen(false);
               setAboutOpen(false);
               setLocationsOpen(false);
               setServicesOpen((v) => !v);
+            }}
+            onClose={closeAll}
+          />
+          <Dropdown
+            label="Commercial"
+            links={nav.commercial}
+            open={commercialNavOpen}
+            onToggle={() => {
+              setServicesOpen(false);
+              setAboutOpen(false);
+              setLocationsOpen(false);
+              setCommercialNavOpen((v) => !v);
             }}
             onClose={closeAll}
           />
@@ -453,6 +434,7 @@ export function Header() {
             open={aboutOpen}
             onToggle={() => {
               setServicesOpen(false);
+              setCommercialNavOpen(false);
               setLocationsOpen(false);
               setAboutOpen((v) => !v);
             }}
@@ -464,6 +446,7 @@ export function Header() {
             open={locationsOpen}
             onToggle={() => {
               setServicesOpen(false);
+              setCommercialNavOpen(false);
               setAboutOpen(false);
               setLocationsOpen((v) => !v);
             }}

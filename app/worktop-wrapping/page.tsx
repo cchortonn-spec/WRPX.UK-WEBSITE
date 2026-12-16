@@ -123,28 +123,28 @@ export default function WorktopWrappingPage() {
               and FAQs.
             </p>
             <div className="mt-4 flex flex-wrap gap-3 text-sm">
-              <Link href="/locations/sheffield/worktop-vinyl-wrapping" className="text-accent hover:underline">
+              <Link href="/worktop-wrapping-sheffield/" className="text-accent hover:underline">
                 Sheffield
               </Link>
-              <Link href="/locations/leeds/worktop-vinyl-wrapping" className="text-accent hover:underline">
+              <Link href="/worktop-wrapping-leeds/" className="text-accent hover:underline">
                 Leeds
               </Link>
-              <Link href="/locations/doncaster/worktop-vinyl-wrapping" className="text-accent hover:underline">
+              <Link href="/worktop-wrapping-doncaster/" className="text-accent hover:underline">
                 Doncaster
               </Link>
-              <Link href="/locations/rotherham/worktop-vinyl-wrapping" className="text-accent hover:underline">
+              <Link href="/worktop-wrapping-rotherham/" className="text-accent hover:underline">
                 Rotherham
               </Link>
-              <Link href="/locations/barnsley/worktop-vinyl-wrapping" className="text-accent hover:underline">
+              <Link href="/worktop-wrapping-barnsley/" className="text-accent hover:underline">
                 Barnsley
               </Link>
-              <Link href="/locations/huddersfield/worktop-vinyl-wrapping" className="text-accent hover:underline">
+              <Link href="/worktop-wrapping-huddersfield/" className="text-accent hover:underline">
                 Huddersfield
               </Link>
-              <Link href="/locations/chesterfield/worktop-vinyl-wrapping" className="text-accent hover:underline">
+              <Link href="/worktop-wrapping-chesterfield/" className="text-accent hover:underline">
                 Chesterfield
               </Link>
-              <Link href="/locations/nottingham/worktop-vinyl-wrapping" className="text-accent hover:underline">
+              <Link href="/locations/nottingham/worktop-vinyl-wrapping/" className="text-accent hover:underline">
                 Nottingham
               </Link>
             </div>
