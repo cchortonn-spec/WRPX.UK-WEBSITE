@@ -89,7 +89,7 @@ The `/locations/{city}/{service}/` pages duplicated the hand-written city pages,
 How it is set up:
 
 - One list in `lib/location-redirects.ts` drives everything: the redirects in `next.config.ts` (permanent `301`, both with and without the trailing slash), removal from `app/sitemap.ts`, and internal links (they now point straight at the destination).
-- Each old URL maps to exactly one destination, and every destination returns 200 (no chains). Tested locally on 2026-12-16: all 55 correct.
+- Each old URL maps to exactly one destination, and every destination returns 200 (no chains). This includes visits to `wrpx.co.uk` without "www", which go straight to the www destination in one hop. Tested locally on 2026-12-16: all 55 correct in all 4 variants (www and apex, with and without the trailing slash).
 - The city links on `/worktop-wrapping/`, `/window-film/` and `/commercial-installation/` now point at the hand-written city pages. On `/architectural-vinyl-film/` the city links are now plain text, because each one would have redirected back to the same page.
 - `/locations/` and the `/locations/{city}/` hubs stay live. Their links now go straight to the destinations.
 - Cupboard-door pages go to the kitchen city page: the cupboard content was kitchen cupboard doors, which the kitchen city pages cover. Reverse this if you disagree.

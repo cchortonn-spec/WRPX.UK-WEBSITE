@@ -7,6 +7,13 @@ const locationRedirectRules = locationRedirects.flatMap(({ from, to }) => [
   { source: from.replace(/\/$/, ""), destination: to, statusCode: 301 as const },
 ]);
 
+// Must sit before the broad apex rule, or apex visitors get two hops (apex -> www, then www -> new page).
+const apexLocationRedirectRules = locationRedirectRules.map((rule) => ({
+  ...rule,
+  has: [{ type: "host" as const, value: "wrpx.co.uk" }],
+  destination: `https://www.wrpx.co.uk${rule.destination}`,
+}));
+
 const nextConfig: NextConfig = {
   trailingSlash: true,
   // Meta POSTs to /api/whatsapp/webhook (no trailing slash). Without this,
@@ -48,6 +55,7 @@ const nextConfig: NextConfig = {
         destination: "https://www.wrpx.co.uk/kitchen-wrapping-cost/",
         statusCode: 301,
       },
+      ...apexLocationRedirectRules,
       {
         source: apexPage,
         has: [
