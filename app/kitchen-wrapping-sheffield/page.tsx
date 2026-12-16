@@ -22,9 +22,9 @@ const sheffieldPhotos = photosByName(
 );
 
 export const metadata: Metadata = {
-  title: "Kitchen Wrapping Sheffield | 5-Year Guarantee | Free Survey",
+  title: "Kitchen Wrapping Sheffield | 5-Year Guarantee | WRPX",
   description:
-    "WRPX wraps kitchens across Sheffield — doors, drawer fronts, worktops and frames in premium 3M and CoverStyl vinyl. 5-year guarantee. Free survey, fixed quote. Call 07398 395417.",
+    "Solid carcasses, a dated finish? We wrap Sheffield kitchens in premium matt, wood and stone, supply and fit, without replacing the units. Free survey.",
   alternates: { canonical: "https://www.wrpx.co.uk/kitchen-wrapping-sheffield/" },
 };
 
@@ -274,7 +274,7 @@ export default function KitchenWrappingSheffieldPage() {
             shifts once we&apos;re on site. For a full breakdown of what affects
             the price, see our{" "}
             <Link href="/kitchen-wrapping-cost/" className="text-accent hover:underline">
-              kitchen wrapping cost guide
+              kitchen wrapping prices
             </Link>
             .
           </p>

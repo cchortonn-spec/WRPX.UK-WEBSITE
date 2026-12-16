@@ -13,9 +13,9 @@ import { FaqAccordion } from "@/components/FaqAccordion";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 
 export const metadata: Metadata = {
-  title: "Kitchen Wrapping Service South Yorkshire | Doors, Frames & Worktops",
+  title: "Kitchen Wrapping UK | Doors, Worktops and Splashbacks | WRPX",
   description:
-    "Kitchen wrapping South Yorkshire — doors, worktops, frames in 1–3 days. From £1,350 full kitchen. Free survey, fixed quote. Sheffield, Leeds, Doncaster & more.",
+    "Keep your kitchen, change the look. WRPX wraps doors, worktops and splashbacks in premium architectural finishes, supply and fit across the UK. Free survey.",
   alternates: { canonical: "https://www.wrpx.co.uk/kitchen-wrapping/" },
 };
 
@@ -435,7 +435,7 @@ export default function KitchenWrappingPage() {
           <p className="mt-8 text-center text-sm text-muted">
             Want the detail? See our{" "}
             <Link href="/kitchen-wrapping-cost/" className="link-subtle">
-              UK kitchen wrapping cost guide
+              kitchen wrapping prices
             </Link>{" "}
             for a full breakdown and price table.
           </p>

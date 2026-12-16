@@ -1,13 +1,20 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { track } from "@vercel/analytics";
 import { siteConfig } from "@/lib/site-config";
-import { sendGaEvent } from "@/lib/ga";
+import { trackPublicEvent } from "@/lib/public-analytics";
 import { trackEvent } from "@/lib/track-client";
 
 const FIELD_CLASS =
   "w-full rounded border border-border bg-background px-3 py-2 text-foreground placeholder:text-muted focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent";
+
+// Same practical rule the enquiry API uses (zod email): a real address with a domain.
+const EMAIL_PATTERN =
+  /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/;
+
+function isValidEmail(value: string) {
+  return EMAIL_PATTERN.test(value.trim());
+}
 
 export function QuoteForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
@@ -28,12 +35,21 @@ export function QuoteForm() {
     if (status === "sending") return;
 
     setError("");
-    setStatus("sending");
 
     const data = new FormData(event.currentTarget);
+    const email = String(data.get("email") ?? "").trim();
+    if (!isValidEmail(email)) {
+      setError("Please enter a valid email address.");
+      setStatus("idle");
+      return;
+    }
+
+    setStatus("sending");
+
     const payload = {
       name: String(data.get("name") ?? ""),
       phone: String(data.get("phone") ?? ""),
+      email,
       postcode: String(data.get("postcode") ?? ""),
       description: String(data.get("description") ?? ""),
       contact_time: String(data.get("contact_time") ?? "any"),
@@ -59,12 +75,12 @@ export function QuoteForm() {
       }
 
       // Counted once, only after the enquiry has really been sent.
-      track("Contact Form Submitted", {
-        path: window.location.pathname,
-        form: "contact",
+      const pagePath = window.location.pathname;
+      trackPublicEvent("generate_lead", {
+        form_name: "contact",
+        form_location: pagePath,
       });
-      trackEvent({ event_type: "contact_form", page_url: window.location.pathname });
-      sendGaEvent("contact_form_submit", { form: "contact", customer_type: payload.customer_type });
+      trackEvent({ event_type: "contact_form", page_url: pagePath });
 
       setStatus("sent");
     } catch (err) {
@@ -82,7 +98,7 @@ export function QuoteForm() {
       <div ref={thanksRef} className="space-y-2" role="status">
         <h2 className="text-xl font-semibold text-foreground">Thanks, we&apos;ve got your enquiry</h2>
         <p className="text-muted">
-          We&apos;ll be in touch soon on the number you gave us. If it&apos;s urgent, call{" "}
+          We&apos;ll be in touch soon by email, or on the number you gave us. If it&apos;s urgent, call{" "}
           <a href={`tel:${siteConfig.phoneE164}`} className="text-accent hover:underline">
             {siteConfig.phone}
           </a>
@@ -156,6 +172,23 @@ export function QuoteForm() {
           required
           className={FIELD_CLASS}
           placeholder={siteConfig.phone}
+        />
+      </div>
+      <div>
+        <label htmlFor="quote-email" className="mb-1 block text-sm text-muted">
+          Email address
+        </label>
+        <input
+          id="quote-email"
+          name="email"
+          type="email"
+          required
+          autoComplete="email"
+          inputMode="email"
+          pattern="[A-Za-z0-9._%+\-]+@[A-Za-z0-9][A-Za-z0-9.\-]*\.[A-Za-z]{2,}"
+          title="Enter an email address like name@example.com"
+          className={FIELD_CLASS}
+          placeholder="you@example.com"
         />
       </div>
       <div>

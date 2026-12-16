@@ -10,9 +10,9 @@ const manchesterPhotos = photosByName(
 );
 
 export const metadata: Metadata = {
-  title: "Kitchen Wrapping Manchester | 5-Year Guarantee | Free Survey | WRPX",
+  title: "Kitchen Wrapping in Manchester | Premium Finishes | WRPX",
   description:
-    "WRPX wraps kitchens across Manchester — doors, drawer fronts, worktops and frames in premium 3M and CoverStyl vinyl. 5-year guarantee. Free survey, fixed quote. Call 07398 395417.",
+    "A kitchen that looks brand new, for a fraction of the cost of replacing it. Supply and fit kitchen wrapping across Manchester. Free survey, fixed quote.",
   alternates: { canonical: "https://www.wrpx.co.uk/kitchen-wrapping-manchester/" },
 };
 
@@ -190,11 +190,11 @@ export default function KitchenWrappingManchesterPage() {
           <p className="mt-4 text-muted leading-relaxed">
             Full kitchens with worktops from around <strong>£1,350</strong>. Price depends
             on door count, finish and whether worktops are included. Worktop-only wraps start from
-            around £350. See our{" "}
+            around £350. See{" "}
             <Link href="/kitchen-wrapping-cost/" className="text-accent hover:underline">
-              kitchen wrapping cost guide
-            </Link>{" "}
-            for a full breakdown.
+              how much a kitchen wrap costs
+            </Link>
+            .
           </p>
         </div>
       </section>

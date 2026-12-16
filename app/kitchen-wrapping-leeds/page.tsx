@@ -11,9 +11,9 @@ const leedsPhotos = photosByName(
  
 
 export const metadata: Metadata = {
-  title: "Kitchen Wrapping Leeds | 5-Year Guarantee | Free Survey",
+  title: "Kitchen Wrapping in Leeds | We Supply and Fit | WRPX",
   description:
-    "WRPX wraps kitchens across Leeds — doors, drawer fronts, worktops and frames in premium 3M and CoverStyl vinyl. 5-year guarantee. Free survey, fixed quote. Call 07398 395417.",
+    "Give your Leeds kitchen a new look without replacing it. Doors, worktops and panels in premium architectural finishes, supply and fit. Free survey.",
   alternates: { canonical: "https://www.wrpx.co.uk/kitchen-wrapping-leeds/" },
 };
 
@@ -139,8 +139,8 @@ export default function KitchenWrappingLeedsPage() {
           </h2>
           <p className="mt-4 text-muted leading-relaxed">
             Full kitchens with worktops from around <strong>£1,350</strong>. Price depends on door count, finish and worktops.
-            Travel to LS postcodes is included in the quote. Worktop-only wraps from around £350. See the{" "}
-            <Link href="/kitchen-wrapping-cost/" className="text-accent hover:underline">kitchen wrapping cost guide</Link>.
+            Travel to LS postcodes is included in the quote. Worktop-only wraps from around £350. See{" "}
+            <Link href="/kitchen-wrapping-cost/" className="text-accent hover:underline">typical kitchen wrapping prices</Link>.
           </p>
           <p className="mt-4 text-muted leading-relaxed">
             See completed jobs in our{" "}
