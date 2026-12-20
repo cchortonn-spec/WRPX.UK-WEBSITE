@@ -71,6 +71,16 @@ Hospitality query `reliable furniture wrap installers for hospitality`: 150 impr
 - Dropbox "30.10.26" = Hollingwood pub washrooms, with Box Construction (Chesterfield area).
 - Dropbox "07.12 26" = London hospitality bar counter.
 - OK to name Box Construction and the Post Office on the site. All imported photos approved.
+- Dropbox "leicester" = The Grand Hotel, Leicester, lift interior (confirmed 2026-12-16). Wall panels, ceiling and button panel wrapped. Done as a subcontractor; the contractor is not named. OK to name the hotel. Do not state the number of lifts on the site.
+
+### 2026-12-16 — Commercial hub redesign and Grand Hotel project
+
+| Page / area | Change |
+|---|---|
+| `/architectural-vinyl-film/` | Redesigned in the kitchen page's style: concept reception hero (labelled "Concept image"), stats, project cards, interactive Cover Styl sample viewer (WhatsApp "Request this sample"), sample books with covers, visualiser band, sectors, process, contractors, FAQ with FAQPage schema |
+| `/projects/grand-hotel-lift-wrap-leicester/` | New case study: 10 photos chosen from 39 (blurry, duplicate and ceiling-only shots dropped) |
+| `/architectural-wrap-hotels/` | Grand Hotel lift is now the main hotel proof; lift interiors added to surfaces and FAQ |
+| `/projects/`, sitemap | Grand Hotel added |
 
 #### Search Console check still needed (user)
 

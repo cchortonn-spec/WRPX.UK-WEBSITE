@@ -24,7 +24,8 @@ export const metadata: Metadata = {
 const SURVEY_HREF = "/contact/";
 const HERO = "/images/commercial-hero/commercial-reception-woodgrain-wrap-hero";
 
-const [postOffice, hollingwood, londonBar, londonBarWide] = photosByName(
+const [grandHotel, postOffice, hollingwood, londonBar, londonBarWide] = photosByName(
+  "grand-hotel-lift-wrap-leicester-01",
   "post-office-counter-vinyl-wrap-sheffield-after-01",
   "hollingwood-pub-washroom-wrap-06",
   "london-bar-counter-wrap-09",
@@ -39,6 +40,13 @@ const stats = [
 ];
 
 const projects = [
+  {
+    photo: grandHotel,
+    place: "Leicester · Hotel",
+    title: "The Grand Hotel lift",
+    body: "Scratched metal lift panels, ceiling and button panel wrapped in warm wood-effect film.",
+    href: "/projects/grand-hotel-lift-wrap-leicester/",
+  },
   {
     photo: postOffice,
     place: "Sheffield · Retail",
@@ -100,13 +108,13 @@ const sampleBooks = [
 
 const surfaces = [
   "Reception desks",
+  "Lift interiors",
   "Retail counters & till points",
   "Bar fronts & back bars",
   "Washroom vanities & WC panels",
   "Doors & frames",
   "Wall panels & columns",
   "Fitted office furniture",
-  "Display fixtures & plinths",
 ];
 
 const sectors = [
@@ -282,7 +290,7 @@ export default function ArchitecturalVinylFilmPage() {
             Real commercial jobs
           </h2>
           <p className="kw-section-lead">
-            Counters, bars and washrooms we&apos;ve wrapped. Click through for the full photo set.
+            Hotel lifts, counters, bars and washrooms we&apos;ve wrapped. Click through for the full photo set.
           </p>
           <div className="cm-project-grid">
             {projects.map((project) => (

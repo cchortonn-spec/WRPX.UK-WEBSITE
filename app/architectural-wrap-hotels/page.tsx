@@ -4,7 +4,10 @@ import Link from "next/link";
 import { photosByName } from "@/lib/portfolio";
 import { getServiceSchema } from "@/lib/schema";
 
-const londonBarPhoto = photosByName("london-bar-counter-wrap-09")[0];
+const [grandHotelBefore, grandHotelAfter] = photosByName(
+  "grand-hotel-lift-wrap-leicester-08",
+  "grand-hotel-lift-wrap-leicester-01",
+);
 
 export const metadata: Metadata = {
   title: "Hotel Interior Vinyl Wrapping | Furniture, Reception & Panels | WRPX",
@@ -56,7 +59,7 @@ const buyerQuestions = [
 const faqItems = [
   {
     q: "What hotel surfaces can be vinyl wrapped?",
-    a: "Reception desk fascias and panel faces, guest-room wardrobe and bedside panels, in-room kitchenette doors and end panels, lift lobby cladding, built-in joinery and flat wall panels. Heavily textured mouldings and damaged substrates are poor candidates — we confirm suitability at survey.",
+    a: "Reception desk fascias and panel faces, guest-room wardrobe and bedside panels, in-room kitchenette doors and end panels, lift interiors and lift lobby cladding, built-in joinery and flat wall panels. Heavily textured mouldings and damaged substrates are poor candidates — we confirm suitability at survey.",
   },
   {
     q: "Can you work around guests or do you need full void access?",
@@ -158,9 +161,9 @@ export default function ArchitecturalWrapHotelsPage() {
               </p>
             </div>
             <div className="card-float p-6">
-              <h3 className="text-base font-semibold text-foreground">Corridor and lobby panels</h3>
+              <h3 className="text-base font-semibold text-foreground">Lifts, corridors and lobbies</h3>
               <p className="mt-3 text-sm text-muted leading-relaxed">
-                Lift lobby cladding, corridor feature panels and seating surrounds on flat substrates. Each element is assessed for film suitability — especially where fire strategy or door ratings apply.
+                Lift interior wall panels, ceilings and button panels, plus lift lobby cladding, corridor feature panels and seating surrounds on flat substrates. Each element is assessed for film suitability — especially where fire strategy or door ratings apply.
               </p>
             </div>
             <div className="card-float p-6">
@@ -182,32 +185,47 @@ export default function ArchitecturalWrapHotelsPage() {
       <section className="bg-card px-4 py-16">
         <div className="container mx-auto max-w-5xl">
           <h2 className="mb-6 text-2xl font-semibold text-foreground md:text-3xl">
-            Hospitality counter evidence — London bar wrap
+            Hotel project — The Grand Hotel, Leicester
           </h2>
           <div className="grid gap-8 lg:grid-cols-2 lg:items-center">
-            <p className="text-muted leading-relaxed">
-              Our{" "}
-              <Link href="/projects/london-bar-counter-wrap/" className="text-accent hover:underline">
-                London bar counter wrap
-              </Link>{" "}
-              shows architectural film on a hospitality bar run — white wrapped top and charcoal panelled front, worked around mouldings on site. It is a bar and counter job in London, not evidence of a London office or a hotel brand programme — useful reference for in-house bar counters within hotel F&amp;B spaces.
-            </p>
-            <figure className="card-float overflow-hidden">
-              <div className="relative aspect-[4/3]">
-                <Image
-                  src={londonBarPhoto.src}
-                  alt={londonBarPhoto.alt}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                />
-              </div>
-              <figcaption className="border-t border-border px-4 py-3 text-sm text-muted">
+            <div className="text-muted leading-relaxed">
+              <p>
+                At{" "}
+                <Link href="/projects/grand-hotel-lift-wrap-leicester/" className="text-accent hover:underline">
+                  The Grand Hotel in Leicester
+                </Link>{" "}
+                we wrapped a guest lift: scratched bronze metal wall panels in a
+                warm wood-effect film, with the ceiling and button panel finished to
+                match. The original panels stayed in place, so the lift was back in
+                service quickly.
+              </p>
+              <p className="mt-4">
+                For hotel bars and restaurants, see our{" "}
                 <Link href="/projects/london-bar-counter-wrap/" className="text-accent hover:underline">
-                  London bar counter case study
+                  London bar counter wrap
                 </Link>
-              </figcaption>
-            </figure>
+                .
+              </p>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              {[
+                { photo: grandHotelBefore, label: "Before" },
+                { photo: grandHotelAfter, label: "After" },
+              ].map(({ photo, label }) => (
+                <figure key={label} className="card-float overflow-hidden">
+                  <div className="relative aspect-[3/4]">
+                    <Image
+                      src={photo.src}
+                      alt={photo.alt}
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 1024px) 50vw, 25vw"
+                    />
+                    <span className={`kw-tag${label === "After" ? " kw-tag-after" : ""}`}>{label}</span>
+                  </div>
+                </figure>
+              ))}
+            </div>
           </div>
         </div>
       </section>

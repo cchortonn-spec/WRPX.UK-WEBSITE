@@ -56,6 +56,8 @@ const HOLLINGWOOD = "/images/hollingwood-pub-washroom-wrap-chesterfield";
 const HOLLINGWOOD_PAGE = "/projects/hollingwood-pub-washroom-wrap/";
 const LONDON_BAR = "/images/london-bar-counter-wrap";
 const LONDON_BAR_PAGE = "/projects/london-bar-counter-wrap/";
+const GRAND_HOTEL = "/images/grand-hotel-lift-wrap-leicester";
+const GRAND_HOTEL_PAGE = "/projects/grand-hotel-lift-wrap-leicester/";
 const SHEFFIELD_WHITE = "/images/white-marble-worktop-wrap-sheffield";
 const YORK_OAK = "/images/oak-effect-worktop-wrap-york";
 const LEEDS_GREEN = "/images/forest-green-kitchen-wrap-leeds";
@@ -67,6 +69,17 @@ const SHEFFIELD_MARBLE = "/images/marble-worktop-splashback-wrap-sheffield";
  * Waverley is in Sheffield; the front-door frosted film (Memood) is in Nottingham.
  */
 const novemberProjects: PortfolioPhoto[] = [
+  // The Grand Hotel, Leicester — lift interior: wall panels, ceiling and button panel.
+  { src: `${GRAND_HOTEL}/grand-hotel-lift-wrap-leicester-01.jpg`, alt: "Hotel lift interior wrapped in wood-effect architectural film, The Grand Hotel Leicester", caption: "Hotel lift wrap, Leicester", projectLine: "Lift wall panels, ceiling and button panel wrapped", categories: ["commercial"], town: "Leicester", featured: true, href: GRAND_HOTEL_PAGE },
+  { src: `${GRAND_HOTEL}/grand-hotel-lift-wrap-leicester-02.jpg`, alt: "Wood-effect wrapped lift walls beside the steel doors, The Grand Hotel Leicester", caption: "Wrapped lift walls, Leicester", projectLine: "Wood-effect film on the lift side walls", categories: ["commercial"], town: "Leicester", href: GRAND_HOTEL_PAGE },
+  { src: `${GRAND_HOTEL}/grand-hotel-lift-wrap-leicester-03.jpg`, alt: "Wrapped lift button panel between wood-effect wall panels, The Grand Hotel Leicester", caption: "Button panel and walls, Leicester", projectLine: "Button panel wrapped to match the new walls", categories: ["commercial"], town: "Leicester", href: GRAND_HOTEL_PAGE },
+  { src: `${GRAND_HOTEL}/grand-hotel-lift-wrap-leicester-04.jpg`, alt: "Lift button panel wrapped in white with wood-effect walls either side, Leicester hotel", caption: "Button panel, Leicester", projectLine: "Curved button panel wrapped around the controls", categories: ["commercial"], town: "Leicester", href: GRAND_HOTEL_PAGE },
+  { src: `${GRAND_HOTEL}/grand-hotel-lift-wrap-leicester-05.jpg`, alt: "Wrapped hotel lift with button panel, handrail and wood-effect walls, Leicester", caption: "Lift interior, Leicester", projectLine: "Walls, ceiling and controls finished together", categories: ["commercial"], town: "Leicester", href: GRAND_HOTEL_PAGE },
+  { src: `${GRAND_HOTEL}/grand-hotel-lift-wrap-leicester-06.jpg`, alt: "Back wall of a hotel lift wrapped in wood-effect film below the handrail, Leicester", caption: "Back wall after, Leicester", projectLine: "Scratched metal back wall now wood-effect", categories: ["commercial"], town: "Leicester", href: GRAND_HOTEL_PAGE },
+  { src: `${GRAND_HOTEL}/grand-hotel-lift-wrap-leicester-07.jpg`, alt: "Hotel lift wall panel part-way through architectural wrapping, Leicester", caption: "During — panel being wrapped, Leicester", projectLine: "Film applied panel by panel on site", categories: ["commercial"], town: "Leicester", href: GRAND_HOTEL_PAGE },
+  { src: `${GRAND_HOTEL}/grand-hotel-lift-wrap-leicester-08.jpg`, alt: "Hotel lift before wrapping with scratched bronze metal wall panels, Leicester", caption: "Before — scratched lift panels, Leicester", projectLine: "Original bronze metal finish before the wrap", categories: ["commercial"], town: "Leicester", href: GRAND_HOTEL_PAGE },
+  { src: `${GRAND_HOTEL}/grand-hotel-lift-wrap-leicester-09.jpg`, alt: "Lift back wall before wrapping, worn dark metal panels, Leicester hotel", caption: "Before — back wall, Leicester", projectLine: "Worn back wall before the wood-effect wrap", categories: ["commercial"], town: "Leicester", href: GRAND_HOTEL_PAGE },
+  { src: `${GRAND_HOTEL}/grand-hotel-lift-wrap-leicester-10.jpg`, alt: "Close-up of scratches on lift wall panels before wrapping, Leicester", caption: "Before — scratch damage, Leicester", projectLine: "Scuffs and scratches covered by the new film", categories: ["commercial"], town: "Leicester", href: GRAND_HOTEL_PAGE },
   // London bar counter — hospitality bar top and front panels.
   { src: `${LONDON_BAR}/london-bar-counter-wrap-09.jpg`, alt: "Bar counter wrapped in white architectural film with dark grey panelled front, London", caption: "Bar counter wrap, London", projectLine: "Bar top and raised-panel front wrapped on site", categories: ["commercial"], town: "London", featured: true, href: LONDON_BAR_PAGE },
   { src: `${LONDON_BAR}/london-bar-counter-wrap-12.jpg`, alt: "Finished white-wrapped bar counter with dark grey base panels and pendant lights, London", caption: "Finished bar run, London", projectLine: "White top and charcoal panels on the full bar run", categories: ["commercial"], town: "London", href: LONDON_BAR_PAGE },

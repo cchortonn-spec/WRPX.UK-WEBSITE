@@ -8,7 +8,7 @@ const PAGE_PATH = "/projects/";
 const PAGE_URL = `${siteConfig.domain}${PAGE_PATH}`;
 const TITLE = "Commercial Wrapping Projects | WRPX";
 const DESCRIPTION =
-  "Real commercial architectural wrapping projects by WRPX — retail counters, pub washrooms and hospitality bar refurbishment across Yorkshire and beyond.";
+  "Real commercial architectural wrapping projects by WRPX — hotel lifts, retail counters, pub washrooms and hospitality bars across Yorkshire and beyond.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -23,6 +23,13 @@ export const metadata: Metadata = {
 };
 
 const projects = [
+  {
+    href: "/projects/grand-hotel-lift-wrap-leicester/",
+    title: "Hotel lift wrap, The Grand Hotel Leicester",
+    summary: "Scratched metal lift panels, ceiling and button panel wrapped in a warm wood-effect finish.",
+    photo: photosByName("grand-hotel-lift-wrap-leicester-01")[0],
+    sector: "Hotel",
+  },
   {
     href: "/projects/post-office-counter-wrap-sheffield/",
     title: "Post Office counter wrap, Sheffield",
@@ -75,7 +82,7 @@ export default function ProjectsIndexPage() {
             Projects
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-muted leading-relaxed">
-            Real jobs — retail counters, hospitality bars and pub washrooms —
+            Real jobs — hotel lifts, retail counters, hospitality bars and pub washrooms —
             plus residential kitchen wrapping. Photos from sites we have worked
             on, not stock imagery.
           </p>
