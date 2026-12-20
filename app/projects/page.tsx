@@ -52,6 +52,13 @@ const projects = [
     sector: "Hospitality",
   },
   {
+    href: "/projects/reverse-vending-machine-wraps-doncaster/",
+    title: "Reverse vending machine wraps, Doncaster",
+    summary: "Four machines wrapped in printed vinyl and finished around the doors, flaps and sensors.",
+    photo: photosByName("reverse-vending-machine-wrap-doncaster-05")[0],
+    sector: "Equipment",
+  },
+  {
     href: "/projects/grey-kitchen-wrap-huddersfield/",
     title: "Grey kitchen wrap, Huddersfield",
     summary: "Cabinet doors, drawer fronts and end panels wrapped in a smooth grey finish.",
@@ -82,8 +89,8 @@ export default function ProjectsIndexPage() {
             Projects
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-muted leading-relaxed">
-            Real jobs — hotel lifts, retail counters, hospitality bars and pub washrooms —
-            plus residential kitchen wrapping. Photos from sites we have worked
+            Real jobs — hotel lifts, retail counters, hospitality bars, pub washrooms
+            and vending machines — plus residential kitchen wrapping. Photos from sites we have worked
             on, not stock imagery.
           </p>
         </div>

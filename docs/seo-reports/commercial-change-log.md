@@ -81,6 +81,8 @@ Hospitality query `reliable furniture wrap installers for hospitality`: 150 impr
 | `/projects/grand-hotel-lift-wrap-leicester/` | New case study: 10 photos chosen from 39 (blurry, duplicate and ceiling-only shots dropped) |
 | `/architectural-wrap-hotels/` | Grand Hotel lift is now the main hotel proof; lift interiors added to surfaces and FAQ |
 | `/projects/`, sitemap | Grand Hotel added |
+| `/gallery/` | Removed the 4 unnamed "Leicester lift interior" photos added on 2026-12-20 (same lift as the Grand Hotel job, so it no longer appears twice) |
+| `/projects/` | Doncaster reverse vending machine project added to the list |
 
 #### Search Console check still needed (user)
 
