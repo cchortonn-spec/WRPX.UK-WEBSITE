@@ -1,19 +1,23 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import { photosByName } from "@/lib/portfolio";
 import { getServiceSchema } from "@/lib/schema";
 
+const londonBarPhoto = photosByName("london-bar-counter-wrap-09")[0];
+
 export const metadata: Metadata = {
-  title: "Hotel Interior Vinyl Wrapping | Kitchen, Furniture & Surface Wrap | WRPX",
+  title: "Hotel Interior Vinyl Wrapping | Furniture, Reception & Panels | WRPX",
   description:
-    "Hotel interior vinyl wrapping across South Yorkshire and the East Midlands — kitchen surfaces, furniture, reception desks, doors and corridors. Commercial fit-out specification, minimal disruption, photographic sign-off.",
+    "Hotel interior vinyl wrapping across Yorkshire and the East Midlands — reception desks, bedroom furniture panels, guest kitchenettes and communal joinery. Phased access and agreed film samples.",
   alternates: {
     canonical: "https://www.wrpx.co.uk/architectural-wrap-hotels/",
   },
 };
 
 const serviceSchema = getServiceSchema(
-  "Hotel interior vinyl wrapping — surfaces, furniture and fit-out",
-  "Architectural vinyl wrapping for hotel interiors across South Yorkshire and the East Midlands. Kitchen surfaces, bedroom furniture, reception desks, corridor doors and communal areas wrapped in commercial-grade architectural film. Installation during void periods, out-of-hours access, photographic sign-off."
+  "Hotel interior vinyl wrapping — furniture, reception and fit-out surfaces",
+  "Architectural vinyl wrapping for hotel interiors: reception desks, bedroom furniture panels, guest kitchenettes, corridor joinery and communal areas across Yorkshire and the East Midlands. Phased installation in agreed access windows with sample sign-off."
 );
 
 const breadcrumbSchema = {
@@ -26,75 +30,61 @@ const breadcrumbSchema = {
   ],
 };
 
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "What hotel surfaces can be vinyl wrapped?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Most flat and near-flat interior surfaces: kitchen unit doors and drawers in staff or guest kitchenettes, bedroom furniture panels, wardrobe doors, reception desk fascias, corridor doors, lift lobby panels, built-in joinery and wall panels. Film is not suited to heavily textured surfaces or curved mouldings.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Can you work around guests or do you need full void access?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Both. For room-by-room programmes, we work a floor or wing at a time to minimise occupancy impact. For larger programmes, a full void or low-occupancy window is more efficient. We agree the access schedule with your operations team before we start.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How long does hotel vinyl wrapping last?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Commercial-grade architectural film in hotel interiors typically lasts 7–10 years under normal use. High-contact surfaces such as door edges and reception desks may show wear sooner depending on traffic levels. We specify film grade by application at survey.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Can you work as a subcontractor for our fit-out team?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes — white-label by default. We attend under your fit-out contractor's instructions, carry your paperwork, and report back to your project manager. Photographic documentation provided at sign-off. The hotel operator or brand sees your company throughout.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Do you cover hotel programmes outside South Yorkshire?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes. We cover South Yorkshire, the East Midlands, West Yorkshire and the wider M1/A1(M) corridor regularly. For multi-property hotel group programmes further afield, contact us to discuss scope.",
-      },
-    },
-  ],
-};
+const buyerQuestions = [
+  {
+    q: "Access and phasing — do you need a full void?",
+    a: "Not always. Floor-by-floor or wing-by-wing work is common on live hotels. A full void is faster for large scopes, but we agree the access plan with operations before mobilising — including housekeeping routes, guest noise and any overnight rules.",
+  },
+  {
+    q: "Cleaning and high-contact edges on reception furniture",
+    a: "Reception desks and corridor joinery see constant contact. We specify film grade and edge finishing for the cleaning regime you use, and flag areas where edges may need earlier maintenance. Harsh solvents and abrasive pads shorten film life on any finish.",
+  },
+  {
+    q: "Fire documentation for specified film",
+    a: "Where a project names a particular architectural film, we use manufacturer documentation for that product — class ratings and test references belong to the film specification, not a generic claim for every door or panel. Fire-rated doors and life-safety elements need their own compliance route; wrapping is assessed item by item at survey.",
+  },
+  {
+    q: "Sample matching across rooms or properties",
+    a: "Physical samples signed off before install are the reference. Woodgrain direction, gloss level and batch can vary between production runs — we order material to keep programmes consistent and discuss any batch change before it goes on wall.",
+  },
+  {
+    q: "Wrap versus replace for tired joinery",
+    a: "Wrapping suits sound, flat or near-flat carcasses where you want a new visual without strip-out. Swollen MDF, delaminating edges or structural damage usually needs repair or replacement first. We tell you which at survey so budgets stay honest.",
+  },
+];
 
 const faqItems = [
   {
     q: "What hotel surfaces can be vinyl wrapped?",
-    a: "Most flat and near-flat interior surfaces: kitchen unit doors and drawers in staff or guest kitchenettes, bedroom furniture panels, wardrobe doors, reception desk fascias, corridor doors, lift lobby panels, built-in joinery and wall panels. Film is not suited to heavily textured surfaces or curved mouldings.",
+    a: "Reception desk fascias and panel faces, guest-room wardrobe and bedside panels, in-room kitchenette doors and end panels, lift lobby cladding, built-in joinery and flat wall panels. Heavily textured mouldings and damaged substrates are poor candidates — we confirm suitability at survey.",
   },
   {
     q: "Can you work around guests or do you need full void access?",
-    a: "Both. For room-by-room programmes, we work a floor or wing at a time to minimise occupancy impact. For larger programmes, a full void or low-occupancy window is more efficient. We agree the access schedule with your operations team before we start.",
+    a: "Both approaches are used. Room-by-room phasing limits occupancy impact; voids help on larger scopes. The schedule is agreed with your operations team before we start.",
   },
   {
     q: "How long does hotel vinyl wrapping last?",
-    a: "Commercial-grade architectural film in hotel interiors typically lasts 7–10 years under normal use. High-contact surfaces such as door edges and reception desks may show wear sooner depending on traffic levels. We specify film grade by application at survey.",
+    a: "Interior film on hotel joinery often lasts many years with appropriate cleaning, though reception edges and corridor contact points may show wear sooner. We specify film by application at survey.",
   },
   {
     q: "Can you work as a subcontractor for our fit-out team?",
-    a: "Yes — white-label by default. We attend under your fit-out contractor's instructions, carry your paperwork, and report back to your project manager. Photographic documentation provided at sign-off. The hotel operator or brand sees your company throughout.",
+    a: "Yes — white-label by default. We attend under your contractor’s instructions, use your paperwork where required, and supply photographic sign-off in your format.",
   },
   {
     q: "Do you cover hotel programmes outside South Yorkshire?",
-    a: "Yes. We cover South Yorkshire, the East Midlands, West Yorkshire and the wider M1/A1(M) corridor regularly. For multi-property hotel group programmes further afield, contact us to discuss scope.",
+    a: "We regularly work across South Yorkshire, the East Midlands, West Yorkshire and the M1/A1(M) corridor. Wider multi-property programmes are quoted on scope and travel — contact us with locations and dates.",
   },
 ];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqItems.map(({ q, a }) => ({
+    "@type": "Question",
+    name: q,
+    acceptedAnswer: { "@type": "Answer", text: a },
+  })),
+};
 
 export default function ArchitecturalWrapHotelsPage() {
   return (
@@ -112,7 +102,6 @@ export default function ArchitecturalWrapHotelsPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
-      {/* Breadcrumb */}
       <section className="border-b border-border bg-card px-4 py-3">
         <div className="container mx-auto max-w-4xl">
           <nav className="text-sm text-muted">
@@ -120,32 +109,30 @@ export default function ArchitecturalWrapHotelsPage() {
             <span className="mx-2">›</span>
             <Link href="/architectural-vinyl-film/" className="text-accent hover:underline">Architectural Vinyl Film</Link>
             <span className="mx-2">›</span>
-            <span className="text-foreground">Hotel Interior Vinyl Wrapping</span>
+            <span className="text-foreground">Hotel interior vinyl wrapping</span>
           </nav>
         </div>
       </section>
 
-      {/* Hero */}
       <section className="border-b border-border bg-card py-16 md:py-20">
         <div className="container mx-auto max-w-4xl px-4">
           <h1 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">
-            Hotel interior vinyl wrapping — surfaces, furniture and fit-out
+            Hotel interior vinyl wrapping — reception, furniture and fitted joinery
           </h1>
           <p className="mt-5 text-lg text-muted leading-relaxed">
-            Architectural vinyl film gives hotel operators and fit-out contractors a faster, lower-cost route to refreshed interiors — without ripping out and replacing existing joinery and furniture. We wrap kitchen surfaces, bedroom furniture, reception desks, corridor doors and communal-area panels to commercial specification across South Yorkshire and the East Midlands.
+            Hotel refurbishments often need refreshed joinery without weeks of strip-out. We wrap reception desks, bedroom furniture panels, guest kitchenettes and communal joinery in commercial architectural film — phased around occupancy and agreed finish samples.
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
             <Link href="/contact/" className="btn-primary">
-              Request a Commercial Survey →
+              Request a commercial survey →
             </Link>
             <Link href="/architectural-vinyl-film/" className="btn-secondary">
-              Architectural Film Overview
+              Architectural film overview
             </Link>
           </div>
         </div>
       </section>
 
-      {/* What we wrap */}
       <section className="px-4 py-16">
         <div className="container mx-auto max-w-5xl">
           <h2 className="mb-10 text-2xl font-semibold text-foreground md:text-3xl">
@@ -153,128 +140,163 @@ export default function ArchitecturalWrapHotelsPage() {
           </h2>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             <div className="card-float p-6">
-              <h3 className="text-base font-semibold text-foreground">Guest kitchenettes</h3>
+              <h3 className="text-base font-semibold text-foreground">Reception desks and concierge joinery</h3>
               <p className="mt-3 text-sm text-muted leading-relaxed">
-                Apartment hotels and extended-stay rooms typically include small kitchen units. Wrapping the doors, drawer fronts and end panels refreshes the finish in a fraction of the time and cost of a full replacement.
+                Desk fascias, panel returns and built-in concierge units are the guest&apos;s first view. Stone-effect, brushed metal or solid colour film updates the desk without manufacturing a new carcass when the structure is sound.
               </p>
             </div>
             <div className="card-float p-6">
               <h3 className="text-base font-semibold text-foreground">Bedroom furniture panels</h3>
               <p className="mt-3 text-sm text-muted leading-relaxed">
-                Wardrobe doors, bedside unit fascias, headboard surrounds and desk panels are high-visibility surfaces. Film applied to a prepared substrate gives a consistent, brand-aligned finish across every room.
+                Wardrobe doors, bedside fascias, media units and desk panels across guest rooms. A signed film sample helps keep finishes aligned room to room within a refurbishment wave.
               </p>
             </div>
             <div className="card-float p-6">
-              <h3 className="text-base font-semibold text-foreground">Reception desks</h3>
+              <h3 className="text-base font-semibold text-foreground">Guest kitchenettes</h3>
               <p className="mt-3 text-sm text-muted leading-relaxed">
-                The reception desk is the first thing guests see. Wrapping a tired or damaged fascia in a new architectural film — stone-effect, brushed metal, solid colour — is a high-impact, low-disruption refresh.
+                Extended-stay and apartment-style rooms with small kitchen runs — doors, drawers and end panels wrapped to match the wider scheme without full unit replacement.
               </p>
             </div>
             <div className="card-float p-6">
-              <h3 className="text-base font-semibold text-foreground">Corridor doors and frames</h3>
+              <h3 className="text-base font-semibold text-foreground">Corridor and lobby panels</h3>
               <p className="mt-3 text-sm text-muted leading-relaxed">
-                Fire-rated and standard corridor doors can be wrapped to update a tired aesthetic without door replacement. We assess each door and substrate for suitability and specify the correct film for fire-door compliance.
+                Lift lobby cladding, corridor feature panels and seating surrounds on flat substrates. Each element is assessed for film suitability — especially where fire strategy or door ratings apply.
               </p>
             </div>
             <div className="card-float p-6">
-              <h3 className="text-base font-semibold text-foreground">Bar and restaurant interiors</h3>
+              <h3 className="text-base font-semibold text-foreground">Hotel bar and restaurant counters</h3>
               <p className="mt-3 text-sm text-muted leading-relaxed">
-                Back bar panels, counter fascias, booth dividers and wall panels in hotel restaurants and bars can all be wrapped. We work out of hours to avoid disruption to service.
+                In-house bar and restaurant counters within the hotel estate can be wrapped in phased service windows. See our London bar counter project for hospitality counter work on site — installed film on bar tops and panelled fronts.
               </p>
             </div>
             <div className="card-float p-6">
-              <h3 className="text-base font-semibold text-foreground">Communal and lobby areas</h3>
+              <h3 className="text-base font-semibold text-foreground">Communal and back-of-house joinery</h3>
               <p className="mt-3 text-sm text-muted leading-relaxed">
-                Lift lobby wall panels, concierge desks, built-in seating surrounds and decorative columns. Architectural film in a consistent finish ties these areas together across a refurbishment programme.
+                Staff stations, meeting nook joinery and clubhouse panels where a durable film finish is specified. Access is planned to avoid guest areas during peak hours where possible.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Why wrap vs replace */}
       <section className="bg-card px-4 py-16">
+        <div className="container mx-auto max-w-5xl">
+          <h2 className="mb-6 text-2xl font-semibold text-foreground md:text-3xl">
+            Hospitality counter evidence — London bar wrap
+          </h2>
+          <div className="grid gap-8 lg:grid-cols-2 lg:items-center">
+            <p className="text-muted leading-relaxed">
+              Our{" "}
+              <Link href="/projects/london-bar-counter-wrap/" className="text-accent hover:underline">
+                London bar counter wrap
+              </Link>{" "}
+              shows architectural film on a hospitality bar run — white wrapped top and charcoal panelled front, worked around mouldings on site. It is a bar and counter job in London, not evidence of a London office or a hotel brand programme — useful reference for in-house bar counters within hotel F&amp;B spaces.
+            </p>
+            <figure className="card-float overflow-hidden">
+              <div className="relative aspect-[4/3]">
+                <Image
+                  src={londonBarPhoto.src}
+                  alt={londonBarPhoto.alt}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                />
+              </div>
+              <figcaption className="border-t border-border px-4 py-3 text-sm text-muted">
+                <Link href="/projects/london-bar-counter-wrap/" className="text-accent hover:underline">
+                  London bar counter case study
+                </Link>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section className="px-4 py-16">
         <div className="container mx-auto max-w-4xl">
           <h2 className="mb-8 text-2xl font-semibold text-foreground md:text-3xl">
             Why hotel operators choose vinyl wrapping over replacement
           </h2>
           <div className="space-y-6 text-muted leading-relaxed">
             <p>
-              <strong className="text-foreground">Speed.</strong> Replacing fitted joinery requires removal, lead time for new units, and re-installation — typically weeks of disruption per floor. Wrapping the same surfaces takes days. For a phased room-by-room programme, this difference is significant.
+              <strong className="text-foreground">Speed.</strong> Replacing fitted joinery means removal, manufacturing lead time and re-install — often weeks per floor. Wrapping visible panels is typically days when access and prep are clear.
             </p>
             <p>
-              <strong className="text-foreground">Cost.</strong> Commercial-grade architectural film is a fraction of the cost of new joinery or furniture. For a 50-room hotel, the saving is material — and the finish quality from a well-specified film is indistinguishable from new.
+              <strong className="text-foreground">Cost.</strong> Film on existing carcasses is usually well below new furniture for the same visual impact, subject to substrate condition.
             </p>
             <p>
-              <strong className="text-foreground">Disruption.</strong> We agree access windows in advance. For operational hotels, we work room by room or floor by floor. We can work overnight or early morning where necessary to avoid guest-facing disruption.
+              <strong className="text-foreground">Phased disruption.</strong> We work to an agreed room sequence or void window rather than assuming guests are unaffected — operations sign off the plan first.
             </p>
             <p>
-              <strong className="text-foreground">Finish range.</strong> Architectural film is available in hundreds of finishes — solid colours, woodgrains, stone effects, brushed metals, satins and mattes. We advise on which specification holds up to the level of use in your application.
+              <strong className="text-foreground">Finish range.</strong> Solids, woodgrains, stones and brushed effects from commercial sample books. Physical samples before commit.
             </p>
             <p>
-              <strong className="text-foreground">Reversibility.</strong> Film can be removed cleanly at a future refurbishment — leaving the substrate intact for a different treatment. This matters for leased properties and hotel assets under brand licences with periodic refit requirements.
+              <strong className="text-foreground">Reversibility.</strong> Film can be removed at a later refit, leaving substrates for the next treatment — relevant on leased assets and periodic brand refreshes.
             </p>
           </div>
         </div>
       </section>
 
-      {/* How we work */}
+      <section className="bg-card px-4 py-16">
+        <div className="container mx-auto max-w-3xl">
+          <h2 className="mb-8 text-2xl font-semibold text-foreground md:text-3xl">
+            Questions hotel buyers and fit-out teams ask
+          </h2>
+          <div className="space-y-4">
+            {buyerQuestions.map(({ q, a }) => (
+              <details key={q} className="card-float group overflow-hidden">
+                <summary className="cursor-pointer list-none px-6 py-4 font-medium text-foreground [&::-webkit-details-marker]:hidden">
+                  {q}
+                </summary>
+                <div className="border-t border-border px-6 py-4 text-muted">{a}</div>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="px-4 py-16">
         <div className="container mx-auto max-w-4xl">
           <h2 className="mb-8 text-2xl font-semibold text-foreground md:text-3xl">
             How a hotel vinyl wrapping programme works
           </h2>
           <ol className="space-y-6">
-            <li className="flex gap-4">
-              <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-accent text-sm font-bold text-white">1</span>
-              <div>
-                <h3 className="font-semibold text-foreground">Site survey</h3>
-                <p className="mt-1 text-muted leading-relaxed">
-                  We visit to assess the surfaces, substrate condition and access requirements across the programme. We identify anything not suitable for film and report it before any commitment.
-                </p>
-              </div>
-            </li>
-            <li className="flex gap-4">
-              <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-accent text-sm font-bold text-white">2</span>
-              <div>
-                <h3 className="font-semibold text-foreground">Film specification</h3>
-                <p className="mt-1 text-muted leading-relaxed">
-                  We advise on finish options aligned to your brand guidelines or refurbishment specification. We supply samples and confirm durability expectations by application.
-                </p>
-              </div>
-            </li>
-            <li className="flex gap-4">
-              <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-accent text-sm font-bold text-white">3</span>
-              <div>
-                <h3 className="font-semibold text-foreground">Programme scheduling</h3>
-                <p className="mt-1 text-muted leading-relaxed">
-                  We agree the access plan with your operations team — room sequence, floor phasing, any overnight windows. The schedule is confirmed before mobilisation.
-                </p>
-              </div>
-            </li>
-            <li className="flex gap-4">
-              <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-accent text-sm font-bold text-white">4</span>
-              <div>
-                <h3 className="font-semibold text-foreground">Installation</h3>
-                <p className="mt-1 text-muted leading-relaxed">
-                  Surfaces are cleaned, prepared and wrapped to specification. We inspect every panel before leaving each room.
-                </p>
-              </div>
-            </li>
-            <li className="flex gap-4">
-              <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-accent text-sm font-bold text-white">5</span>
-              <div>
-                <h3 className="font-semibold text-foreground">Sign-off</h3>
-                <p className="mt-1 text-muted leading-relaxed">
-                  Photographic documentation of completed surfaces provided at handover. We work to your sign-off format — our paperwork, your format, or a joint snagging record.
-                </p>
-              </div>
-            </li>
+            {[
+              {
+                title: "Site survey",
+                body: "We assess substrates, room types and access — and flag items unsuitable for film before you commit.",
+              },
+              {
+                title: "Film specification",
+                body: "Finish options aligned to brand guidelines. Physical samples and manufacturer data for the named film where required.",
+              },
+              {
+                title: "Programme scheduling",
+                body: "Room sequence, floor phasing and any overnight windows confirmed with operations.",
+              },
+              {
+                title: "Installation",
+                body: "Clean, prep and wrap to specification. Each room checked before handback.",
+              },
+              {
+                title: "Sign-off",
+                body: "Photographic documentation in your format — our sheet, your PM system or joint snag list.",
+              },
+            ].map((step, index) => (
+              <li key={step.title} className="flex gap-4">
+                <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-accent text-sm font-bold text-white">
+                  {index + 1}
+                </span>
+                <div>
+                  <h3 className="font-semibold text-foreground">{step.title}</h3>
+                  <p className="mt-1 text-muted leading-relaxed">{step.body}</p>
+                </div>
+              </li>
+            ))}
           </ol>
         </div>
       </section>
 
-      {/* FAQ */}
       <section className="bg-card px-4 py-16">
         <div className="container mx-auto max-w-3xl">
           <h2 className="mb-8 text-2xl font-semibold text-foreground md:text-3xl">
@@ -293,7 +315,6 @@ export default function ArchitecturalWrapHotelsPage() {
         </div>
       </section>
 
-      {/* City pages */}
       <section className="px-4 py-16">
         <div className="container mx-auto max-w-4xl">
           <h2 className="mb-8 text-2xl font-semibold text-foreground md:text-3xl">
@@ -336,34 +357,32 @@ export default function ArchitecturalWrapHotelsPage() {
         </div>
       </section>
 
-      {/* Related */}
       <section className="bg-card px-4 py-16">
         <div className="container mx-auto max-w-4xl">
           <h2 className="mb-8 text-2xl font-semibold text-foreground md:text-3xl">
             Related services
           </h2>
           <div className="grid gap-4 sm:grid-cols-2">
+            <Link href="/architectural-wrap-restaurants/" className="card-float p-5 hover:border-accent/60 transition-colors">
+              <h3 className="font-semibold text-foreground">Restaurant &amp; bar wrapping</h3>
+              <p className="mt-2 text-sm text-muted">Bar fronts, counters and pub washroom joinery for hospitality estates.</p>
+            </Link>
             <Link href="/architectural-wrap-student-accommodation/" className="card-float p-5 hover:border-accent/60 transition-colors">
               <h3 className="font-semibold text-foreground">Student accommodation wrapping</h3>
-              <p className="mt-2 text-sm text-muted">Kitchen and furniture wrapping for student accommodation refurbishments.</p>
+              <p className="mt-2 text-sm text-muted">Void-period kitchen and furniture wrapping for PBSA refurbishments.</p>
             </Link>
             <Link href="/window-film/hotel-window-film/" className="card-float p-5 hover:border-accent/60 transition-colors">
               <h3 className="font-semibold text-foreground">Hotel window film</h3>
-              <p className="mt-2 text-sm text-muted">Frosted privacy film and solar control film for hotel guest rooms and glazed areas.</p>
-            </Link>
-            <Link href="/hospitality-graphics-installation/" className="card-float p-5 hover:border-accent/60 transition-colors">
-              <h3 className="font-semibold text-foreground">Hospitality graphics installation</h3>
-              <p className="mt-2 text-sm text-muted">Subcontract vinyl graphics installation for hotel and restaurant fit-out contractors.</p>
+              <p className="mt-2 text-sm text-muted">Frosted privacy and solar control for guest rooms and glazed areas.</p>
             </Link>
             <Link href="/architectural-vinyl-film/" className="card-float p-5 hover:border-accent/60 transition-colors">
               <h3 className="font-semibold text-foreground">Architectural vinyl film overview</h3>
-              <p className="mt-2 text-sm text-muted">Full overview of architectural film services for commercial and residential interiors.</p>
+              <p className="mt-2 text-sm text-muted">Commercial architectural wrapping hub — sectors, projects and contractors.</p>
             </Link>
           </div>
         </div>
       </section>
 
-      {/* CTA */}
       <section className="px-4 py-20">
         <div className="container mx-auto max-w-3xl">
           <div className="card-float border-2 border-accent/40 p-10 text-center md:p-12">
@@ -371,10 +390,10 @@ export default function ArchitecturalWrapHotelsPage() {
               Planning a hotel refurbishment programme?
             </h2>
             <p className="mt-4 text-muted leading-relaxed">
-              We survey and scope hotel vinyl wrapping programmes across South Yorkshire and the East Midlands. Tell us what you have and we&apos;ll give you a realistic picture.
+              We survey hotel joinery and furniture across Yorkshire and the East Midlands. Share room counts, access windows and finish references — we will scope phasing and pricing realistically.
             </p>
             <Link href="/contact/" className="btn-primary mt-8 inline-block">
-              Discuss Your Hotel Programme →
+              Discuss your hotel programme →
             </Link>
           </div>
         </div>

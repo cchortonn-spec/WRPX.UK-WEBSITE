@@ -38,6 +38,24 @@ export const metadata: Metadata = {
   },
 };
 
+const commercialProjectStrip = [
+  {
+    href: "/projects/post-office-counter-wrap-sheffield/",
+    photo: photosByName("post-office-counter-vinyl-wrap-sheffield-after-01")[0],
+    label: "Retail counter · Sheffield",
+  },
+  {
+    href: "/projects/hollingwood-pub-washroom-wrap/",
+    photo: photosByName("hollingwood-pub-washroom-wrap-06")[0],
+    label: "Pub washrooms · Hollingwood",
+  },
+  {
+    href: "/projects/london-bar-counter-wrap/",
+    photo: photosByName("london-bar-counter-wrap-09")[0],
+    label: "Bar counter · London",
+  },
+];
+
 const recentProjects = photosByName(
   "forest-green-kitchen-island-wrap-leeds-after-01",
   "navy-kitchen-wrap-manchester-01",
@@ -55,6 +73,55 @@ export default function HomePage() {
       <VideoReels />
       {useImmersiveHero ? <BeforeAfterShowcase /> : null}
       <WrpxTrustPanel variant="featured" />
+
+      {/* Commercial architectural wrapping — projects strip (kitchen hero stays above) */}
+      <section className="reveal border-y border-border bg-card/40 px-4 py-12 md:py-14">
+        <div className="container mx-auto max-w-6xl">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-xs font-medium uppercase tracking-wide text-accent">
+              Commercial architectural wrapping
+            </p>
+            <h2 className="mt-2 text-2xl font-semibold text-foreground md:text-3xl">
+              Counters, bars and pub washrooms — real jobs
+            </h2>
+            <p className="mt-3 text-muted leading-relaxed">
+              We still wrap kitchens every week. We are also growing commercial
+              surface refurbishment for retail, hospitality and contractors.
+            </p>
+          </div>
+          <ul className="mt-8 grid gap-5 sm:grid-cols-3">
+            {commercialProjectStrip.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="group card-float block overflow-hidden transition-shadow hover:shadow-md"
+                >
+                  <div className="relative aspect-[4/3]">
+                    <Image
+                      src={item.photo.src}
+                      alt={item.photo.alt}
+                      fill
+                      className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                      sizes="(max-width: 640px) 100vw, 33vw"
+                    />
+                  </div>
+                  <p className="border-t border-border bg-card p-4 text-sm font-medium text-foreground group-hover:text-accent">
+                    {item.label}
+                  </p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-8 flex flex-wrap justify-center gap-4 text-center">
+            <Link href="/architectural-vinyl-film/" className="btn-primary inline-block">
+              Commercial wrapping overview
+            </Link>
+            <Link href="/projects/" className="btn-secondary inline-block">
+              All projects
+            </Link>
+          </p>
+        </div>
+      </section>
 
       {/* What we do + services cluster */}
       <section className="reveal px-4 py-14">

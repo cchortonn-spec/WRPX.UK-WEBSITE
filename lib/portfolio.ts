@@ -41,6 +41,7 @@ const BATH = "/images/bath-panel-wrapping";
 const KITCHENS = "/images/kitchen-wrapping-projects";
 const WINDOWS = "/images/window-film-projects";
 const TRIDENT = "/images/gym-solar-film-liverpool";
+const GYM_WINDOW_GRAPHICS_LIVERPOOL = "/images/window-graphics-gym-liverpool";
 
 // November 2026 jobs
 const GREY_KITCHEN = "/images/kitchen-wrap-grey-huddersfield";
@@ -51,17 +52,89 @@ const WAVERLEY = "/images/stone-dining-table-oak-worktop-wrap-waverley";
 const DOOR_PANELS = "/images/frosted-film-front-door-panels";
 const DONCASTER_MARBLE = "/images/marble-effect-kitchen-wrap-doncaster";
 const POST_OFFICE = "/images/post-office-counter-wrap-sheffield";
+const POST_OFFICE_PAGE = "/projects/post-office-counter-wrap-sheffield/";
+const HOLLINGWOOD = "/images/hollingwood-pub-washroom-wrap-chesterfield";
+const HOLLINGWOOD_PAGE = "/projects/hollingwood-pub-washroom-wrap/";
+const LONDON_BAR = "/images/london-bar-counter-wrap";
+const LONDON_BAR_PAGE = "/projects/london-bar-counter-wrap/";
 const SHEFFIELD_WHITE = "/images/white-marble-worktop-wrap-sheffield";
 const YORK_OAK = "/images/oak-effect-worktop-wrap-york";
 const LEEDS_GREEN = "/images/forest-green-kitchen-wrap-leeds";
 const MANCHESTER_NAVY = "/images/navy-kitchen-wrap-manchester";
 const SHEFFIELD_MARBLE = "/images/marble-worktop-splashback-wrap-sheffield";
 
+const BAR_LONDON = "/images/bar-wrap-london";
+const BAR_LONDON_PAGE = "/projects/bar-counter-wrap-london/";
+const SAGE_BARNSLEY = "/images/kitchen-wrap-sage-green-barnsley";
+const GREEN_OAK = "/images/kitchen-wrap-green-oak-splashback";
+const LIGHT_OAK_WARDROBES = "/images/wardrobe-wrap-light-oak";
+const MARBLE_BRADFORD = "/images/worktop-wrap-white-marble-bradford";
+const DARK_WOOD_SHEFFIELD = "/images/wardrobe-wrap-dark-wood-sheffield";
+const BLACK_DONCASTER = "/images/kitchen-wrap-black-doncaster";
+
+const decemberProjects: PortfolioPhoto[] = [
+  // Pale stone bar counters — London
+  { src: `${BAR_LONDON}/bar-wrap-london-01.jpg`, alt: "Horseshoe bar counter with its moulded top wrapped in a pale stone effect, London", caption: "Wrapped bar counter, London", projectLine: "Horseshoe bar top in a pale stone effect", categories: ["commercial"], town: "London", href: BAR_LONDON_PAGE },
+  { src: `${BAR_LONDON}/bar-wrap-london-02.jpg`, alt: "Pale stone-effect bar top curving round under crystal pendant lights", caption: "Horseshoe bar, wider view", projectLine: "Moulded edges wrapped in one clean line", categories: ["commercial"], town: "London", href: BAR_LONDON_PAGE },
+  { src: `${BAR_LONDON}/bar-wrap-london-03.jpg`, alt: "Long straight bar with a moulded pale stone-effect top beneath glass pendant lights", caption: "Long bar run", projectLine: "The straight bar, wrapped end to end", categories: ["commercial"], town: "London", href: BAR_LONDON_PAGE },
+  { src: `${BAR_LONDON}/bar-wrap-london-04.jpg`, alt: "Sunlight across a long bar counter with a pale stone-effect top and panelled front", caption: "Bar in natural light", projectLine: "Pale top against the dark panelled front", categories: ["commercial"], town: "London", href: BAR_LONDON_PAGE },
+  { src: `${BAR_LONDON}/bar-wrap-london-05.jpg`, alt: "Wide view of a horseshoe bar with a pale stone-effect top under a crystal chandelier, London", caption: "The finished horseshoe bar, London", projectLine: "The full bar from across the room", categories: ["commercial"], town: "London", href: BAR_LONDON_PAGE },
+  { src: `${BAR_LONDON}/bar-wrap-london-06.jpg`, alt: "Close-up of a pale stone-effect bar top fitted tightly around a panelled column", caption: "Detail around a column", projectLine: "Tight fit around the column base", categories: ["commercial"], town: "London", href: BAR_LONDON_PAGE },
+  { src: `${BAR_LONDON}/bar-wrap-london-07.jpg`, alt: "Moulded bar edge wrapped in a pale stone effect above a carved corbel", caption: "Moulded edge detail", projectLine: "Wrapped over the moulded edge", categories: ["commercial"], town: "London", href: BAR_LONDON_PAGE },
+
+  // Sage green kitchen — Barnsley
+  { src: `${SAGE_BARNSLEY}/kitchen-wrap-sage-green-barnsley-01.jpg`, alt: "Long sage green kitchen with white worktops either side of a dining table, Barnsley", caption: "Sage green kitchen, Barnsley", projectLine: "Doors and drawers wrapped in sage green", categories: ["kitchens"], town: "Barnsley" },
+
+  // Sage green and light oak kitchen. No town.
+  { src: `${GREEN_OAK}/kitchen-wrap-green-oak-splashback-01.jpg`, alt: "Sage green kitchen with light oak-effect worktops and splashback, a white sink under the window", caption: "Sage green and light oak kitchen", projectLine: "Green doors with oak-effect worktops and splashback", categories: ["kitchens"] },
+  { src: `${GREEN_OAK}/kitchen-wrap-green-oak-splashback-02.jpg`, alt: "Stepped light oak-effect splashback behind a black cooker, with green base units and wall cabinet", caption: "Matching oak-effect splashback", projectLine: "Splashback wrapped to match the worktop", categories: ["kitchens"] },
+  { src: `${GREEN_OAK}/kitchen-wrap-green-oak-splashback-03.jpg`, alt: "Green drawer unit with brushed gold handles under a light oak-effect worktop and sink", caption: "Gold handles on sage green", projectLine: "Green drawers with brushed gold handles", categories: ["kitchens"] },
+  { src: `${GREEN_OAK}/kitchen-wrap-green-oak-splashback-04.jpg`, alt: "Galley view of a sage green kitchen with light oak worktops and open shelving", caption: "The full kitchen", projectLine: "Whole kitchen finished in green and oak", categories: ["kitchens"] },
+
+  // Light oak wardrobes. No town.
+  { src: `${LIGHT_OAK_WARDROBES}/wardrobe-wrap-light-oak-01.jpg`, alt: "Corner fitted wardrobes in a warm light oak effect with long bar handles", caption: "Light oak wardrobes", projectLine: "Fitted wardrobes in a light oak effect", categories: ["bedrooms"] },
+  { src: `${LIGHT_OAK_WARDROBES}/wardrobe-wrap-light-oak-02.jpg`, alt: "Light oak wardrobe with one door open, beside a chest of drawers", caption: "Light oak, door open", projectLine: "Doors and interiors finished to match", categories: ["bedrooms"] },
+  { src: `${LIGHT_OAK_WARDROBES}/wardrobe-wrap-light-oak-03.jpg`, alt: "Light oak-effect wardrobe doors open to show the shelves inside", caption: "Inside the wardrobe", projectLine: "Clean edges on the opened doors", categories: ["bedrooms"] },
+
+  // White marble worktops — Bradford. Worktops and island top only.
+  { src: `${MARBLE_BRADFORD}/worktop-wrap-white-marble-bradford-01.jpg`, alt: "Kitchen island with a curved end, its top wrapped in soft white marble effect, Bradford", caption: "White marble island, Bradford", projectLine: "Island top wrapped in a white marble effect", categories: ["kitchens"], town: "Bradford" },
+  { src: `${MARBLE_BRADFORD}/worktop-wrap-white-marble-bradford-02.jpg`, alt: "White marble-effect worktop running past a black induction hob towards the sink", caption: "Hob and sink run", projectLine: "Marble effect carried along the main run", categories: ["kitchens"], town: "Bradford" },
+  { src: `${MARBLE_BRADFORD}/worktop-wrap-white-marble-bradford-03.jpg`, alt: "Close-up of the curved island end wrapped in white marble effect", caption: "Curved edge detail", projectLine: "Wrapped neatly around the curved end", categories: ["kitchens"], town: "Bradford" },
+  { src: `${MARBLE_BRADFORD}/worktop-wrap-white-marble-bradford-before-01.jpg`, alt: "The same kitchen island before, with a dark brown gloss worktop, Bradford", caption: "Before — dark brown worktop, Bradford", projectLine: "The island before wrapping", categories: ["kitchens"], town: "Bradford" },
+
+  // Dark wood wardrobe — Sheffield
+  { src: `${DARK_WOOD_SHEFFIELD}/wardrobe-wrap-dark-wood-sheffield-01.jpg`, alt: "Tall four-door wardrobe wrapped in a rich dark wood effect, Sheffield", caption: "Dark wood wardrobe, Sheffield", projectLine: "Wardrobe doors and carcass in a dark wood effect", categories: ["bedrooms"], town: "Sheffield" },
+  { src: `${DARK_WOOD_SHEFFIELD}/wardrobe-wrap-dark-wood-sheffield-02.jpg`, alt: "Angled view of a dark wood-effect wardrobe with slim silver handles", caption: "Dark wood finish, side view", projectLine: "The same wardrobe from the side", categories: ["bedrooms"], town: "Sheffield" },
+
+  // Matt black kitchen — Doncaster
+  { src: `${BLACK_DONCASTER}/kitchen-wrap-black-doncaster-01.jpg`, alt: "Matt black wall cabinets above a speckled worktop and dark marble-effect tiles, Doncaster", caption: "Matt black wall units, Doncaster", projectLine: "Wall cabinets wrapped in matt black", categories: ["kitchens"], town: "Doncaster" },
+  { src: `${BLACK_DONCASTER}/kitchen-wrap-black-doncaster-02.jpg`, alt: "Stack of matt black drawers with curved brushed-steel handles beside the oven", caption: "Drawer fronts in matt black", projectLine: "Drawers and doors in the same matt black", categories: ["kitchens"], town: "Doncaster" },
+];
+
 /**
  * Newest jobs first. Each job lists its finished photos first, then before / during.
  * Waverley is in Sheffield; the front-door frosted film (Memood) is in Nottingham.
  */
 const novemberProjects: PortfolioPhoto[] = [
+  // London bar counter — hospitality bar top and front panels.
+  { src: `${LONDON_BAR}/london-bar-counter-wrap-09.jpg`, alt: "Bar counter wrapped in white architectural film with dark grey panelled front, London", caption: "Bar counter wrap, London", projectLine: "Bar top and raised-panel front wrapped on site", categories: ["commercial"], town: "London", featured: true, href: LONDON_BAR_PAGE },
+  { src: `${LONDON_BAR}/london-bar-counter-wrap-12.jpg`, alt: "Finished white-wrapped bar counter with dark grey base panels and pendant lights, London", caption: "Finished bar run, London", projectLine: "White top and charcoal panels on the full bar run", categories: ["commercial"], town: "London", href: LONDON_BAR_PAGE },
+  { src: `${LONDON_BAR}/london-bar-counter-wrap-05.jpg`, alt: "Long view of a hospitality bar during architectural wrapping, London", caption: "Bar during wrapping, London", projectLine: "Fitted bar furniture refreshed with architectural film", categories: ["commercial"], town: "London", href: LONDON_BAR_PAGE },
+  { src: `${LONDON_BAR}/london-bar-counter-wrap-08.jpg`, alt: "Close view of wrapped bar mouldings and panel fronts, London", caption: "Bar moulding detail, London", projectLine: "Film worked into raised panels and edge profiles", categories: ["commercial"], town: "London", href: LONDON_BAR_PAGE },
+  { src: `${LONDON_BAR}/london-bar-counter-wrap-03.jpg`, alt: "Worn bar surface with architectural film partly applied, London", caption: "During — film going on, London", projectLine: "Damaged bar surface covered without full replacement", categories: ["commercial"], town: "London", href: LONDON_BAR_PAGE },
+  { src: `${LONDON_BAR}/london-bar-counter-wrap-01.jpg`, alt: "Worn wooden bar countertop before wrapping, London", caption: "Before — worn bar top, London", projectLine: "Original countertop before the wrap", categories: ["commercial"], town: "London", href: LONDON_BAR_PAGE },
+  { src: `${LONDON_BAR}/london-bar-counter-wrap-02.jpg`, alt: "Bar preparation area before architectural wrapping, London", caption: "Before — bar preparation, London", projectLine: "Surface prepared on site before film", categories: ["commercial"], town: "London", href: LONDON_BAR_PAGE },
+
+  // Hollingwood pub washrooms — Chesterfield. Pub refurbishment with Box Construction.
+  { src: `${HOLLINGWOOD}/hollingwood-pub-washroom-wrap-06.jpg`, alt: "Pub washroom vanity wrapped in white marble-effect film with commercial sinks, Hollingwood", caption: "Washroom vanity wrap, Hollingwood", projectLine: "Marble-effect film on vanity tops and apron fronts", categories: ["commercial"], town: "Chesterfield", featured: true, href: HOLLINGWOOD_PAGE },
+  { src: `${HOLLINGWOOD}/hollingwood-pub-washroom-wrap-11.jpg`, alt: "Commercial washroom sinks set into a marble-effect wrapped vanity, Hollingwood", caption: "Vanity sinks, Hollingwood", projectLine: "Film finished around commercial basins", categories: ["commercial"], town: "Chesterfield", href: HOLLINGWOOD_PAGE },
+  { src: `${HOLLINGWOOD}/hollingwood-pub-washroom-wrap-02.jpg`, alt: "Oak-effect wrapped washroom panels installed on a black frame, Hollingwood", caption: "Oak-effect washroom panels, Hollingwood", projectLine: "Woodgrain film on washroom partition panels", categories: ["commercial"], town: "Chesterfield", href: HOLLINGWOOD_PAGE },
+  { src: `${HOLLINGWOOD}/hollingwood-pub-washroom-wrap-05.jpg`, alt: "Oak-effect architectural film panels with plumbing cut-outs during pub washroom wrapping, Hollingwood", caption: "Panel installation, Hollingwood", projectLine: "Panels wrapped then fitted around services", categories: ["commercial"], town: "Chesterfield", href: HOLLINGWOOD_PAGE },
+  { src: `${HOLLINGWOOD}/hollingwood-pub-washroom-wrap-01.jpg`, alt: "Oak woodgrain architectural film sample prepared for washroom panels, Hollingwood", caption: "Oak film sample, Hollingwood", projectLine: "Woodgrain finish selected for the washroom panels", categories: ["commercial"], town: "Chesterfield", href: HOLLINGWOOD_PAGE },
+  { src: `${HOLLINGWOOD}/hollingwood-pub-washroom-wrap-03.jpg`, alt: "Marble-effect wrapped washroom countertop during installation, Hollingwood", caption: "During — vanity wrap, Hollingwood", projectLine: "Marble-effect film on the vanity top", categories: ["commercial"], town: "Chesterfield", href: HOLLINGWOOD_PAGE },
+
+  ...decemberProjects,
+
   // Grey kitchen — Huddersfield. Doors, drawer fronts and end panels only.
   { src: `${GREY_KITCHEN}/kitchen-wrap-grey-huddersfield-01.jpg`, alt: "Long view down a finished kitchen wrapped in a smooth grey, Huddersfield", caption: "Finished kitchen, Huddersfield", projectLine: "Doors, drawer fronts and end panels in smooth grey", categories: ["kitchens"], town: "Huddersfield", href: GREY_KITCHEN_PAGE },
   { src: `${GREY_KITCHEN}/kitchen-wrap-grey-huddersfield-02.jpg`, alt: "L-shaped run of grey cabinet doors beside a dark worktop, with an integrated washer", caption: "L-shaped run", projectLine: "Grey doors and an end panel along the run", categories: ["kitchens"], town: "Huddersfield", href: GREY_KITCHEN_PAGE },
@@ -114,17 +187,17 @@ const novemberProjects: PortfolioPhoto[] = [
   { src: `${DONCASTER_MARBLE}/marble-effect-kitchen-wrap-doncaster-05.jpg`, alt: "Tall grey kitchen units with a built-in oven beside the marble-effect worktop, Doncaster", caption: "Tall units, Doncaster", projectLine: "Finished kitchen with matching worktops", categories: ["kitchens"], town: "Doncaster" },
 
   // Post Office counter — Sheffield
-  { src: `${POST_OFFICE}/post-office-counter-vinyl-wrap-sheffield-after-01.jpg`, alt: "Post Office counter wrapped in red vinyl with a white Post Office logo, Sheffield", caption: "Post Office counter wrap, Sheffield", projectLine: "Counter front wrapped in red vinyl with the logo", categories: ["commercial"], town: "Sheffield", featured: true },
-  { src: `${POST_OFFICE}/post-office-counter-vinyl-wrap-sheffield-after-02.jpg`, alt: "Side view of a red vinyl wrapped Post Office counter with logo, Sheffield", caption: "Counter side view, Sheffield", projectLine: "Clean corners and edges on the wrapped counter", categories: ["commercial"], town: "Sheffield" },
-  { src: `${POST_OFFICE}/post-office-counter-vinyl-wrap-sheffield-after-03.jpg`, alt: "Red Post Office counter with the oval logo beside the oak-effect side panel, Sheffield", caption: "Counter and logo, Sheffield", projectLine: "Red wrap against the oak-effect side panel", categories: ["commercial"], town: "Sheffield" },
-  { src: `${POST_OFFICE}/post-office-counter-vinyl-wrap-sheffield-after-04.jpg`, alt: "Finished red Post Office counter with white oval logo, Sheffield", caption: "Finished counter, Sheffield", projectLine: "Retail counter wrap, finished", categories: ["commercial"], town: "Sheffield" },
-  { src: `${POST_OFFICE}/post-office-counter-vinyl-wrap-sheffield-before-01.jpg`, alt: "Grey Post Office counter before vinyl wrapping, Sheffield", caption: "Before — grey counter, Sheffield", projectLine: "The original counter before the red wrap", categories: ["commercial"], town: "Sheffield" },
-  { src: `${POST_OFFICE}/post-office-counter-vinyl-wrap-sheffield-before-02.jpg`, alt: "Counter top and edge of a Post Office counter before wrapping, Sheffield", caption: "Before — counter top, Sheffield", projectLine: "Worn counter top and edge", categories: ["commercial"], town: "Sheffield" },
-  { src: `${POST_OFFICE}/post-office-counter-vinyl-wrap-sheffield-before-03.jpg`, alt: "Front of a grey Post Office counter before wrapping, Sheffield", caption: "Before — counter front, Sheffield", projectLine: "Counter front before the new wrap", categories: ["commercial"], town: "Sheffield" },
-  { src: `${POST_OFFICE}/post-office-counter-vinyl-wrap-sheffield-in-progress-01.jpg`, alt: "Roll of red vinyl laid on the Post Office counter during wrapping, Sheffield", caption: "During — red vinyl on the counter, Sheffield", projectLine: "Red vinyl being fitted to the counter", categories: ["commercial"], town: "Sheffield" },
-  { src: `${POST_OFFICE}/post-office-counter-vinyl-wrap-sheffield-in-progress-02.jpg`, alt: "Roll of red vinyl ready to be cut for the counter, Sheffield", caption: "During — red vinyl roll, Sheffield", projectLine: "Vinyl cut to size on site", categories: ["commercial"], town: "Sheffield" },
-  { src: `${POST_OFFICE}/post-office-counter-vinyl-wrap-sheffield-in-progress-03.jpg`, alt: "Counter wrapped in red vinyl with the screen opening still to finish, Sheffield", caption: "During — red wrap going on, Sheffield", projectLine: "Red wrap on the counter, opening still to trim", categories: ["commercial"], town: "Sheffield" },
-  { src: `${POST_OFFICE}/post-office-counter-vinyl-wrap-sheffield-in-progress-04.jpg`, alt: "Post Office counter mostly wrapped in red vinyl, Sheffield", caption: "During — nearly finished, Sheffield", projectLine: "Counter wrap almost complete", categories: ["commercial"], town: "Sheffield" },
+  { src: `${POST_OFFICE}/post-office-counter-vinyl-wrap-sheffield-after-01.jpg`, alt: "Post Office counter wrapped in red vinyl with a white Post Office logo, Sheffield", caption: "Post Office counter wrap, Sheffield", projectLine: "Counter front wrapped in red vinyl with the logo", categories: ["commercial"], town: "Sheffield", featured: true, href: POST_OFFICE_PAGE },
+  { src: `${POST_OFFICE}/post-office-counter-vinyl-wrap-sheffield-after-02.jpg`, alt: "Side view of a red vinyl wrapped Post Office counter with logo, Sheffield", caption: "Counter side view, Sheffield", projectLine: "Clean corners and edges on the wrapped counter", categories: ["commercial"], town: "Sheffield", href: POST_OFFICE_PAGE },
+  { src: `${POST_OFFICE}/post-office-counter-vinyl-wrap-sheffield-after-03.jpg`, alt: "Red Post Office counter with the oval logo beside the oak-effect side panel, Sheffield", caption: "Counter and logo, Sheffield", projectLine: "Red wrap against the oak-effect side panel", categories: ["commercial"], town: "Sheffield", href: POST_OFFICE_PAGE },
+  { src: `${POST_OFFICE}/post-office-counter-vinyl-wrap-sheffield-after-04.jpg`, alt: "Finished red Post Office counter with white oval logo, Sheffield", caption: "Finished counter, Sheffield", projectLine: "Retail counter wrap, finished", categories: ["commercial"], town: "Sheffield", href: POST_OFFICE_PAGE },
+  { src: `${POST_OFFICE}/post-office-counter-vinyl-wrap-sheffield-before-01.jpg`, alt: "Grey Post Office counter before vinyl wrapping, Sheffield", caption: "Before — grey counter, Sheffield", projectLine: "The original counter before the red wrap", categories: ["commercial"], town: "Sheffield", href: POST_OFFICE_PAGE },
+  { src: `${POST_OFFICE}/post-office-counter-vinyl-wrap-sheffield-before-02.jpg`, alt: "Counter top and edge of a Post Office counter before wrapping, Sheffield", caption: "Before — counter top, Sheffield", projectLine: "Worn counter top and edge", categories: ["commercial"], town: "Sheffield", href: POST_OFFICE_PAGE },
+  { src: `${POST_OFFICE}/post-office-counter-vinyl-wrap-sheffield-before-03.jpg`, alt: "Front of a grey Post Office counter before wrapping, Sheffield", caption: "Before — counter front, Sheffield", projectLine: "Counter front before the new wrap", categories: ["commercial"], town: "Sheffield", href: POST_OFFICE_PAGE },
+  { src: `${POST_OFFICE}/post-office-counter-vinyl-wrap-sheffield-in-progress-01.jpg`, alt: "Roll of red vinyl laid on the Post Office counter during wrapping, Sheffield", caption: "During — red vinyl on the counter, Sheffield", projectLine: "Red vinyl being fitted to the counter", categories: ["commercial"], town: "Sheffield", href: POST_OFFICE_PAGE },
+  { src: `${POST_OFFICE}/post-office-counter-vinyl-wrap-sheffield-in-progress-02.jpg`, alt: "Roll of red vinyl ready to be cut for the counter, Sheffield", caption: "During — red vinyl roll, Sheffield", projectLine: "Vinyl cut to size on site", categories: ["commercial"], town: "Sheffield", href: POST_OFFICE_PAGE },
+  { src: `${POST_OFFICE}/post-office-counter-vinyl-wrap-sheffield-in-progress-03.jpg`, alt: "Counter wrapped in red vinyl with the screen opening still to finish, Sheffield", caption: "During — red wrap going on, Sheffield", projectLine: "Red wrap on the counter, opening still to trim", categories: ["commercial"], town: "Sheffield", href: POST_OFFICE_PAGE },
+  { src: `${POST_OFFICE}/post-office-counter-vinyl-wrap-sheffield-in-progress-04.jpg`, alt: "Post Office counter mostly wrapped in red vinyl, Sheffield", caption: "During — nearly finished, Sheffield", projectLine: "Counter wrap almost complete", categories: ["commercial"], town: "Sheffield", href: POST_OFFICE_PAGE },
 
   // White marble-effect worktop — Sheffield
   { src: `${SHEFFIELD_WHITE}/white-marble-worktop-wrap-sheffield-01.jpg`, alt: "White marble-effect wrapped worktop around a hob in a Sheffield kitchen", caption: "White marble worktop wrap, Sheffield", projectLine: "Worktop wrapped in a white marble effect", categories: ["kitchens"], town: "Sheffield", featured: true },
@@ -190,6 +263,11 @@ const novemberProjects: PortfolioPhoto[] = [
 ];
 
 const recentProjects: PortfolioPhoto[] = [
+  // Cut-vinyl window lettering on gym glass, Liverpool
+  { src: `${GYM_WINDOW_GRAPHICS_LIVERPOOL}/window-graphics-gym-liverpool-01.jpg`, alt: "Large cut-vinyl letters on a gym window, looking out over trees and a white building", caption: "Window lettering on the gym glass", projectLine: "Large cut-vinyl letters on the full-height glass", categories: ["window-film", "commercial"], town: "Liverpool" },
+  { src: `${GYM_WINDOW_GRAPHICS_LIVERPOOL}/window-graphics-gym-liverpool-02.jpg`, alt: "Tall typographic window graphics across floor-to-ceiling gym glass, Liverpool", caption: "Window graphics, Liverpool", projectLine: "Cut vinyl lettering across the full-height windows", categories: ["window-film", "commercial"], town: "Liverpool" },
+  { src: `${GYM_WINDOW_GRAPHICS_LIVERPOOL}/window-graphics-gym-liverpool-03.jpg`, alt: "Gym equipment in front of floor-to-ceiling windows with large vinyl lettering", caption: "Gym floor and window graphics", projectLine: "The lettering sits on the glass behind the training floor", categories: ["window-film", "commercial"], town: "Liverpool" },
+
   ...novemberProjects,
 
   // Frosted film on glass balustrade panels — commercial lodge decking
@@ -271,52 +349,22 @@ const recentProjects: PortfolioPhoto[] = [
   { src: `${TRIDENT}/solar-control-window-film-gym-liverpool-06.jpg`, alt: "Solar control film on upper floor gym windows, Trident Gym Liverpool", caption: "Upper floor glazing, Liverpool", projectLine: "Solar film fitted across the upper floor", categories: ["window-film", "commercial"], town: "Liverpool" },
 ];
 
-const BAR_LONDON = "/images/bar-wrap-london";
-const BAR_LONDON_PAGE = "/projects/bar-counter-wrap-london/";
-const SAGE_BARNSLEY = "/images/kitchen-wrap-sage-green-barnsley";
-const GREEN_OAK = "/images/kitchen-wrap-green-oak-splashback";
-const LIGHT_OAK_WARDROBES = "/images/wardrobe-wrap-light-oak";
-const MARBLE_BRADFORD = "/images/worktop-wrap-white-marble-bradford";
-const DARK_WOOD_SHEFFIELD = "/images/wardrobe-wrap-dark-wood-sheffield";
-const BLACK_DONCASTER = "/images/kitchen-wrap-black-doncaster";
+// Leicester lift interior — warm wood-effect wrap, Leicester
+const LIFT_LEICESTER = "/images/lift-interior-wrap-wood-effect-leicester";
+// Rotherham worktop — light marble-effect wrap, Rotherham
+const WORKTOP_ROTHERHAM = "/images/worktop-wrap-light-marble-rotherham";
 
-const decemberProjects: PortfolioPhoto[] = [
-  // Pale stone bar counters — London
-  { src: `${BAR_LONDON}/bar-wrap-london-01.jpg`, alt: "Horseshoe bar counter with its moulded top wrapped in a pale stone effect, London", caption: "Wrapped bar counter, London", projectLine: "Horseshoe bar top in a pale stone effect", categories: ["commercial"], town: "London", href: BAR_LONDON_PAGE },
-  { src: `${BAR_LONDON}/bar-wrap-london-02.jpg`, alt: "Pale stone-effect bar top curving round under crystal pendant lights", caption: "Horseshoe bar, wider view", projectLine: "Moulded edges wrapped in one clean line", categories: ["commercial"], town: "London", href: BAR_LONDON_PAGE },
-  { src: `${BAR_LONDON}/bar-wrap-london-03.jpg`, alt: "Long straight bar with a moulded pale stone-effect top beneath glass pendant lights", caption: "Long bar run", projectLine: "The straight bar, wrapped end to end", categories: ["commercial"], town: "London", href: BAR_LONDON_PAGE },
-  { src: `${BAR_LONDON}/bar-wrap-london-04.jpg`, alt: "Sunlight across a long bar counter with a pale stone-effect top and panelled front", caption: "Bar in natural light", projectLine: "Pale top against the dark panelled front", categories: ["commercial"], town: "London", href: BAR_LONDON_PAGE },
-  { src: `${BAR_LONDON}/bar-wrap-london-05.jpg`, alt: "Wide view of a horseshoe bar with a pale stone-effect top under a crystal chandelier, London", caption: "The finished horseshoe bar, London", projectLine: "The full bar from across the room", categories: ["commercial"], town: "London", href: BAR_LONDON_PAGE },
-  { src: `${BAR_LONDON}/bar-wrap-london-06.jpg`, alt: "Close-up of a pale stone-effect bar top fitted tightly around a panelled column", caption: "Detail around a column", projectLine: "Tight fit around the column base", categories: ["commercial"], town: "London", href: BAR_LONDON_PAGE },
-  { src: `${BAR_LONDON}/bar-wrap-london-07.jpg`, alt: "Moulded bar edge wrapped in a pale stone effect above a carved corbel", caption: "Moulded edge detail", projectLine: "Wrapped over the moulded edge", categories: ["commercial"], town: "London", href: BAR_LONDON_PAGE },
-
-  // Sage green kitchen — Barnsley
-  { src: `${SAGE_BARNSLEY}/kitchen-wrap-sage-green-barnsley-01.jpg`, alt: "Long sage green kitchen with white worktops either side of a dining table, Barnsley", caption: "Sage green kitchen, Barnsley", projectLine: "Doors and drawers wrapped in sage green", categories: ["kitchens"], town: "Barnsley" },
-
-  // Sage green and light oak kitchen. No town.
-  { src: `${GREEN_OAK}/kitchen-wrap-green-oak-splashback-01.jpg`, alt: "Sage green kitchen with light oak-effect worktops and splashback, a white sink under the window", caption: "Sage green and light oak kitchen", projectLine: "Green doors with oak-effect worktops and splashback", categories: ["kitchens"] },
-  { src: `${GREEN_OAK}/kitchen-wrap-green-oak-splashback-02.jpg`, alt: "Stepped light oak-effect splashback behind a black cooker, with green base units and wall cabinet", caption: "Matching oak-effect splashback", projectLine: "Splashback wrapped to match the worktop", categories: ["kitchens"] },
-  { src: `${GREEN_OAK}/kitchen-wrap-green-oak-splashback-03.jpg`, alt: "Green drawer unit with brushed gold handles under a light oak-effect worktop and sink", caption: "Gold handles on sage green", projectLine: "Green drawers with brushed gold handles", categories: ["kitchens"] },
-  { src: `${GREEN_OAK}/kitchen-wrap-green-oak-splashback-04.jpg`, alt: "Galley view of a sage green kitchen with light oak worktops and open shelving", caption: "The full kitchen", projectLine: "Whole kitchen finished in green and oak", categories: ["kitchens"] },
-
-  // Light oak wardrobes. No town.
-  { src: `${LIGHT_OAK_WARDROBES}/wardrobe-wrap-light-oak-01.jpg`, alt: "Corner fitted wardrobes in a warm light oak effect with long bar handles", caption: "Light oak wardrobes", projectLine: "Fitted wardrobes in a light oak effect", categories: ["bedrooms"] },
-  { src: `${LIGHT_OAK_WARDROBES}/wardrobe-wrap-light-oak-02.jpg`, alt: "Light oak wardrobe with one door open, beside a chest of drawers", caption: "Light oak, door open", projectLine: "Doors and interiors finished to match", categories: ["bedrooms"] },
-  { src: `${LIGHT_OAK_WARDROBES}/wardrobe-wrap-light-oak-03.jpg`, alt: "Light oak-effect wardrobe doors open to show the shelves inside", caption: "Inside the wardrobe", projectLine: "Clean edges on the opened doors", categories: ["bedrooms"] },
-
-  // White marble worktops — Bradford. Worktops and island top only.
-  { src: `${MARBLE_BRADFORD}/worktop-wrap-white-marble-bradford-01.jpg`, alt: "Kitchen island with a curved end, its top wrapped in soft white marble effect, Bradford", caption: "White marble island, Bradford", projectLine: "Island top wrapped in a white marble effect", categories: ["kitchens"], town: "Bradford" },
-  { src: `${MARBLE_BRADFORD}/worktop-wrap-white-marble-bradford-02.jpg`, alt: "White marble-effect worktop running past a black induction hob towards the sink", caption: "Hob and sink run", projectLine: "Marble effect carried along the main run", categories: ["kitchens"], town: "Bradford" },
-  { src: `${MARBLE_BRADFORD}/worktop-wrap-white-marble-bradford-03.jpg`, alt: "Close-up of the curved island end wrapped in white marble effect", caption: "Curved edge detail", projectLine: "Wrapped neatly around the curved end", categories: ["kitchens"], town: "Bradford" },
-  { src: `${MARBLE_BRADFORD}/worktop-wrap-white-marble-bradford-before-01.jpg`, alt: "The same kitchen island before, with a dark brown gloss worktop, Bradford", caption: "Before — dark brown worktop, Bradford", projectLine: "The island before wrapping", categories: ["kitchens"], town: "Bradford" },
-
-  // Dark wood wardrobe — Sheffield
-  { src: `${DARK_WOOD_SHEFFIELD}/wardrobe-wrap-dark-wood-sheffield-01.jpg`, alt: "Tall four-door wardrobe wrapped in a rich dark wood effect, Sheffield", caption: "Dark wood wardrobe, Sheffield", projectLine: "Wardrobe doors and carcass in a dark wood effect", categories: ["bedrooms"], town: "Sheffield" },
-  { src: `${DARK_WOOD_SHEFFIELD}/wardrobe-wrap-dark-wood-sheffield-02.jpg`, alt: "Angled view of a dark wood-effect wardrobe with slim silver handles", caption: "Dark wood finish, side view", projectLine: "The same wardrobe from the side", categories: ["bedrooms"], town: "Sheffield" },
-
-  // Matt black kitchen — Doncaster
-  { src: `${BLACK_DONCASTER}/kitchen-wrap-black-doncaster-01.jpg`, alt: "Matt black wall cabinets above a speckled worktop and dark marble-effect tiles, Doncaster", caption: "Matt black wall units, Doncaster", projectLine: "Wall cabinets wrapped in matt black", categories: ["kitchens"], town: "Doncaster" },
-  { src: `${BLACK_DONCASTER}/kitchen-wrap-black-doncaster-02.jpg`, alt: "Stack of matt black drawers with curved brushed-steel handles beside the oven", caption: "Drawer fronts in matt black", projectLine: "Drawers and doors in the same matt black", categories: ["kitchens"], town: "Doncaster" },
+const decemberWeeklyProjects: PortfolioPhoto[] = [
+  // Leicester lift interior — warm wood-effect wrap, Leicester
+  { src: `${LIFT_LEICESTER}/lift-interior-wrap-wood-effect-leicester-01.jpg`, alt: "Lift interior with wall panels wrapped in a wood effect with brass trims, beside the control panel, Leicester", caption: "Wood-effect lift interior, Leicester", projectLine: "Lift interior panels wrapped in a warm wood-effect vinyl, supplied and fitted by WRPX.", categories: ["commercial"], town: "Leicester" },
+  { src: `${LIFT_LEICESTER}/lift-interior-wrap-wood-effect-leicester-02.jpg`, alt: "Wood-effect wrapped lift walls with a mirror panel and brass handrail, Leicester", caption: "Mirror wall and handrail", projectLine: "Wood-effect panels sit between the mirror panels and brass trims.", categories: ["commercial"], town: "Leicester" },
+  { src: `${LIFT_LEICESTER}/lift-interior-wrap-wood-effect-leicester-03.jpg`, alt: "Lift control panel set between wood-effect wrapped wall panels", caption: "Control panel wall", projectLine: "The wood-effect finish frames the lift control panel.", categories: ["commercial"], town: "Leicester" },
+  { src: `${LIFT_LEICESTER}/lift-interior-wrap-wood-effect-leicester-04.jpg`, alt: "Looking down at wood-effect wrapped lift wall panels with brass corner trims", caption: "Back wall detail", projectLine: "A closer view of the wood-effect panels and brass corner trims.", categories: ["commercial"], town: "Leicester" },
+  // Rotherham worktop — light marble-effect wrap, Rotherham
+  { src: `${WORKTOP_ROTHERHAM}/worktop-wrap-light-marble-rotherham-01.jpg`, alt: "Cream kitchen with worktops and matching upstands wrapped in a light marble effect, Rotherham", caption: "Light marble-effect worktops, Rotherham", projectLine: "Worktops and upstands wrapped in a light marble-effect vinyl, supplied and fitted by WRPX.", categories: ["kitchens"], town: "Rotherham" },
+  { src: `${WORKTOP_ROTHERHAM}/worktop-wrap-light-marble-rotherham-02.jpg`, alt: "Angled view along a light marble-effect wrapped worktop beside an induction hob, with a matching wrapped upstand", caption: "Hob run and upstand", projectLine: "The light marble-effect finish runs across the worktop and up the matching upstand.", categories: ["kitchens"], town: "Rotherham" },
+  { src: `${WORKTOP_ROTHERHAM}/worktop-wrap-light-marble-rotherham-03.jpg`, alt: "Stainless steel sink set into a worktop wrapped in a light marble effect, with a matching upstand behind", caption: "Sink run", projectLine: "Film trimmed neatly around the sink and along the upstand.", categories: ["kitchens"], town: "Rotherham" },
+  { src: `${WORKTOP_ROTHERHAM}/worktop-wrap-light-marble-rotherham-04.jpg`, alt: "Close view of a worktop corner and upstand wrapped in a light marble-effect vinyl above cream drawers", caption: "Corner detail", projectLine: "A closer look at the soft veining in the light marble-effect finish.", categories: ["kitchens"], town: "Rotherham" },
 ];
 
 const earlierProjects: PortfolioPhoto[] = [
@@ -463,7 +511,7 @@ const earlierProjects: PortfolioPhoto[] = [
 ];
 
 /** Every portfolio photo, newest projects first */
-export const portfolioPhotos: PortfolioPhoto[] = [...decemberProjects, ...recentProjects, ...earlierProjects];
+export const portfolioPhotos: PortfolioPhoto[] = [...decemberWeeklyProjects, ...recentProjects, ...earlierProjects];
 
 export const featuredPhotos = portfolioPhotos.filter((p) => p.featured);
 

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { cities, services, isReleasedCity } from "@/lib/programmatic-pages";
+import { resolveLocationHref } from "@/lib/location-redirects";
 
 export const metadata: Metadata = {
   title: "WRPX Service Locations | Vinyl Installation Across Yorkshire and Midlands",
@@ -44,7 +45,7 @@ export default function LocationsHubPage() {
                   {services.map((service) => (
                     <li key={service.slug}>
                       <Link
-                        href={`/locations/${city.slug}/${service.slug}`}
+                        href={resolveLocationHref(`/locations/${city.slug}/${service.slug}`)}
                         className="text-sm text-muted transition-colors hover:text-accent"
                       >
                         {service.shortName} in {city.name}

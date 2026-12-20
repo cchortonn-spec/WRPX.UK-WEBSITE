@@ -70,9 +70,9 @@ const faqItems = [
 ] as const;
 
 export const metadata: Metadata = {
-  title: "Architectural Vinyl Finishes | Kitchen Wrap Sample Books | WRPX",
+  title: "Kitchen & Vinyl Wrap Finishes | Sample Books | WRPX",
   description:
-    "Explore architectural vinyl finishes for kitchen wrapping. View sample books, compare textures and colours, and choose the best kitchen finish before your quote.",
+    "Kitchen and vinyl wrap finish sample books — compare colours and textures before you book. Domestic kitchen selection page; commercial installation is on architectural vinyl film.",
   alternates: { canonical: "https://www.wrpx.co.uk/architectural-vinyl-finishes/" },
   robots: {
     index: true,
@@ -116,15 +116,19 @@ export default function ArchitecturalVinylFinishesPage() {
       <section className="border-b border-border bg-card py-14 md:py-18">
         <div className="container mx-auto max-w-5xl px-4">
           <p className="text-sm font-semibold uppercase tracking-wide text-accent">
-            Architectural Vinyl Finishes
+            Kitchen &amp; vinyl wrap finishes
           </p>
           <h1 className="mt-3 text-3xl font-bold tracking-tight text-foreground md:text-5xl">
-            See The Finish For Your Kitchen
+            Kitchen vinyl wrap finishes &amp; sample books
           </h1>
           <p className="mt-4 max-w-3xl leading-relaxed text-muted">
-            Browse premium kitchen wrap finishes, textures and colours before you book.
-            Compare trusted vinyl sample books side by side so your final finish choice
-            is clear before installation.
+            Browse kitchen wrap finishes, textures and colours before you book. Compare
+            sample books side by side so your finish choice is clear — this page is for
+            selection only, not commercial architectural film installation (see{" "}
+            <Link href="/architectural-vinyl-film/" className="text-accent hover:underline">
+              architectural vinyl film
+            </Link>
+            ).
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/kitchen-wrapping-quote/" className="btn-primary">
@@ -254,12 +258,13 @@ export default function ArchitecturalVinylFinishesPage() {
         <div className="container mx-auto max-w-5xl">
           <div className="card-float p-6 md:p-8">
             <h2 className="text-xl font-semibold text-foreground md:text-2xl">
-              Need fitting details instead of style ideas?
+              Need installation, not sample books?
             </h2>
             <p className="mt-3 leading-relaxed text-muted">
-              This page is focused on style selection: colours, textures, and sample
-              books. If you need installation suitability, prep standards, and service
-              coverage details, use our architectural vinyl film service page.
+              This URL is for kitchen and vinyl finish selection — colours, textures
+              and downloadable sample books. Commercial counters, offices, hospitality
+              and contractor programmes belong on the architectural vinyl film installation
+              hub (survey, phasing and sector pages).
             </p>
             <p className="mt-3 text-muted">
               <Link href="/architectural-vinyl-film/" className="text-accent hover:underline">

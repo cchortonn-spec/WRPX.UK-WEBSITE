@@ -1,7 +1,7 @@
 import { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/site-config";
 import { blogPosts } from "@/lib/blog-posts";
-import { getAllPageCombinations } from "@/lib/programmatic-pages";
+import { isRedirectedLocationPath } from "@/lib/location-redirects";
 
 const base = siteConfig.domain;
 
@@ -522,6 +522,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "window-film/retail-window-film-cambridge",
     "architectural-wrap-student-accommodation-cambridge",
     "architectural-wrap-care-homes-cambridge",
+    "window-film/gym-window-film-exeter",
+    "subcontract-window-film-installation-exeter",
+    "window-film/gym-window-film-southampton",
+    "subcontract-window-film-installation-southampton",
   ];
 
   const furnitureLocations = siteConfig.areas.map((city) =>
@@ -548,14 +552,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "commercial-vinyl-graphics",
     "architectural-vinyl-film",
   ];
-  const programmaticPaths = programmaticCities.flatMap((city) =>
-    programmaticServices.map((service) => `locations/${city}/${service}`)
-  );
+  const programmaticPaths = programmaticCities
+    .flatMap((city) => programmaticServices.map((service) => `locations/${city}/${service}`))
+    .filter((path) => !isRedirectedLocationPath(path));
 
   const blogPaths = blogPosts.map((post) => `blog/${post.slug}`);
   const projectCaseStudies = [
+    "projects",
     "projects/bar-counter-wrap-london",
     "projects/grey-kitchen-wrap-huddersfield",
+    "projects/post-office-counter-wrap-sheffield",
+    "projects/hollingwood-pub-washroom-wrap",
+    "projects/london-bar-counter-wrap",
   ];
   const paths = [
     ...core,
@@ -580,6 +588,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const fixedLastMod: Record<string, string> = {
     "projects/bar-counter-wrap-london": "2026-12-13",
     "projects/grey-kitchen-wrap-huddersfield": "2026-11-22",
+    projects: "2026-12-14",
+    "projects/post-office-counter-wrap-sheffield": "2026-12-14",
+    "projects/hollingwood-pub-washroom-wrap": "2026-12-14",
+    "projects/london-bar-counter-wrap": "2026-12-14",
+    "architectural-wrap-retail": "2026-12-14",
+    "architectural-wrap-hotels": "2026-12-14",
+    "architectural-wrap-offices": "2026-12-14",
+    "architectural-wrap-restaurants": "2026-12-14",
+    "architectural-vinyl-film": "2026-12-14",
+    "architectural-vinyl-finishes": "2026-12-14",
   };
 
   const seen = new Set<string>();
@@ -598,6 +616,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "bathroom-cabinet-wrapping",
     "bedroom-wardrobe-wrapping",
     "kitchen-wrapping-training",
+    "architectural-vinyl-film",
+    "architectural-wrap-retail",
+    "projects",
   ]);
 
   return uniquePaths.map((path) => {

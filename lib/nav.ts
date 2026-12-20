@@ -3,7 +3,7 @@ import { siteConfig } from "./site-config";
 const base = "";
 
 export const nav = {
-  /** Dropdown: services */
+  /** Dropdown: kitchen and domestic services */
   services: [
     { label: "Kitchen Wrapping", href: `${base}/kitchen-wrapping/` },
     { label: "Kitchen Island Wrapping", href: `${base}/kitchen-island-wrapping/` },
@@ -17,11 +17,20 @@ export const nav = {
     { label: "Bathroom Cabinet Wrapping", href: `${base}/bathroom-cabinet-wrapping/` },
     { label: "Bedroom Wardrobe Wrapping", href: `${base}/bedroom-wardrobe-wrapping/` },
     { label: "Furniture Wrapping", href: `${base}/furniture-wrapping/` },
-    { label: "Architectural Vinyl Film", href: `${base}/architectural-vinyl-film/` },
-    { label: "Vinyl Finishes", href: `${base}/architectural-vinyl-finishes/` },
+    { label: "Vinyl Finishes & Samples", href: `${base}/architectural-vinyl-finishes/` },
     { label: "Window Film", href: `${base}/window-film/` },
-    { label: "Commercial & Retail", href: `${base}/commercial-installation/` },
-    { label: "White-label install", href: `${base}/white-label-graphics-installation/` },
+  ] as const,
+  /** Dropdown: commercial architectural wrapping */
+  commercial: [
+    { label: "Architectural Wrapping", href: `${base}/architectural-vinyl-film/` },
+    { label: "Retail Counters & Fixtures", href: `${base}/architectural-wrap-retail/` },
+    { label: "Hotels", href: `${base}/architectural-wrap-hotels/` },
+    { label: "Offices", href: `${base}/architectural-wrap-offices/` },
+    { label: "Restaurants & Pubs", href: `${base}/architectural-wrap-restaurants/` },
+    { label: "Projects", href: `${base}/projects/` },
+    { label: "For Contractors", href: `${base}/architectural-vinyl-film/#contractors` },
+    { label: "Commercial Graphics", href: `${base}/commercial-installation/` },
+    { label: "White-label Install", href: `${base}/white-label-graphics-installation/` },
   ] as const,
   /** Single links between dropdowns */
   main: [

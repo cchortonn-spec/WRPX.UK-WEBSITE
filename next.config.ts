@@ -1,4 +1,18 @@
 import type { NextConfig } from "next";
+import { locationRedirects } from "./lib/location-redirects";
+
+// skipTrailingSlashRedirect is on, so each old URL needs a rule with and without the slash.
+const locationRedirectRules = locationRedirects.flatMap(({ from, to }) => [
+  { source: from, destination: to, statusCode: 301 as const },
+  { source: from.replace(/\/$/, ""), destination: to, statusCode: 301 as const },
+]);
+
+// Must sit before the broad apex rule, or apex visitors get two hops (apex -> www, then www -> new page).
+const apexLocationRedirectRules = locationRedirectRules.map((rule) => ({
+  ...rule,
+  has: [{ type: "host" as const, value: "wrpx.co.uk" }],
+  destination: `https://www.wrpx.co.uk${rule.destination}`,
+}));
 
 const nextConfig: NextConfig = {
   trailingSlash: true,
@@ -41,6 +55,7 @@ const nextConfig: NextConfig = {
         destination: "https://www.wrpx.co.uk/kitchen-wrapping-cost/",
         statusCode: 301,
       },
+      ...apexLocationRedirectRules,
       {
         source: apexPage,
         has: [
@@ -73,6 +88,7 @@ const nextConfig: NextConfig = {
         destination: "/kitchen-wrapping-cost/",
         statusCode: 301,
       },
+      ...locationRedirectRules,
     ];
   },
 };
