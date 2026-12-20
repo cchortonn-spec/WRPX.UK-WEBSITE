@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import { photosByName } from "@/lib/portfolio";
+import { ProjectPhotos } from "@/components/ProjectPhotos";
+
+const sageKitchenPhotos = photosByName("kitchen-wrap-sage-green-barnsley-01");
 
 export const metadata: Metadata = {
-  title: "Kitchen Wrapping Barnsley | 5-Year Guarantee | Free Survey",
+  title: "Kitchen Wrapping Barnsley | Book a Free Survey | WRPX",
   description:
-    "WRPX wraps kitchens across Barnsley — doors, drawer fronts, worktops and frames in premium 3M and CoverStyl vinyl. 5-year guarantee. Free survey, fixed quote. Call 07398 395417.",
+    "We will tell you if a Barnsley kitchen is right to wrap. If it is, we supply and fit premium matt, wood and stone finishes after a free survey.",
   alternates: { canonical: "https://www.wrpx.co.uk/kitchen-wrapping-barnsley/" },
 };
 
@@ -133,8 +137,8 @@ export default function KitchenWrappingBarnsleyPage() {
           <h2 className="text-xl font-semibold text-foreground">What Barnsley kitchens typically cost</h2>
           <p className="mt-4 text-muted leading-relaxed">
             Most Barnsley jobs start from around <strong>£1,350</strong> with worktops. Worktop-only wraps from around £350. Fixed price
-            after survey. See the{" "}
-            <Link href="/kitchen-wrapping-cost/" className="text-accent hover:underline">kitchen wrapping cost guide</Link>{" "}
+            after survey. See{" "}
+            <Link href="/kitchen-wrapping-cost/" className="text-accent hover:underline">what kitchen wrapping costs</Link>{" "}
             for a full breakdown.
           </p>
           <p className="mt-4 text-muted leading-relaxed">
@@ -182,6 +186,16 @@ export default function KitchenWrappingBarnsleyPage() {
               </figure>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="py-12">
+        <div className="container mx-auto max-w-3xl px-4">
+          <ProjectPhotos
+            title="Sage green kitchen, Barnsley"
+            intro="Doors and drawers wrapped in sage green, with white worktops."
+            photos={sageKitchenPhotos}
+          />
         </div>
       </section>
 

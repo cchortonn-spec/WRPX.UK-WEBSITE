@@ -13,10 +13,15 @@ const doncasterPhotos = photosByName(
   "dressing-table-wrap-doncaster-after-01",
 );
 
+const blackKitchenPhotos = photosByName(
+  "kitchen-wrap-black-doncaster-01",
+  "kitchen-wrap-black-doncaster-02",
+);
+
 export const metadata: Metadata = {
-  title: "Kitchen Wrapping Doncaster | 5-Year Guarantee | Free Survey",
+  title: "Doncaster Kitchen Wrapping | Doors and Worktops | WRPX",
   description:
-    "WRPX wraps kitchens across Doncaster — doors, drawer fronts, worktops and frames in premium 3M and CoverStyl vinyl. 5-year guarantee. Free survey, fixed quote. Call 07398 395417.",
+    "Keep the Doncaster cabinets and change the finish. Doors, worktops and splashbacks in matt, wood and stone, supply and fit. Book a free survey.",
   alternates: { canonical: "https://www.wrpx.co.uk/kitchen-wrapping-doncaster/" },
 };
 
@@ -158,6 +163,13 @@ export default function KitchenWrappingDoncasterPage() {
               photos={doncasterPhotos}
             />
           </div>
+          <div className="mt-8">
+            <ProjectPhotos
+              title="Matt black kitchen, Doncaster"
+              intro="Wall cabinets, doors and drawer fronts wrapped in matt black, with brushed handles."
+              photos={blackKitchenPhotos}
+            />
+          </div>
         </div>
       </section>
 
@@ -252,9 +264,9 @@ export default function KitchenWrappingDoncasterPage() {
             Worktop-only wraps start from around £350. We give a fixed price after
             the free survey - not a rough guide that expands on site. See our{" "}
             <Link href="/kitchen-wrapping-cost/" className="text-accent hover:underline">
-              kitchen wrapping cost guide
-            </Link>{" "}
-            for a full breakdown.
+              full kitchen wrapping prices
+            </Link>
+            .
           </p>
         </div>
       </section>

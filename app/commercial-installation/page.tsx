@@ -105,6 +105,21 @@ export default function CommercialInstallationPage() {
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {[
               {
+                src: "/images/reverse-vending-machine-wrap-doncaster/reverse-vending-machine-wrap-doncaster-05.jpg",
+                alt: "Yellow reverse vending machine wrapped in printed vinyl graphics, Doncaster",
+                href: "/projects/reverse-vending-machine-wraps-doncaster/",
+              },
+              {
+                src: "/images/reverse-vending-machine-wrap-doncaster/reverse-vending-machine-wrap-doncaster-11.jpg",
+                alt: "Four reverse vending machines in a row, Doncaster",
+                href: "/projects/reverse-vending-machine-wraps-doncaster/",
+              },
+              {
+                src: "/images/reverse-vending-machine-wrap-doncaster/reverse-vending-machine-wrap-doncaster-01.jpg",
+                alt: "Red reverse vending machine, seen straight on, Doncaster",
+                href: "/projects/reverse-vending-machine-wraps-doncaster/",
+              },
+              {
                 src: "/images/post-office-counter-wrap-sheffield/post-office-counter-vinyl-wrap-sheffield-after-01.jpg",
                 alt: "Post Office counter wrapped in red vinyl with a white Post Office logo, Sheffield.",
               },
@@ -140,8 +155,8 @@ export default function CommercialInstallationPage() {
                 src: "/images/window-film-projects/gym-window-film-doncaster-02.jpg",
                 alt: "Mirror-effect privacy film on a gym shop front, Doncaster.",
               },
-            ].map((img) => (
-              <div key={img.src} className="card-float overflow-hidden">
+            ].map((img) => {
+              const frame = (
                 <div className="relative aspect-[4/3]">
                   <Image
                     src={img.src}
@@ -151,8 +166,20 @@ export default function CommercialInstallationPage() {
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   />
                 </div>
-              </div>
-            ))}
+              );
+              if ("href" in img && img.href) {
+                return (
+                  <Link key={img.src} href={img.href} className="card-float block overflow-hidden">
+                    {frame}
+                  </Link>
+                );
+              }
+              return (
+                <div key={img.src} className="card-float overflow-hidden">
+                  {frame}
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -491,28 +518,28 @@ export default function CommercialInstallationPage() {
               We also publish dedicated commercial vinyl location pages:
             </p>
             <div className="mt-3 flex flex-wrap gap-3 text-sm">
-              <Link href="/locations/sheffield/commercial-vinyl-graphics" className="text-accent hover:underline">
+              <Link href="/commercial-installation-sheffield/" className="text-accent hover:underline">
                 Sheffield
               </Link>
-              <Link href="/locations/leeds/commercial-vinyl-graphics" className="text-accent hover:underline">
+              <Link href="/commercial-installation-leeds/" className="text-accent hover:underline">
                 Leeds
               </Link>
-              <Link href="/locations/doncaster/commercial-vinyl-graphics" className="text-accent hover:underline">
+              <Link href="/commercial-installation-doncaster/" className="text-accent hover:underline">
                 Doncaster
               </Link>
-              <Link href="/locations/rotherham/commercial-vinyl-graphics" className="text-accent hover:underline">
+              <Link href="/commercial-installation-rotherham/" className="text-accent hover:underline">
                 Rotherham
               </Link>
-              <Link href="/locations/barnsley/commercial-vinyl-graphics" className="text-accent hover:underline">
+              <Link href="/commercial-installation-barnsley/" className="text-accent hover:underline">
                 Barnsley
               </Link>
-              <Link href="/locations/huddersfield/commercial-vinyl-graphics" className="text-accent hover:underline">
+              <Link href="/commercial-installation-huddersfield/" className="text-accent hover:underline">
                 Huddersfield
               </Link>
-              <Link href="/locations/chesterfield/commercial-vinyl-graphics" className="text-accent hover:underline">
+              <Link href="/commercial-installation-chesterfield/" className="text-accent hover:underline">
                 Chesterfield
               </Link>
-              <Link href="/locations/nottingham/commercial-vinyl-graphics" className="text-accent hover:underline">
+              <Link href="/commercial-installation-nottingham/" className="text-accent hover:underline">
                 Nottingham
               </Link>
             </div>

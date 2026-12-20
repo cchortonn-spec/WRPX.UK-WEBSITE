@@ -1,4 +1,5 @@
 import { siteConfig } from "@/lib/site-config";
+import { resolveLocationHref } from "@/lib/location-redirects";
 
 export type City = {
   slug: string;
@@ -592,7 +593,7 @@ export function getPageData(
     .slice(0, 6)
     .map((entry) => ({
       label: `${service.shortName} in ${entry.name}`,
-      href: `/locations/${entry.slug}/${serviceSlug}`,
+      href: resolveLocationHref(`/locations/${entry.slug}/${serviceSlug}`),
     }));
 
   const relatedServices = service.relatedServiceSlugs
@@ -600,7 +601,7 @@ export function getPageData(
     .filter((entry): entry is Service => Boolean(entry))
     .map((entry) => ({
       label: `${entry.shortName} in ${city.name}`,
-      href: `/locations/${citySlug}/${entry.slug}`,
+      href: resolveLocationHref(`/locations/${citySlug}/${entry.slug}`),
     }));
 
   return {
@@ -617,8 +618,8 @@ export function getPageData(
     relatedServices,
     breadcrumb: [
       { label: "Home", href: "/" },
-      { label: "Locations", href: "/locations" },
-      { label: city.name, href: `/locations/${citySlug}` },
+      { label: "Locations", href: "/locations/" },
+      { label: city.name, href: `/locations/${citySlug}/` },
       { label: service.shortName, href: `/locations/${citySlug}/${serviceSlug}` },
     ],
   };

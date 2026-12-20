@@ -70,15 +70,22 @@ export async function POST(request: Request) {
       worktopMetres: String(formData.get("worktopMetres") || ""),
       firstName: String(formData.get("firstName") || ""),
       lastName: String(formData.get("lastName") || ""),
-      email: String(formData.get("email") || ""),
+      email: String(formData.get("email") || "").trim(),
       mobile: String(formData.get("mobile") || ""),
       city: String(formData.get("city") || ""),
     };
 
     const parsed = quoteSchema.safeParse(raw);
     if (!parsed.success) {
+      const emailInvalid = parsed.error.issues.some((issue) =>
+        issue.path.includes("email")
+      );
       return NextResponse.json(
-        { error: "Please check your details and try again." },
+        {
+          error: emailInvalid
+            ? "Please enter a valid email address so we can reply."
+            : "Please check your details and try again.",
+        },
         { status: 400 }
       );
     }

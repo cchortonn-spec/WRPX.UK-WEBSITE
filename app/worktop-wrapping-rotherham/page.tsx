@@ -1,6 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { siteConfig } from "@/lib/site-config";
+import { photosByName } from "@/lib/portfolio";
+import { ProjectPhotos } from "@/components/ProjectPhotos";
+
+const rotherhamWorktopPhotos = photosByName(
+  "worktop-wrap-light-marble-rotherham-01",
+  "worktop-wrap-light-marble-rotherham-02",
+  "worktop-wrap-light-marble-rotherham-03",
+);
 
 export const metadata: Metadata = {
   title: "Worktop Wrapping Rotherham | Vinyl Countertop Specialist | WRPX",
@@ -73,6 +81,16 @@ export default function WorktopWrappingRotherhamPage() {
             <li>Light and dark oak wood grain — warm, natural finish</li>
             <li>Matt black / anthracite — contemporary, pairs well with any colour door</li>
           </ul>
+        </div>
+      </section>
+
+      <section className="pb-12">
+        <div className="container mx-auto max-w-3xl px-4">
+          <ProjectPhotos
+            title="Recent Rotherham worktop wrap"
+            intro="Worktops and matching upstands wrapped in a light marble effect, supplied and fitted in Rotherham."
+            photos={rotherhamWorktopPhotos}
+          />
         </div>
       </section>
 

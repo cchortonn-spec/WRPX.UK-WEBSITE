@@ -14,6 +14,14 @@ const wardrobePhotos = photosByName(
   "dressing-table-wrap-doncaster-after-01",
 );
 
+const newerWardrobePhotos = photosByName(
+  "wardrobe-wrap-dark-wood-sheffield-01",
+  "wardrobe-wrap-dark-wood-sheffield-02",
+  "wardrobe-wrap-light-oak-01",
+  "wardrobe-wrap-light-oak-02",
+  "wardrobe-wrap-light-oak-03",
+);
+
 export const metadata: Metadata = {
   title: "Bedroom Wardrobe Wrapping | Vinyl Wrap Wardrobes South Yorkshire | WRPX",
   description:
@@ -135,6 +143,12 @@ export default function BedroomWardrobeWrappingPage() {
             title="Recent wardrobe and bedroom wraps"
             intro="Walnut, oak, cream and white finishes on fitted wardrobes, loft storage and dressing tables across Barnsley, Doncaster, Rotherham and Chesterfield."
             photos={wardrobePhotos}
+          />
+
+          <ProjectPhotos
+            title="Dark wood and light oak wardrobes"
+            intro="A freestanding four-door wardrobe in a dark wood effect, Sheffield, and corner fitted wardrobes in light oak."
+            photos={newerWardrobePhotos}
           />
 
           <div className="card-float p-8">

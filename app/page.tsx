@@ -38,7 +38,26 @@ export const metadata: Metadata = {
   },
 };
 
+const commercialProjectStrip = [
+  {
+    href: "/projects/post-office-counter-wrap-sheffield/",
+    photo: photosByName("post-office-counter-vinyl-wrap-sheffield-after-01")[0],
+    label: "Retail counter · Sheffield",
+  },
+  {
+    href: "/projects/hollingwood-pub-washroom-wrap/",
+    photo: photosByName("hollingwood-pub-washroom-wrap-06")[0],
+    label: "Pub washrooms · Hollingwood",
+  },
+  {
+    href: "/projects/london-bar-counter-wrap/",
+    photo: photosByName("london-bar-counter-wrap-09")[0],
+    label: "Bar counter · London",
+  },
+];
+
 const recentProjects = photosByName(
+  "reverse-vending-machine-wrap-doncaster-05",
   "forest-green-kitchen-island-wrap-leeds-after-01",
   "navy-kitchen-wrap-manchester-01",
   "post-office-counter-vinyl-wrap-sheffield-after-01",
@@ -55,6 +74,55 @@ export default function HomePage() {
       <VideoReels />
       {useImmersiveHero ? <BeforeAfterShowcase /> : null}
       <WrpxTrustPanel variant="featured" />
+
+      {/* Commercial architectural wrapping — projects strip (kitchen hero stays above) */}
+      <section className="reveal border-y border-border bg-card/40 px-4 py-12 md:py-14">
+        <div className="container mx-auto max-w-6xl">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-xs font-medium uppercase tracking-wide text-accent">
+              Commercial architectural wrapping
+            </p>
+            <h2 className="mt-2 text-2xl font-semibold text-foreground md:text-3xl">
+              Counters, bars and pub washrooms — real jobs
+            </h2>
+            <p className="mt-3 text-muted leading-relaxed">
+              We still wrap kitchens every week. We are also growing commercial
+              surface refurbishment for retail, hospitality and contractors.
+            </p>
+          </div>
+          <ul className="mt-8 grid gap-5 sm:grid-cols-3">
+            {commercialProjectStrip.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="group card-float block overflow-hidden transition-shadow hover:shadow-md"
+                >
+                  <div className="relative aspect-[4/3]">
+                    <Image
+                      src={item.photo.src}
+                      alt={item.photo.alt}
+                      fill
+                      className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                      sizes="(max-width: 640px) 100vw, 33vw"
+                    />
+                  </div>
+                  <p className="border-t border-border bg-card p-4 text-sm font-medium text-foreground group-hover:text-accent">
+                    {item.label}
+                  </p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-8 flex flex-wrap justify-center gap-4 text-center">
+            <Link href="/architectural-vinyl-film/" className="btn-primary inline-block">
+              Commercial wrapping overview
+            </Link>
+            <Link href="/projects/" className="btn-secondary inline-block">
+              All projects
+            </Link>
+          </p>
+        </div>
+      </section>
 
       {/* What we do + services cluster */}
       <section className="reveal px-4 py-14">
@@ -370,22 +438,36 @@ export default function HomePage() {
             and businesses across Sheffield, Leeds, York, Manchester, Doncaster and South Yorkshire.
           </p>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {recentProjects.map((photo) => (
-              <figure key={photo.src} className="card-float overflow-hidden">
-                <div className="relative aspect-[4/3]">
-                  <Image
-                    src={photo.src}
-                    alt={photo.alt}
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  />
-                </div>
-                <figcaption className="border-t border-border bg-card p-4 text-sm font-medium text-foreground">
-                  {photo.caption}
-                </figcaption>
-              </figure>
-            ))}
+            {recentProjects.map((photo) => {
+              const media = (
+                <>
+                  <div className="relative aspect-[4/3]">
+                    <Image
+                      src={photo.src}
+                      alt={photo.alt}
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    />
+                  </div>
+                  <figcaption className="border-t border-border bg-card p-4 text-sm font-medium text-foreground">
+                    {photo.caption}
+                  </figcaption>
+                </>
+              );
+              if (!photo.href) {
+                return (
+                  <figure key={photo.src} className="card-float overflow-hidden">
+                    {media}
+                  </figure>
+                );
+              }
+              return (
+                <Link key={photo.src} href={photo.href} className="card-float block h-full overflow-hidden">
+                  <figure className="h-full">{media}</figure>
+                </Link>
+              );
+            })}
           </div>
           <p className="mt-8 text-center">
             <Link href="/gallery/" className="btn-secondary inline-block">
@@ -517,9 +599,9 @@ export default function HomePage() {
               Ready to transform your kitchen?
             </h2>
             <p className="mt-4 text-muted">
-              {siteConfig.yearsInBusiness}+ years in the vinyl and sign wrapping industry. Free survey, no obligation.{" "}
+              {siteConfig.yearsInBusiness}+ years in the vinyl and sign wrapping industry. Free survey, no obligation. See{" "}
               <Link href="/kitchen-wrapping-cost/" className="link-subtle">
-                See our kitchen wrapping cost guide
+                how much kitchen wrapping costs
               </Link>
               .
             </p>
