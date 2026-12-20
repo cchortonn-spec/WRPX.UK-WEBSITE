@@ -1,5 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { photosByName } from "@/lib/portfolio";
+import { ProjectPhotos } from "@/components/ProjectPhotos";
+
+const liverpoolWallGraphics = photosByName(
+  "wall-graphics-liverpool-01",
+  "wall-graphics-liverpool-02",
+);
 
 export const metadata: Metadata = {
   title: "Wall Wrap Installer & Retail Graphics South Yorkshire | WRPX",
@@ -84,6 +91,18 @@ export default function CommercialWallWrapsPage() {
               <li>Short-term and long-term promotional installations</li>
             </ul>
           </div>
+        </div>
+      </section>
+
+      <section className="px-4 pb-14">
+        <div className="container mx-auto max-w-4xl">
+          <ProjectPhotos
+            title="Recent work: printed wall graphics in Liverpool"
+            intro="Large-format printed vinyl across a full feature wall in a fan venue, supplied and fitted by WRPX."
+            photos={liverpoolWallGraphics}
+            aspect="4/3"
+            columns={2}
+          />
         </div>
       </section>
 
