@@ -293,6 +293,24 @@ const recentProjects: PortfolioPhoto[] = [
   { src: `${TRIDENT}/solar-control-window-film-gym-liverpool-06.jpg`, alt: "Solar control film on upper floor gym windows, Trident Gym Liverpool", caption: "Upper floor glazing, Liverpool", projectLine: "Solar film fitted across the upper floor", categories: ["window-film", "commercial"], town: "Liverpool" },
 ];
 
+// Leicester lift interior — warm wood-effect wrap, Leicester
+const LIFT_LEICESTER = "/images/lift-interior-wrap-wood-effect-leicester";
+// Rotherham worktop — light marble-effect wrap, Rotherham
+const WORKTOP_ROTHERHAM = "/images/worktop-wrap-light-marble-rotherham";
+
+const decemberWeeklyProjects: PortfolioPhoto[] = [
+  // Leicester lift interior — warm wood-effect wrap, Leicester
+  { src: `${LIFT_LEICESTER}/lift-interior-wrap-wood-effect-leicester-01.jpg`, alt: "Lift interior with wall panels wrapped in a wood effect with brass trims, beside the control panel, Leicester", caption: "Wood-effect lift interior, Leicester", projectLine: "Lift interior panels wrapped in a warm wood-effect vinyl, supplied and fitted by WRPX.", categories: ["commercial"], town: "Leicester" },
+  { src: `${LIFT_LEICESTER}/lift-interior-wrap-wood-effect-leicester-02.jpg`, alt: "Wood-effect wrapped lift walls with a mirror panel and brass handrail, Leicester", caption: "Mirror wall and handrail", projectLine: "Wood-effect panels sit between the mirror panels and brass trims.", categories: ["commercial"], town: "Leicester" },
+  { src: `${LIFT_LEICESTER}/lift-interior-wrap-wood-effect-leicester-03.jpg`, alt: "Lift control panel set between wood-effect wrapped wall panels", caption: "Control panel wall", projectLine: "The wood-effect finish frames the lift control panel.", categories: ["commercial"], town: "Leicester" },
+  { src: `${LIFT_LEICESTER}/lift-interior-wrap-wood-effect-leicester-04.jpg`, alt: "Looking down at wood-effect wrapped lift wall panels with brass corner trims", caption: "Back wall detail", projectLine: "A closer view of the wood-effect panels and brass corner trims.", categories: ["commercial"], town: "Leicester" },
+  // Rotherham worktop — light marble-effect wrap, Rotherham
+  { src: `${WORKTOP_ROTHERHAM}/worktop-wrap-light-marble-rotherham-01.jpg`, alt: "Cream kitchen with worktops and matching upstands wrapped in a light marble effect, Rotherham", caption: "Light marble-effect worktops, Rotherham", projectLine: "Worktops and upstands wrapped in a light marble-effect vinyl, supplied and fitted by WRPX.", categories: ["kitchens"], town: "Rotherham" },
+  { src: `${WORKTOP_ROTHERHAM}/worktop-wrap-light-marble-rotherham-02.jpg`, alt: "Angled view along a light marble-effect wrapped worktop beside an induction hob, with a matching wrapped upstand", caption: "Hob run and upstand", projectLine: "The light marble-effect finish runs across the worktop and up the matching upstand.", categories: ["kitchens"], town: "Rotherham" },
+  { src: `${WORKTOP_ROTHERHAM}/worktop-wrap-light-marble-rotherham-03.jpg`, alt: "Stainless steel sink set into a worktop wrapped in a light marble effect, with a matching upstand behind", caption: "Sink run", projectLine: "Film trimmed neatly around the sink and along the upstand.", categories: ["kitchens"], town: "Rotherham" },
+  { src: `${WORKTOP_ROTHERHAM}/worktop-wrap-light-marble-rotherham-04.jpg`, alt: "Close view of a worktop corner and upstand wrapped in a light marble-effect vinyl above cream drawers", caption: "Corner detail", projectLine: "A closer look at the soft veining in the light marble-effect finish.", categories: ["kitchens"], town: "Rotherham" },
+];
+
 const earlierProjects: PortfolioPhoto[] = [
   // Navy wood-effect + white marble kitchen wrap — Doncaster
   { src: "/images/Kitchen-navy-marble-doncaster/navy-marble-kitchen-wrap-doncaster-after-01.jpeg", alt: "Navy wood-effect kitchen wrap Doncaster — full kitchen with white marble worktop after", caption: "Navy marble kitchen wrap, Doncaster", projectLine: "Navy wood-effect wrap with white marble high-gloss worktop, Doncaster", categories: ["kitchens"], town: "Doncaster" },
@@ -437,7 +455,7 @@ const earlierProjects: PortfolioPhoto[] = [
 ];
 
 /** Every portfolio photo, newest projects first */
-export const portfolioPhotos: PortfolioPhoto[] = [...recentProjects, ...earlierProjects];
+export const portfolioPhotos: PortfolioPhoto[] = [...decemberWeeklyProjects, ...recentProjects, ...earlierProjects];
 
 export const featuredPhotos = portfolioPhotos.filter((p) => p.featured);
 
