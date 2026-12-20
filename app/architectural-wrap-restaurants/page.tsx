@@ -189,7 +189,7 @@ export default function ArchitecturalWrapRestaurantsPage() {
             intro={
               <>
                 A horseshoe bar and a long straight bar, wrapped in a pale stone effect, moulded edges included.{" "}
-                <Link href="/projects/bar-counter-wrap-london/" className="text-accent hover:underline">
+                <Link href="/projects/london-bar-counter-wrap/" className="text-accent hover:underline">
                   See the bar counter wrap
                 </Link>
                 .
