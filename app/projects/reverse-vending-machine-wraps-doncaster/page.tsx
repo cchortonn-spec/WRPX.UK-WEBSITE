@@ -199,7 +199,7 @@ export default function ReverseVendingMachineWrapsDoncasterPage() {
           <div className="card-float p-8 md:p-10">
             <h2 className="text-2xl font-semibold text-foreground">The finish</h2>
             <p className="mt-4 text-muted leading-relaxed">
-              The film is Oracal 3551. It follows the shape of each machine,
+              The film is a premium cast film. It follows the shape of each machine,
               including the corners, so the graphics read as one surface.
             </p>
           </div>
