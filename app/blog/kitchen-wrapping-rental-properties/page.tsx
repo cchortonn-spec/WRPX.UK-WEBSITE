@@ -114,9 +114,9 @@ export default function KitchenWrappingRentalPropertiesPage() {
             <p className="mt-4 text-sm">
               Typical wrapping ROI in terms of rental increase: even a £50/month uplift in rent
               from a refreshed kitchen recovers a £1,200 wrap investment in 24 months. For the
-              current published starting prices, see the{" "}
+              current published starting prices, see{" "}
               <Link href="/kitchen-wrapping-cost/" className="text-accent hover:underline">
-                kitchen wrapping cost guide
+                how much a kitchen wrap costs
               </Link>
               .
             </p>

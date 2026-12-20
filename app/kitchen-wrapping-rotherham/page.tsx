@@ -3,9 +3,9 @@ import Link from "next/link";
 import Image from "next/image";
 
 export const metadata: Metadata = {
-  title: "Kitchen Wrapping Rotherham | 5-Year Guarantee | Free Survey",
+  title: "Kitchen Wrapping in Rotherham | Free Survey | WRPX",
   description:
-    "WRPX wraps kitchens across Rotherham — doors, drawer fronts, worktops and frames in premium 3M and CoverStyl vinyl. 5-year guarantee. Free survey, fixed quote. Call 07398 395417.",
+    "A tired Rotherham kitchen with sound cabinets can look new again. Supply and fit wrapping in matt, wood and stone finishes. Free survey, fixed quote.",
   alternates: { canonical: "https://www.wrpx.co.uk/kitchen-wrapping-rotherham/" },
 };
 
@@ -186,11 +186,11 @@ export default function KitchenWrappingRotherhamPage() {
           <p className="mt-4 text-muted leading-relaxed">
             Most Rotherham kitchen wraps start from around <strong>£1,350</strong> with worktops.
             Worktop-only wraps start from around £350. Fixed price after free survey -
-            see the{" "}
+            see{" "}
             <Link href="/kitchen-wrapping-cost/" className="text-accent hover:underline">
-              kitchen wrapping cost guide
-            </Link>{" "}
-            for details.
+              the cost of kitchen wrapping
+            </Link>
+            .
           </p>
         </div>
       </section>

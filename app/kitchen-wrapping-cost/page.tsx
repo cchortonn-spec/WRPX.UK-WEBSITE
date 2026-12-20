@@ -210,6 +210,18 @@ function buildFaqs() {
       a: `Wrapping the cupboard doors on a full kitchen, without the worktops, starts from around £${p.doorsOnlyFullKitchen} for flat doors (about 10 to 12 doors), or around £${p.shakerDoorsOnly.toLocaleString("en-GB")} for Shaker doors. For smaller jobs, single doors start from £${p.singleDoor}, drawer fronts from £${p.drawerFront} and end panels from £${p.endPanel}. It's a great option if your worktops are already in good shape.`,
     },
     {
+      q: "How much does it cost to wrap kitchen doors?",
+      a: `A single kitchen door starts from around £${p.singleDoor}, supply and fit. Drawer fronts start from around £${p.drawerFront}, and end panels from around £${p.endPanel}. If you want the doors wrapped across a whole kitchen, without the worktops, flat doors start from around £${p.doorsOnlyFullKitchen} for about 10 to 12 doors. Shaker doors start from around £${p.shakerDoorsOnly.toLocaleString("en-GB")}. You'll get a fixed quote for your own doors before any work starts.`,
+    },
+    {
+      q: "How much does it cost to wrap kitchen cupboards and units?",
+      a: `Wrapping the cupboards and units on a typical kitchen starts from around £${p.doorsOnlyFullKitchen}, supply and fit, for flat doors on about 10 to 12 doors. That covers the cupboard doors and drawer fronts, and it doesn't include the worktops. Shaker units start from around £${p.shakerDoorsOnly.toLocaleString("en-GB")}. One cupboard door on its own starts from around £${p.singleDoor}. We wrap the units you already have, in place.`,
+    },
+    {
+      q: "How much does kitchen wrapping cost per door?",
+      a: `Cupboard doors start from around £${p.singleDoor} each, supply and fit. Drawer fronts start from around £${p.drawerFront} each, and end panels from around £${p.endPanel}. A full run of about 10 to 12 doors starts from around £${p.doorsOnlyFullKitchen} for flat doors, or around £${p.shakerDoorsOnly.toLocaleString("en-GB")} for Shaker doors. The price you pay is one fixed figure for the doors you actually have.`,
+    },
+    {
       q: "How much does it cost to wrap a kitchen island?",
       a: `Wrapping a kitchen island, including the sides and top, starts from around £${p.island}. Islands are a popular way to add a contrast colour, such as a deep green or navy, against lighter cabinets. If you're wrapping the rest of the kitchen at the same time, we'll include the island in one fixed quote.`,
     },

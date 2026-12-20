@@ -456,35 +456,35 @@ export default function WindowFilmHubPage() {
             Browse dedicated location pages:
           </p>
           <p className="mt-2 text-center text-sm">
-            <Link href="/locations/sheffield/window-film-installation" className="text-accent hover:underline">
+            <Link href="/window-film/window-film-sheffield/" className="text-accent hover:underline">
               Sheffield
             </Link>
             {" · "}
-            <Link href="/locations/leeds/window-film-installation" className="text-accent hover:underline">
+            <Link href="/window-film/window-film-leeds/" className="text-accent hover:underline">
               Leeds
             </Link>
             {" · "}
-            <Link href="/locations/doncaster/window-film-installation" className="text-accent hover:underline">
+            <Link href="/window-film/window-film-doncaster/" className="text-accent hover:underline">
               Doncaster
             </Link>
             {" · "}
-            <Link href="/locations/rotherham/window-film-installation" className="text-accent hover:underline">
+            <Link href="/window-film/window-film-rotherham/" className="text-accent hover:underline">
               Rotherham
             </Link>
             {" · "}
-            <Link href="/locations/barnsley/window-film-installation" className="text-accent hover:underline">
+            <Link href="/window-film/window-film-barnsley/" className="text-accent hover:underline">
               Barnsley
             </Link>
             {" · "}
-            <Link href="/locations/huddersfield/window-film-installation" className="text-accent hover:underline">
+            <Link href="/window-film/window-film-huddersfield/" className="text-accent hover:underline">
               Huddersfield
             </Link>
             {" · "}
-            <Link href="/locations/chesterfield/window-film-installation" className="text-accent hover:underline">
+            <Link href="/window-film/window-film-chesterfield/" className="text-accent hover:underline">
               Chesterfield
             </Link>
             {" · "}
-            <Link href="/locations/nottingham/window-film-installation" className="text-accent hover:underline">
+            <Link href="/window-film/window-film-nottingham/" className="text-accent hover:underline">
               Nottingham
             </Link>
           </p>

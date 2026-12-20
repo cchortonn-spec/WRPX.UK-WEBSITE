@@ -14,6 +14,11 @@ const localPhotos = photosByName(
   "walnut-fitted-wardrobe-wrap-barnsley-01",
 );
 
+const darkWoodWardrobe = photosByName(
+  "wardrobe-wrap-dark-wood-sheffield-01",
+  "wardrobe-wrap-dark-wood-sheffield-02",
+);
+
 export const metadata: Metadata = {
   title: "Furniture Wrapping Sheffield | Wardrobes, Bedrooms & Bathrooms | WRPX",
   description:
@@ -111,6 +116,13 @@ export default function FurnitureWrappingSheffieldPage() {
             intro="A stone-effect dining table in Waverley and a white fitted wardrobe in Sheffield, plus matching furniture sets we've wrapped nearby in Rotherham and Barnsley."
             photos={localPhotos}
           />
+          <div className="mt-8">
+            <ProjectPhotos
+              title="Dark wood wardrobe, Sheffield"
+              intro="A freestanding four-door wardrobe wrapped in a dark wood effect."
+              photos={darkWoodWardrobe}
+            />
+          </div>
         </div>
       </section>
 

@@ -1,19 +1,23 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import { photosByName } from "@/lib/portfolio";
 import { getServiceSchema } from "@/lib/schema";
 
+const heroPhoto = photosByName("post-office-counter-vinyl-wrap-sheffield-after-01")[0];
+
 export const metadata: Metadata = {
-  title: "Retail Interior Vinyl Wrapping | Shop-Front Panels, Counters & Fixtures | WRPX",
+  title: "Retail Counter & Fixture Wrapping | Yorkshire | WRPX",
   description:
-    "Vinyl wrapping for retail interiors across South Yorkshire and the East Midlands — shop-front panel boards, counter fascias, display plinths, fitting room panels and branded fixture surfaces. Overnight and out-of-hours installation. No trading disruption.",
+    "Retail counter and fixture wrapping across Yorkshire and the East Midlands — till fascias, service counters, display plinths and branded fixture panels. Phased installation around trading hours.",
   alternates: {
     canonical: "https://www.wrpx.co.uk/architectural-wrap-retail/",
   },
 };
 
 const serviceSchema = getServiceSchema(
-  "Retail interior vinyl wrapping — shop fronts, counters and branded fixtures",
-  "Architectural vinyl wrapping for retail interiors across South Yorkshire and the East Midlands. Shop-front panel boards, counter fascias, gondola end-panels, display plinths, fitting room panels and branded fixture surfaces wrapped in commercial-grade film. Overnight and out-of-hours installation works around trading hours — no closure required."
+  "Retail counter and fixture architectural wrapping",
+  "Architectural vinyl wrapping for retail counters, till fascias, display fixtures and interior panels across Yorkshire and the East Midlands. Commercial-grade film applied in agreed access windows — often overnight or before opening — with sample sign-off for brand-sensitive work."
 );
 
 const breadcrumbSchema = {
@@ -22,77 +26,55 @@ const breadcrumbSchema = {
   itemListElement: [
     { "@type": "ListItem", position: 1, name: "Home", item: "https://www.wrpx.co.uk/" },
     { "@type": "ListItem", position: 2, name: "Architectural Vinyl Film", item: "https://www.wrpx.co.uk/architectural-vinyl-film/" },
-    { "@type": "ListItem", position: 3, name: "Retail Interior Vinyl Wrapping", item: "https://www.wrpx.co.uk/architectural-wrap-retail/" },
-  ],
-};
-
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "Can vinyl wrapping be done without closing the shop?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes. We work overnight, early morning or during periods when the unit is closed as standard. A counter fascia or shop-front panel can typically be wrapped in a single overnight session. For larger programmes across multiple areas or multi-site rollouts, we phase work across successive overnight windows. We coordinate directly with store managers and centre management as needed.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Which retail surfaces can be vinyl wrapped?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Shop-front panel boards and bulkhead fascias, counter and cash desk fascias, gondola end-panels and display plinths, fitting room panel surrounds, built-in shelving back-panels, branded feature walls, till desk fronts and back-bar areas in retail concessions. Surfaces need to be flat or near-flat and in sound condition — we assess at survey.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Can you match our brand colours exactly?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes. We provide physical film samples from the full CoverStyl, Hexis and Avery Dennison range — solid colours, metallic effects, textured surfaces, woodgrains and stone finishes. We match to RAL or Pantone references and advise on the closest available film specification. Sample sign-off before installation is standard on all brand-sensitive retail projects.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Can you work across multiple retail sites?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes — multi-site retail programmes are a core part of what we do. We provide a consistent finish specification across every location, work white-label for retail fit-out contractors and brand managers, and deliver photo documentation for each site at handover. Same film specification, same application standard, same process at every site.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How long does retail vinyl wrapping last?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Counter and shop-front surfaces in retail environments typically last 5–8 years with normal use. High-contact areas such as cash desk fascias may show edge wear sooner. We specify film durability by application at survey and advise on finishes appropriate for cleaning chemicals used in the retail environment.",
-      },
-    },
+    { "@type": "ListItem", position: 3, name: "Retail Counter & Fixture Wrapping", item: "https://www.wrpx.co.uk/architectural-wrap-retail/" },
   ],
 };
 
 const faqItems = [
   {
-    q: "Can vinyl wrapping be done without closing the shop?",
-    a: "Yes. We work overnight, early morning or during periods when the unit is closed as standard. A counter fascia or shop-front panel can typically be wrapped in a single overnight session. For larger programmes across multiple areas or multi-site rollouts, we phase work across successive overnight windows. We coordinate directly with store managers and centre management as needed.",
+    q: "Can wrapping fit around our opening hours?",
+    a: "Usually, yes — but it depends on scope and access. A single counter fascia is often feasible in one agreed overnight or pre-opening window. Larger programmes are phased area by area so trading can continue in the rest of the unit. We agree dates with your store manager or centre management before we start; some sites need brief partial closure for prep or safety, which we flag at survey rather than promise away.",
   },
   {
     q: "Which retail surfaces can be vinyl wrapped?",
-    a: "Shop-front panel boards and bulkhead fascias, counter and cash desk fascias, gondola end-panels and display plinths, fitting room panel surrounds, built-in shelving back-panels, branded feature walls, till desk fronts and back-bar areas in retail concessions. Surfaces need to be flat or near-flat and in sound condition — we assess at survey.",
+    a: "Till and service counter fascias, cash desks, display plinths, gondola end-panels, fitting room panel faces, built-in shelving back-panels and flat branded feature walls. Surfaces need to be flat or near-flat and in sound condition — we assess at survey and tell you what is not suitable.",
   },
   {
-    q: "Can you match our brand colours exactly?",
-    a: "Yes. We provide physical film samples from the full CoverStyl, Hexis and Avery Dennison range — solid colours, metallic effects, textured surfaces, woodgrains and stone finishes. We match to RAL or Pantone references and advise on the closest available film specification. Sample sign-off before installation is standard on all brand-sensitive retail projects.",
+    q: "Can you match our brand colours?",
+    a: "We work from physical film samples across CoverStyl, Hexis, Avery Dennison and other commercial ranges — solids, metallics, textures, woodgrains and stone effects. We can advise against RAL or Pantone references; the closest available film is agreed with you before installation. Exact print colour match is not always possible with stock film — signed-off samples are the reference for multi-site work.",
   },
   {
     q: "Can you work across multiple retail sites?",
-    a: "Yes — multi-site retail programmes are a core part of what we do. We provide a consistent finish specification across every location, work white-label for retail fit-out contractors and brand managers, and deliver photo documentation for each site at handover. Same film specification, same application standard, same process at every site.",
+    a: "Yes, when programme size and lead times allow. We document an agreed finish specification and sample for rollouts, and schedule sites to match your capacity. Film batches can vary slightly between production runs — we plan material so sites look consistent, and flag any batch change before it goes on wall. Photo documentation at handover is standard.",
   },
   {
     q: "How long does retail vinyl wrapping last?",
-    a: "Counter and shop-front surfaces in retail environments typically last 5–8 years with normal use. High-contact areas such as cash desk fascias may show edge wear sooner. We specify film durability by application at survey and advise on finishes appropriate for cleaning chemicals used in the retail environment.",
+    a: "Counter and shop-front surfaces in retail environments often last several years with normal use, though high-contact edges and aggressive cleaning can show wear sooner. We specify film and edge finishing by application at survey and advise on cleaners compatible with the film you choose.",
+  },
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqItems.map(({ q, a }) => ({
+    "@type": "Question",
+    name: q,
+    acceptedAnswer: { "@type": "Answer", text: a },
+  })),
+};
+
+const buyerQuestions = [
+  {
+    q: "How does this fit our programme and opening dates?",
+    a: "Tell us your target go-live date, trading hours and any centre or landlord access rules. We propose phased nights or quiet periods per area — counter first, fixtures next — so you can plan staff and customer impact. Centre RAMS and out-of-hours access are coordinated as part of the programme where required.",
+  },
+  {
+    q: "What do you need to price the work?",
+    a: "Clear photos of each surface, approximate sizes (or a simple sketch), substrate condition notes, your preferred finish (or a reference swatch), site postcode and how we get in (loading bay, alarm codes, overnight rules). For brand rollouts, the signed-off physical sample is the pricing reference.",
+  },
+  {
+    q: "How do multi-store repeats stay consistent?",
+    a: "We agree one film specification and keep a retained sample for the rollout. Material is ordered to cover the programme where possible; if a batch changes mid-programme, we discuss it before installing. Capacity and travel are scoped honestly — we will not commit to every site in a tight window without confirming installer availability.",
   },
 ];
 
@@ -112,7 +94,6 @@ export default function ArchitecturalWrapRetailPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
-      {/* Breadcrumb */}
       <section className="border-b border-border bg-card px-4 py-3">
         <div className="container mx-auto max-w-4xl">
           <nav className="text-sm text-muted">
@@ -120,102 +101,157 @@ export default function ArchitecturalWrapRetailPage() {
             <span className="mx-2">›</span>
             <Link href="/architectural-vinyl-film/" className="text-accent hover:underline">Architectural Vinyl Film</Link>
             <span className="mx-2">›</span>
-            <span className="text-foreground">Retail Interior Vinyl Wrapping</span>
+            <span className="text-foreground">Retail counter &amp; fixture wrapping</span>
           </nav>
         </div>
       </section>
 
-      {/* Hero */}
       <section className="border-b border-border bg-card py-16 md:py-20">
-        <div className="container mx-auto max-w-4xl px-4">
-          <h1 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">
-            Retail interior vinyl wrapping — shop fronts, counters, fixtures and branded surfaces
-          </h1>
-          <p className="mt-5 text-lg text-muted leading-relaxed">
-            Retail interiors accumulate surface wear faster than almost any other commercial environment. Wrapping shop-front panel boards, counter fascias, gondola ends, display plinths and branded fixture surfaces in commercial-grade architectural film refreshes the look at a fraction of the cost of a full refit — and we install overnight so the shop never closes.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-4">
-            <Link href="/contact/" className="btn-primary">
-              Request a Retail Survey →
-            </Link>
-            <Link href="/architectural-vinyl-film/" className="btn-secondary">
-              Architectural Film Overview
-            </Link>
+        <div className="container mx-auto max-w-5xl px-4">
+          <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
+            <div>
+              <h1 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">
+                Retail counter &amp; fixture wrapping across Yorkshire
+              </h1>
+              <p className="mt-5 text-lg text-muted leading-relaxed">
+                Service counters, till fascias and display fixtures take daily wear long before the carcass needs replacing. Architectural film refreshes those visible surfaces in agreed access windows — often overnight or before opening — without a full joinery swap.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-4">
+                <Link href="/contact/" className="btn-primary">
+                  Request a retail survey →
+                </Link>
+                <Link href="/projects/post-office-counter-wrap-sheffield/" className="btn-secondary">
+                  Sheffield counter case study
+                </Link>
+              </div>
+            </div>
+            <figure className="card-float overflow-hidden">
+              <div className="relative aspect-[4/3]">
+                <Image
+                  src={heroPhoto.src}
+                  alt={heroPhoto.alt}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  priority
+                />
+              </div>
+              <figcaption className="border-t border-border px-4 py-3 text-sm text-muted">
+                {heroPhoto.caption} —{" "}
+                <Link href="/projects/post-office-counter-wrap-sheffield/" className="text-accent hover:underline">
+                  view project
+                </Link>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>
 
-      {/* What we wrap */}
       <section className="px-4 py-16">
+        <div className="container mx-auto max-w-4xl">
+          <h2 className="mb-6 text-2xl font-semibold text-foreground md:text-3xl">
+            Project proof: retail counter in Sheffield
+          </h2>
+          <p className="text-muted leading-relaxed">
+            We wrapped an existing Post Office counter fascia in Sheffield in brand red vinyl with logo application — a local retail counter refresh, not a national endorsement. Same counter structure, new customer-facing finish.{" "}
+            <Link href="/projects/post-office-counter-wrap-sheffield/" className="text-accent hover:underline">
+              Read the full case study
+            </Link>{" "}
+            or browse more work on our{" "}
+            <Link href="/projects/" className="text-accent hover:underline">
+              projects page
+            </Link>
+            .
+          </p>
+        </div>
+      </section>
+
+      <section className="bg-card px-4 py-16">
         <div className="container mx-auto max-w-5xl">
           <h2 className="mb-10 text-2xl font-semibold text-foreground md:text-3xl">
             What we wrap in retail environments
           </h2>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             <div className="card-float p-6">
-              <h3 className="text-base font-semibold text-foreground">Shop-front panel boards</h3>
-              <p className="mt-3 text-sm text-muted leading-relaxed">
-                Bulkhead fascias, panel boards above and around the shop entrance, and soffit panels in covered shopping centres all take weathering and contact. Wrapping refreshes the branded presentation without removing or replacing the panel structure.
-              </p>
-            </div>
-            <div className="card-float p-6">
               <h3 className="text-base font-semibold text-foreground">Counter and cash desk fascias</h3>
               <p className="mt-3 text-sm text-muted leading-relaxed">
-                The counter is the highest-contact surface in any retail unit. Wrapping a tired or scratched counter fascia in a brand colour, marble effect or wood finish transforms the look in hours, not days, without replacement joinery or trading disruption.
+                Till runs and service counters are the highest-contact fixtures in the unit. Wrapping tired or marked fascias in brand colour, stone effect or woodgrain updates the customer view without replacing the counter carcass.
               </p>
             </div>
             <div className="card-float p-6">
-              <h3 className="text-base font-semibold text-foreground">Gondola end-panels and display plinths</h3>
+              <h3 className="text-base font-semibold text-foreground">Display plinths and fixture panels</h3>
               <p className="mt-3 text-sm text-muted leading-relaxed">
-                Gondola end-caps and display plinths are the silent brand touchpoints in the retail space. Wrapping them in a consistent finish or brand-colour film aligns the fixture to the store aesthetic without replacing the underlying unit.
+                Gondola end-caps, plinths and built-in fixture faces align the shop floor to your current branding. Film on flat panels is faster than new manufactured units when the structure is sound.
+              </p>
+            </div>
+            <div className="card-float p-6">
+              <h3 className="text-base font-semibold text-foreground">Shop-front panel boards</h3>
+              <p className="mt-3 text-sm text-muted leading-relaxed">
+                Bulkhead fascias, entrance panel boards and soffit panels in covered centres weather and mark over time. Wrapping refreshes the branded presentation without removing the panel structure.
               </p>
             </div>
             <div className="card-float p-6">
               <h3 className="text-base font-semibold text-foreground">Fitting room panels</h3>
               <p className="mt-3 text-sm text-muted leading-relaxed">
-                Fitting room doors, dividers and surround panels accumulate marks and scuffs from daily use. Wrapping restores a clean finish on the panel faces — consistent across all cubicles — without a joinery replacement.
+                Door faces, dividers and surround panels pick up scuffs quickly. Wrapping gives a clean, consistent look across cubicles where the panels are suitable for film.
               </p>
             </div>
             <div className="card-float p-6">
               <h3 className="text-base font-semibold text-foreground">Built-in shelving back-panels</h3>
               <p className="mt-3 text-sm text-muted leading-relaxed">
-                Back-panels and feature walls behind product displays are the backdrop to every customer view. Wrapping them in a textured, woodgrain or solid-colour film creates a premium product environment with no redecoration or repainting.
+                Back-panels behind merchandising set the visual tone. Woodgrain, texture or solid colour film updates the backdrop without a full redecoration programme.
               </p>
             </div>
             <div className="card-float p-6">
               <h3 className="text-base font-semibold text-foreground">Feature walls and branded surfaces</h3>
               <p className="mt-3 text-sm text-muted leading-relaxed">
-                Brand wall panels, tiling around service areas, cladded columns and flat feature walls can all be wrapped. Commercial-grade architectural film in woodgrain, concrete, stone or solid colour gives a premium finish that repainting or retiling cannot match for speed or reversibility.
+                Flat brand walls, tiled service surrounds, clad columns and concession desk fronts can be wrapped where the substrate is stable. We confirm suitability at survey.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Overnight / multi-site */}
-      <section className="bg-card px-4 py-16">
+      <section className="px-4 py-16">
         <div className="container mx-auto max-w-4xl">
           <h2 className="mb-8 text-2xl font-semibold text-foreground md:text-3xl">
-            No trading disruption. Overnight and multi-site capability.
+            Phased access — trading windows we agree with you
           </h2>
           <div className="space-y-6 text-muted leading-relaxed">
             <p>
-              Retail units cannot close for interior work without losing revenue. We schedule all retail wrapping to avoid trading disruption — overnight sessions, early morning, or pre-opening on a designated maintenance day.
+              Retail units rarely get a free week with no customers. We schedule wrapping in access windows you approve — overnight, early morning, maintenance days or phased zones — rather than assuming the shop can stay fully open for every step.
             </p>
             <p>
-              <strong className="text-foreground">Single-night turnaround.</strong> A counter fascia, shop-front panel or single-area refresh can typically be completed in one overnight session. Two installers working from close of trade to opening can achieve a significant scope of work across even a busy retail unit.
+              <strong className="text-foreground">Single-area turnaround.</strong> A counter fascia or one fixture bank is often achievable in one agreed quiet window when prep and access are straightforward.
             </p>
             <p>
-              <strong className="text-foreground">Multi-site retail programmes.</strong> If you operate or manage multiple retail sites — whether a branded chain, a retail park tenant or a property portfolio — we provide a consistent finish specification and scheduling approach across every location. Same film, same application standard, same handover process and photo documentation at each site. We work white-label for retail fit-out contractors, brand managers and property managers.
+              <strong className="text-foreground">Multi-site programmes.</strong> For rollouts we document finish specification, retained samples and site-by-site photos at handover. We work white-label for fit-out contractors and brand managers when required.
             </p>
             <p>
-              <strong className="text-foreground">Shopping centre coordination.</strong> We are experienced working within shopping centre environments — coordinating with centre management for out-of-hours access, waste removal and any additional RAMS requirements. We handle this as part of the programme, not as an extra for you to manage.
+              <strong className="text-foreground">Shopping centre coordination.</strong> Where centre management needs RAMS, waste routes or out-of-hours permits, we build that into the programme plan upfront.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Why wrap retail */}
+      <section className="bg-card px-4 py-16">
+        <div className="container mx-auto max-w-3xl">
+          <h2 className="mb-8 text-2xl font-semibold text-foreground md:text-3xl">
+            Questions retail buyers ask us
+          </h2>
+          <div className="space-y-4">
+            {buyerQuestions.map(({ q, a }) => (
+              <details key={q} className="card-float group overflow-hidden">
+                <summary className="cursor-pointer list-none px-6 py-4 font-medium text-foreground [&::-webkit-details-marker]:hidden">
+                  {q}
+                </summary>
+                <div className="border-t border-border px-6 py-4 text-muted">{a}</div>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="px-4 py-16">
         <div className="container mx-auto max-w-4xl">
           <h2 className="mb-8 text-2xl font-semibold text-foreground md:text-3xl">
@@ -224,25 +260,24 @@ export default function ArchitecturalWrapRetailPage() {
           <div className="grid gap-6 sm:grid-cols-2">
             <div className="card-float p-6">
               <h3 className="font-semibold text-foreground mb-2">Speed</h3>
-              <p className="text-sm text-muted leading-relaxed">New joinery or replacement panels means lead times, delivery, strip-out and installation — often 2–4 weeks of disruption. Wrapping the same surface takes hours to a couple of nights.</p>
+              <p className="text-sm text-muted leading-relaxed">New counters and joinery mean lead times, delivery and installation — often weeks. Wrapping visible faces is typically days or phased nights on site.</p>
             </div>
             <div className="card-float p-6">
               <h3 className="font-semibold text-foreground mb-2">Cost</h3>
-              <p className="text-sm text-muted leading-relaxed">Film wrapping typically costs 20–40% of equivalent replacement joinery. On a multi-site programme, the saving per site compounds into a significant budget difference for the same visual result.</p>
+              <p className="text-sm text-muted leading-relaxed">Film wrapping is usually well below equivalent replacement joinery on counters and fixtures. Savings compound on multi-site refreshes when structure is reused.</p>
             </div>
             <div className="card-float p-6">
-              <h3 className="font-semibold text-foreground mb-2">Brand consistency</h3>
-              <p className="text-sm text-muted leading-relaxed">Film from the same specification batch produces identical colour and texture across every site. There is no batch variation between sites — the finish looks the same on site 1 and site 20.</p>
+              <h3 className="font-semibold text-foreground mb-2">Brand alignment</h3>
+              <p className="text-sm text-muted leading-relaxed">An agreed film specification and signed sample is the reference for rollouts. We order to keep batches consistent and discuss any material change before it affects live sites.</p>
             </div>
             <div className="card-float p-6">
               <h3 className="font-semibold text-foreground mb-2">Reversible</h3>
-              <p className="text-sm text-muted leading-relaxed">Film can be removed cleanly at the next refit, leaving the substrate intact. For leased retail units, this avoids the dilapidations cost that comes with permanent surface changes.</p>
+              <p className="text-sm text-muted leading-relaxed">Film can be removed at a later refit, leaving the substrate for the next treatment — useful on leased units where permanent surface changes are restricted.</p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Who we work with */}
       <section className="bg-card px-4 py-16">
         <div className="container mx-auto max-w-4xl">
           <h2 className="mb-8 text-2xl font-semibold text-foreground md:text-3xl">
@@ -250,26 +285,25 @@ export default function ArchitecturalWrapRetailPage() {
           </h2>
           <div className="grid gap-6 sm:grid-cols-2">
             <div className="card-float p-6">
-              <h3 className="font-semibold text-foreground mb-2">Retail brand managers and area managers</h3>
-              <p className="text-sm text-muted leading-relaxed">We survey, quote and programme directly for brands managing their own estates. White-label available if you prefer the work to be invisible from your client or franchisee&apos;s perspective.</p>
+              <h3 className="font-semibold text-foreground mb-2">Retail brand and area managers</h3>
+              <p className="text-sm text-muted leading-relaxed">Direct survey, quote and programming for estate refreshes. White-label available when you need the install under your brand.</p>
             </div>
             <div className="card-float p-6">
               <h3 className="font-semibold text-foreground mb-2">Retail fit-out contractors</h3>
-              <p className="text-sm text-muted leading-relaxed">We work as a subcontract wrapping partner within larger fit-out programmes. We integrate with the programme schedule, work within your RAMS and site induction process, and provide consolidated documentation per site.</p>
+              <p className="text-sm text-muted leading-relaxed">Subcontract wrapping within wider fit-outs — your RAMS, your programme, consolidated handover photos per site.</p>
             </div>
             <div className="card-float p-6">
               <h3 className="font-semibold text-foreground mb-2">Property managers and landlords</h3>
-              <p className="text-sm text-muted leading-relaxed">Common areas, retail unit handover refreshes and tenant improvement programmes across managed retail parks and shopping centres. We coordinate with centre management and provide RAMS documentation as standard.</p>
+              <p className="text-sm text-muted leading-relaxed">Common areas, unit handover refreshes and tenant improvement work across retail parks and centres.</p>
             </div>
             <div className="card-float p-6">
-              <h3 className="font-semibold text-foreground mb-2">Print companies and sign companies</h3>
-              <p className="text-sm text-muted leading-relaxed">If your client brief includes architectural wrapping alongside graphics or signage, we act as your subcontract installer for the vinyl wrapping element — branded, consistent and documented so your programme runs clean.</p>
+              <h3 className="font-semibold text-foreground mb-2">Print and sign companies</h3>
+              <p className="text-sm text-muted leading-relaxed">Architectural wrapping install partner when graphics briefs include counter and fixture film work.</p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* FAQ */}
       <section className="px-4 py-16">
         <div className="container mx-auto max-w-3xl">
           <h2 className="mb-8 text-2xl font-semibold text-foreground md:text-3xl">
@@ -288,7 +322,6 @@ export default function ArchitecturalWrapRetailPage() {
         </div>
       </section>
 
-      {/* City pages */}
       <section className="px-4 py-16">
         <div className="container mx-auto max-w-4xl">
           <h2 className="mb-8 text-2xl font-semibold text-foreground md:text-3xl">
@@ -331,7 +364,6 @@ export default function ArchitecturalWrapRetailPage() {
         </div>
       </section>
 
-      {/* Related */}
       <section className="bg-card px-4 py-16">
         <div className="container mx-auto max-w-4xl">
           <h2 className="mb-8 text-2xl font-semibold text-foreground md:text-3xl">
@@ -350,15 +382,18 @@ export default function ArchitecturalWrapRetailPage() {
               <h3 className="font-semibold text-foreground">Retail fit-out graphics installation</h3>
               <p className="mt-2 text-sm text-muted">Subcontract vinyl graphics installation for retail fit-out contractors and brand rollouts.</p>
             </Link>
-            <Link href="/architectural-vinyl-film/" className="card-float p-5 hover:border-accent/60 transition-colors">
+            <Link href="/projects/" className="card-float p-5 hover:border-accent/60 transition-colors">
+              <h3 className="font-semibold text-foreground">Commercial project gallery</h3>
+              <p className="mt-2 text-sm text-muted">Counters, hospitality and commercial wraps with before and after photos.</p>
+            </Link>
+            <Link href="/architectural-vinyl-film/" className="card-float p-5 hover:border-accent/60 transition-colors sm:col-span-2">
               <h3 className="font-semibold text-foreground">Architectural vinyl film overview</h3>
-              <p className="mt-2 text-sm text-muted">Full overview of architectural film services for commercial interiors.</p>
+              <p className="mt-2 text-sm text-muted">Full overview of commercial architectural wrapping across sectors.</p>
             </Link>
           </div>
         </div>
       </section>
 
-      {/* CTA */}
       <section className="px-4 py-20">
         <div className="container mx-auto max-w-3xl">
           <div className="card-float border-2 border-accent/40 p-10 text-center md:p-12">
@@ -366,10 +401,10 @@ export default function ArchitecturalWrapRetailPage() {
               Planning a retail refresh or multi-site programme?
             </h2>
             <p className="mt-4 text-muted leading-relaxed">
-              We survey and scope retail wrapping programmes across South Yorkshire and the East Midlands. Tell us what surfaces and how many sites — we&apos;ll advise on specification, scheduling and pricing.
+              We survey counters and fixtures across Yorkshire and the East Midlands. Share photos, access windows and how many sites — we will advise on specification, phasing and pricing.
             </p>
             <Link href="/contact/" className="btn-primary mt-8 inline-block">
-              Request a Retail Survey →
+              Request a retail survey →
             </Link>
           </div>
         </div>

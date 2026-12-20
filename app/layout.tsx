@@ -1,15 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import Script from "next/script";
 import { ClerkProvider } from "@clerk/nextjs";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { SiteChrome } from "@/components/SiteChrome";
 import { AnalyticsTracker } from "@/components/AnalyticsTracker";
 import { VercelAnalytics } from "@/components/VercelAnalytics";
+import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { getLocalBusinessSchema } from "@/lib/schema";
 import { googleReviews } from "@/lib/google-reviews";
-
-const GA_MEASUREMENT_ID = "G-4D32FG8MK0";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -103,6 +101,7 @@ export default function RootLayout({
       <head>
         {/* Google Search Console: add your property at https://www.wrpx.co.uk, choose HTML tag, copy the content value and paste below */}
         <meta name="google-site-verification" content="" />
+        <meta name="business-profile-verification" content="meBX6rTeyJeIEEY-goG1viVWzT564TberCMnLY89TcM" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -119,19 +118,6 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} min-h-dvh antialiased`}
       >
-        {/* Google tag (gtag.js) — loads after page is interactive so GA4 receives data */}
-        <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-          strategy="afterInteractive"
-        />
-        <Script id="gtag-config" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', '${GA_MEASUREMENT_ID}');
-          `}
-        </Script>
         <ClerkProvider
           afterSignOutUrl="/jarvis/"
           signInFallbackRedirectUrl="/jarvis/"
@@ -140,6 +126,7 @@ export default function RootLayout({
           <SiteChrome>{children}</SiteChrome>
           <AnalyticsTracker />
           <VercelAnalytics />
+          <GoogleAnalytics />
         </ClerkProvider>
       </body>
     </html>

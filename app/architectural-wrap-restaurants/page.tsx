@@ -1,19 +1,30 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import { photosByName } from "@/lib/portfolio";
 import { getServiceSchema } from "@/lib/schema";
+import { ProjectPhotos } from "@/components/ProjectPhotos";
+
+const londonBarPhotos = photosByName(
+  "bar-wrap-london-01",
+  "bar-wrap-london-03",
+  "bar-wrap-london-06",
+);
+
+const hollingwoodPhoto = photosByName("hollingwood-pub-washroom-wrap-06")[0];
 
 export const metadata: Metadata = {
-  title: "Restaurant Interior Vinyl Wrapping | Bar, Counter & Furniture Wrap | WRPX",
+  title: "Pub, Bar & Restaurant Vinyl Wrapping | Counters & Washrooms | WRPX",
   description:
-    "Vinyl wrapping for restaurant, bar and café interiors across South Yorkshire and the East Midlands — counter fascias, bar fronts, booth panels, kitchen pass-through and fitted furniture. Out-of-hours installation, no trading disruption.",
+    "Vinyl wrapping for pubs, bars and restaurants across Yorkshire and the East Midlands — bar fronts, service counters, booth panels and washroom joinery. Phased out-of-hours installation.",
   alternates: {
     canonical: "https://www.wrpx.co.uk/architectural-wrap-restaurants/",
   },
 };
 
 const serviceSchema = getServiceSchema(
-  "Restaurant interior vinyl wrapping — counters, bars and fitted surfaces",
-  "Architectural vinyl wrapping for restaurant, bar and café interiors across South Yorkshire and the East Midlands. Counter fascias, bar fronts, booth dividers, kitchen pass-through panels and fitted furniture wrapped in commercial-grade film. Out-of-hours installation works around trading hours — no closure required."
+  "Pub, bar and restaurant interior vinyl wrapping",
+  "Architectural vinyl wrapping for pubs, bars and restaurants: bar fronts, counters, booth panels and washroom vanity joinery across Yorkshire and the East Midlands. Work phased in agreed access windows around service."
 );
 
 const breadcrumbSchema = {
@@ -26,75 +37,57 @@ const breadcrumbSchema = {
   ],
 };
 
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "Can you install without closing the restaurant?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes. We work overnight or early morning as standard for operational restaurants. A typical counter fascia or bar front can be wrapped in a single overnight session. For larger programmes — booths, multiple areas, full room refreshes — we work in phases across several overnight windows to avoid any closure.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "What restaurant and bar surfaces can be vinyl wrapped?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Counter fascias, bar fronts and back-bar panels, booth dividers and seat back surrounds, kitchen pass-through panels, built-in banquette seating surrounds, host station desks, internal door faces, and feature wall panels. Surfaces need to be flat or near-flat and in sound condition — we assess at survey.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Will the film cope with a restaurant kitchen environment?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Commercial-grade architectural film is suitable for front-of-house restaurant surfaces. For kitchen-side pass-through panels and areas with significant heat, steam or grease exposure, we specify high-temperature rated film and assess the specific location at survey. Film is not a substitute for commercial kitchen-spec surfaces on direct food-contact or high-heat areas.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How long does restaurant vinyl wrapping last?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Front-of-house surfaces in restaurant environments typically last 5–8 years depending on traffic levels and cleaning regimes. Bar fronts and counter fascias with high daily contact may show wear at edges sooner. We specify film durability by application at survey and advise on cleaning-compatible finishes.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Can you match a specific brand colour or fit-out spec?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes. We provide physical film samples across the full range — solid colours, woodgrains, stone effects, brushed metals, satins and mattes. We can match to RAL references and advise on the closest Pantone-equivalent film available. Sample sign-off before installation is standard practice.",
-      },
-    },
-  ],
-};
+const buyerQuestions = [
+  {
+    q: "Can you install while we are still trading?",
+    a: "Often yes, in phases — overnight, early morning or closed days — but scope matters. A single bar front may fit one quiet window; full-room programmes are split across several. We agree dates with you and flag any area that needs a brief service pause for prep or safety.",
+  },
+  {
+    q: "Washrooms, steam and cleaning chemicals",
+    a: "Customer washroom vanity panels and fronts are common wrap targets when substrates are stable. We specify film and edge detail for your cleaning regime. Film is not a substitute for commercial kitchen-spec surfaces in direct food-prep or high-heat zones — those are assessed separately.",
+  },
+  {
+    q: "High-contact bar edges and grabs",
+    a: "Bar tops and front edges take constant contact. We advise on durable films and edge finishing; aggressive cleaners and metal scourers shorten life on any finish. Maintenance expectations are part of survey notes.",
+  },
+  {
+    q: "Finish samples for brand rollouts",
+    a: "Signed physical samples are the reference for pub group refreshes. Batch variation between film runs is possible — we order to keep sites aligned and discuss changes before install.",
+  },
+  {
+    q: "Wrap versus rebuild for a tired bar",
+    a: "Wrapping suits sound carcasses with flat or panelled faces. Rotted timber, loose laminate or failing fixings needs repair or replacement first. We separate wrap-ready areas from strip-out scope at survey.",
+  },
+];
 
 const faqItems = [
   {
-    q: "Can you install without closing the restaurant?",
-    a: "Yes. We work overnight or early morning as standard for operational restaurants. A typical counter fascia or bar front can be wrapped in a single overnight session. For larger programmes — booths, multiple areas, full room refreshes — we work in phases across several overnight windows to avoid any closure.",
+    q: "What pub and restaurant surfaces can be vinyl wrapped?",
+    a: "Bar fronts and tops (where suitable), service counter fascias, back-bar panels, booth dividers, banquette panel faces, host desks and flat feature walls. Washroom vanity tops and panel faces — see our Hollingwood pub washroom project with Box Construction.",
   },
   {
-    q: "What restaurant and bar surfaces can be vinyl wrapped?",
-    a: "Counter fascias, bar fronts and back-bar panels, booth dividers and seat back surrounds, kitchen pass-through panels, built-in banquette seating surrounds, host station desks, internal door faces, and feature wall panels. Surfaces need to be flat or near-flat and in sound condition — we assess at survey.",
+    q: "Will the film cope with kitchen pass-through areas?",
+    a: "Front-of-house pass-through fascias can be wrapped with cleaning-compatible film. Areas with sustained heat, steam or grease need location-specific assessment — film does not replace kitchen-grade surfaces on food-prep zones.",
   },
   {
-    q: "Will the film cope with a restaurant kitchen environment?",
-    a: "Commercial-grade architectural film is suitable for front-of-house restaurant surfaces. For kitchen-side pass-through panels and areas with significant heat, steam or grease exposure, we specify high-temperature rated film and assess the specific location at survey. Film is not a substitute for commercial kitchen-spec surfaces on direct food-contact or high-heat areas.",
+    q: "How long does hospitality vinyl wrapping last?",
+    a: "Bar and counter fronts often last several years with appropriate care; busy edges may need attention sooner. We specify film by location at survey.",
   },
   {
-    q: "How long does restaurant vinyl wrapping last?",
-    a: "Front-of-house surfaces in restaurant environments typically last 5–8 years depending on traffic levels and cleaning regimes. Bar fronts and counter fascias with high daily contact may show wear at edges sooner. We specify film durability by application at survey and advise on cleaning-compatible finishes.",
-  },
-  {
-    q: "Can you match a specific brand colour or fit-out spec?",
-    a: "Yes. We provide physical film samples across the full range — solid colours, woodgrains, stone effects, brushed metals, satins and mattes. We can match to RAL references and advise on the closest Pantone-equivalent film available. Sample sign-off before installation is standard practice.",
+    q: "Can you match a brand colour or fit-out spec?",
+    a: "We work from physical samples across commercial ranges and advise against RAL references. Sign-off on a retained sample before install is standard on brand-sensitive work.",
   },
 ];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqItems.map(({ q, a }) => ({
+    "@type": "Question",
+    name: q,
+    acceptedAnswer: { "@type": "Answer", text: a },
+  })),
+};
 
 export default function ArchitecturalWrapRestaurantsPage() {
   return (
@@ -112,7 +105,6 @@ export default function ArchitecturalWrapRestaurantsPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
-      {/* Breadcrumb */}
       <section className="border-b border-border bg-card px-4 py-3">
         <div className="container mx-auto max-w-4xl">
           <nav className="text-sm text-muted">
@@ -120,130 +112,172 @@ export default function ArchitecturalWrapRestaurantsPage() {
             <span className="mx-2">›</span>
             <Link href="/architectural-vinyl-film/" className="text-accent hover:underline">Architectural Vinyl Film</Link>
             <span className="mx-2">›</span>
-            <span className="text-foreground">Restaurant Interior Vinyl Wrapping</span>
+            <span className="text-foreground">Pub, bar &amp; restaurant wrapping</span>
           </nav>
         </div>
       </section>
 
-      {/* Hero */}
       <section className="border-b border-border bg-card py-16 md:py-20">
         <div className="container mx-auto max-w-4xl px-4">
           <h1 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">
-            Restaurant interior vinyl wrapping — counters, bars, booths and fitted surfaces
+            Pub, bar &amp; restaurant wrapping — counters, bar fronts &amp; washrooms
           </h1>
           <p className="mt-5 text-lg text-muted leading-relaxed">
-            Restaurant and bar interiors take the kind of daily contact that makes surfaces look tired far faster than they wear out structurally. Wrapping existing counter fascias, bar fronts, booth panels and built-in furniture in commercial-grade architectural film refreshes the look without a full refit. We work overnight and out-of-hours across South Yorkshire and the East Midlands — no closure, no trading disruption.
+            Pubs, bars and restaurants wear surfaces hard — bar fronts, service counters and customer washrooms show damage long before structure fails. Architectural film refreshes those fixed elements in access windows you agree, without assuming you can close for a full refit.
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
             <Link href="/contact/" className="btn-primary">
-              Request a Restaurant Survey →
+              Request a hospitality survey →
             </Link>
-            <Link href="/architectural-vinyl-film/" className="btn-secondary">
-              Architectural Film Overview
+            <Link href="/projects/hollingwood-pub-washroom-wrap/" className="btn-secondary">
+              Pub washroom project
             </Link>
           </div>
         </div>
       </section>
 
-      {/* What we wrap */}
       <section className="px-4 py-16">
         <div className="container mx-auto max-w-5xl">
           <h2 className="mb-10 text-2xl font-semibold text-foreground md:text-3xl">
-            What we wrap in restaurant and bar environments
+            What we wrap in pubs, bars and restaurants
           </h2>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             <div className="card-float p-6">
-              <h3 className="text-base font-semibold text-foreground">Counter fascias and pass-throughs</h3>
+              <h3 className="text-base font-semibold text-foreground">Bar fronts and bar tops</h3>
               <p className="mt-3 text-sm text-muted leading-relaxed">
-                Service counter and kitchen pass-through fascias are the most-touched surfaces in a restaurant. Wrapping a damaged or outdated counter front transforms the guest-facing look in a single overnight shift, without removing or replacing the counter structure.
+                The visual centre of the room. Panelled fronts and suitable bar tops can be re-skinned in woodgrain, solid colour or stone-effect film when the substrate is sound.
               </p>
             </div>
             <div className="card-float p-6">
-              <h3 className="text-base font-semibold text-foreground">Bar fronts and back-bar panels</h3>
+              <h3 className="text-base font-semibold text-foreground">Service counters and pass-throughs</h3>
               <p className="mt-3 text-sm text-muted leading-relaxed">
-                The bar is the focal point of most restaurant and pub dining spaces. Wrapping the bar front and back-bar panels in a new finish — dark woodgrain, brushed copper-effect, deep matte — is the highest-impact single change you can make to a tired bar interior.
+                Guest-facing counter fascias and pass-through panels take constant contact. Wrapping updates the finish in phased quiet periods.
               </p>
             </div>
             <div className="card-float p-6">
-              <h3 className="text-base font-semibold text-foreground">Booth dividers and seating surrounds</h3>
+              <h3 className="text-base font-semibold text-foreground">Pub and restaurant washrooms</h3>
               <p className="mt-3 text-sm text-muted leading-relaxed">
-                Fixed booth seating surrounds, back panels and dividers accumulate scuffs and wear faster than furniture you can replace. Wrapping the flat panels refreshes the whole booth area consistently without replacing the built-in seating structure.
+                Vanity tops, apron fronts and WC panel faces during refurbishments — marble-effect and woodgrain films on prepared panels, fitted around sinks and services.
               </p>
             </div>
             <div className="card-float p-6">
-              <h3 className="text-base font-semibold text-foreground">Banquette seating panels</h3>
+              <h3 className="text-base font-semibold text-foreground">Booth and banquette panels</h3>
               <p className="mt-3 text-sm text-muted leading-relaxed">
-                Built-in banquette seating frames and end panels, wall-mounted headboards and feature back panels can all be wrapped. We specify film that handles cleaning chemicals appropriate to food-service environments.
+                Fixed seating surrounds and dividers with flat faces — consistent finish across the dining room without rebuilding banquette carcasses.
               </p>
             </div>
             <div className="card-float p-6">
               <h3 className="text-base font-semibold text-foreground">Host and reception desks</h3>
               <p className="mt-3 text-sm text-muted leading-relaxed">
-                The host station is the guest&apos;s first point of contact. Wrapping a tired or dated host desk fascia in a fresh finish aligned to your interior takes hours, not days, and can be done overnight before opening.
+                First impression desks in restaurant-led sites — fascias wrapped to match the updated interior scheme.
               </p>
             </div>
             <div className="card-float p-6">
               <h3 className="text-base font-semibold text-foreground">Feature wall panels</h3>
               <p className="mt-3 text-sm text-muted leading-relaxed">
-                Flat wall cladding panels in dining areas can be wrapped in woodgrain, concrete-effect or solid colour film to refresh a dated feature wall without replastering, cladding replacement or painting. Effective for a single feature wall in a refurbishment.
+                Flat cladding in dining areas — concrete, woodgrain or brand colour — where panels are stable and suitable for film.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Out-of-hours */}
-      <section className="bg-card px-4 py-16">
+      <section className="px-4 pb-16">
         <div className="container mx-auto max-w-4xl">
+          <ProjectPhotos
+            title="Bar counters in London"
+            intro={
+              <>
+                A horseshoe bar and a long straight bar, wrapped in a pale stone effect, moulded edges included.{" "}
+                <Link href="/projects/bar-counter-wrap-london/" className="text-accent hover:underline">
+                  See the bar counter wrap
+                </Link>
+                .
+              </>
+            }
+            photos={londonBarPhotos}
+          />
+        </div>
+      </section>
+
+      <section className="bg-card px-4 py-16">
+        <div className="container mx-auto max-w-5xl">
           <h2 className="mb-8 text-2xl font-semibold text-foreground md:text-3xl">
-            No closure. Overnight and out-of-hours installation.
+            Project proof: Hollingwood pub washrooms (Box Construction)
           </h2>
-          <div className="space-y-6 text-muted leading-relaxed">
-            <p>
-              Closing a restaurant or bar during trading hours for a refurbishment is expensive. We specifically time restaurant wrapping work to avoid trading disruption — overnight sessions, early morning, or across a Monday when many venues are closed.
-            </p>
-            <p>
-              <strong className="text-foreground">Single-night turnaround.</strong> A counter fascia, bar front, or single-area refresh can typically be completed in one overnight session. Two installers working from close-of-trade to opening the following morning can achieve a significant scope of work without any trading impact.
-            </p>
-            <p>
-              <strong className="text-foreground">Phased programmes.</strong> For a larger refresh — multiple areas, full-room wrap programme, or a refurbishment across several sites — we phase the work across successive overnight windows so each area of the restaurant is affected for a maximum of one night.
-            </p>
-            <p>
-              <strong className="text-foreground">Multi-site restaurant groups.</strong> If you operate or manage multiple restaurant sites, we provide a consistent finish specification and scheduling approach across every location. Same film, same application standard, same handover process at each site. We work white-label for restaurant group operators and their fit-out contractors.
-            </p>
+          <div className="grid gap-8 lg:grid-cols-2 lg:items-center">
+            <div className="space-y-4 text-muted leading-relaxed">
+              <p>
+                During a pub refurbishment near Chesterfield, we wrapped washroom vanity tops and panel faces for{" "}
+                <strong className="text-foreground">Box Construction</strong> — marble-effect film on vanities and oak-effect panels on WC cubicle faces. This is a{" "}
+                <strong className="text-foreground">pub washroom</strong> job, not hotel bedroom work.
+              </p>
+              <p>
+                <Link href="/projects/hollingwood-pub-washroom-wrap/" className="text-accent hover:underline">
+                  Hollingwood pub washroom case study
+                </Link>
+                {" · "}
+                <Link href="/projects/london-bar-counter-wrap/" className="text-accent hover:underline">
+                  London bar counter wrap
+                </Link>
+              </p>
+            </div>
+            <figure className="card-float overflow-hidden">
+              <div className="relative aspect-[4/3]">
+                <Image
+                  src={hollingwoodPhoto.src}
+                  alt={hollingwoodPhoto.alt}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                />
+              </div>
+              <figcaption className="border-t border-border px-4 py-3 text-sm text-muted">
+                {hollingwoodPhoto.caption}
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>
 
-      {/* Why wrap */}
       <section className="px-4 py-16">
         <div className="container mx-auto max-w-4xl">
           <h2 className="mb-8 text-2xl font-semibold text-foreground md:text-3xl">
-            Why restaurant operators choose vinyl wrapping
+            Phased access around service — not a promise of zero closure
           </h2>
-          <div className="grid gap-6 sm:grid-cols-2">
-            <div className="card-float p-6">
-              <h3 className="font-semibold text-foreground mb-2">Speed</h3>
-              <p className="text-sm text-muted leading-relaxed">Replacement joinery or new counters means lead time, delivery, strip-out and installation — typically 2–4 weeks of disruption. Wrapping the same surface takes hours to days.</p>
-            </div>
-            <div className="card-float p-6">
-              <h3 className="font-semibold text-foreground mb-2">Cost</h3>
-              <p className="text-sm text-muted leading-relaxed">Film wrapping typically costs 20–40% of equivalent replacement. For a full bar or counter refresh, the saving is material — and the finish quality from well-specified architectural film is indistinguishable from new.</p>
-            </div>
-            <div className="card-float p-6">
-              <h3 className="font-semibold text-foreground mb-2">Finish range</h3>
-              <p className="text-sm text-muted leading-relaxed">Dark woodgrains, brushed bronze and copper effects, deep mattes, industrial concrete, solid brand colours. Hundreds of finishes available — physical samples provided for sign-off before any commitment.</p>
-            </div>
-            <div className="card-float p-6">
-              <h3 className="font-semibold text-foreground mb-2">Reversible</h3>
-              <p className="text-sm text-muted leading-relaxed">Film can be removed cleanly at a future refit, leaving the substrate intact. For leased sites, this removes the restoration cost that comes with permanent surface changes.</p>
-            </div>
+          <div className="space-y-6 text-muted leading-relaxed">
+            <p>
+              Hospitality sites lose revenue when dining rooms are offline. We plan wrapping in windows you approve — close of trade to opening, closed days, or area-by-area phasing — and tell you upfront if part of the scope needs the room clear for prep.
+            </p>
+            <p>
+              <strong className="text-foreground">Single-area nights.</strong> One bar front or counter bank is often achievable in a single agreed window when access is straightforward.
+            </p>
+            <p>
+              <strong className="text-foreground">Multi-site groups.</strong> Agreed film specification, retained sample and photo handover per site. Capacity and travel scoped honestly for your rollout dates.
+            </p>
           </div>
         </div>
       </section>
 
-      {/* FAQ */}
       <section className="bg-card px-4 py-16">
+        <div className="container mx-auto max-w-3xl">
+          <h2 className="mb-8 text-2xl font-semibold text-foreground md:text-3xl">
+            Questions hospitality operators ask
+          </h2>
+          <div className="space-y-4">
+            {buyerQuestions.map(({ q, a }) => (
+              <details key={q} className="card-float group overflow-hidden">
+                <summary className="cursor-pointer list-none px-6 py-4 font-medium text-foreground [&::-webkit-details-marker]:hidden">
+                  {q}
+                </summary>
+                <div className="border-t border-border px-6 py-4 text-muted">{a}</div>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="px-4 py-16">
         <div className="container mx-auto max-w-3xl">
           <h2 className="mb-8 text-2xl font-semibold text-foreground md:text-3xl">
             Restaurant vinyl wrapping — common questions
@@ -261,7 +295,6 @@ export default function ArchitecturalWrapRestaurantsPage() {
         </div>
       </section>
 
-      {/* City pages */}
       <section className="px-4 py-16">
         <div className="container mx-auto max-w-4xl">
           <h2 className="mb-8 text-2xl font-semibold text-foreground md:text-3xl">
@@ -300,7 +333,6 @@ export default function ArchitecturalWrapRestaurantsPage() {
         </div>
       </section>
 
-      {/* Related */}
       <section className="bg-card px-4 py-16">
         <div className="container mx-auto max-w-4xl">
           <h2 className="mb-8 text-2xl font-semibold text-foreground md:text-3xl">
@@ -309,36 +341,35 @@ export default function ArchitecturalWrapRestaurantsPage() {
           <div className="grid gap-4 sm:grid-cols-2">
             <Link href="/architectural-wrap-hotels/" className="card-float p-5 hover:border-accent/60 transition-colors">
               <h3 className="font-semibold text-foreground">Hotel interior vinyl wrapping</h3>
-              <p className="mt-2 text-sm text-muted">Kitchen, bedroom furniture and reception desk wrapping for hotel refurbishments.</p>
+              <p className="mt-2 text-sm text-muted">Reception desks and guest-room furniture for hotel refurbishments.</p>
             </Link>
             <Link href="/window-film/restaurant-window-film/" className="card-float p-5 hover:border-accent/60 transition-colors">
               <h3 className="font-semibold text-foreground">Restaurant window film</h3>
-              <p className="mt-2 text-sm text-muted">Frosted privacy film and decorative window vinyl for restaurant and bar glazing.</p>
+              <p className="mt-2 text-sm text-muted">Frosted privacy and decorative film for restaurant glazing.</p>
             </Link>
             <Link href="/hospitality-graphics-installation/" className="card-float p-5 hover:border-accent/60 transition-colors">
               <h3 className="font-semibold text-foreground">Hospitality graphics installation</h3>
-              <p className="mt-2 text-sm text-muted">Subcontract vinyl graphics installation for restaurant and bar fit-out contractors.</p>
+              <p className="mt-2 text-sm text-muted">Subcontract vinyl graphics for hospitality fit-out contractors.</p>
             </Link>
             <Link href="/architectural-vinyl-film/" className="card-float p-5 hover:border-accent/60 transition-colors">
               <h3 className="font-semibold text-foreground">Architectural vinyl film overview</h3>
-              <p className="mt-2 text-sm text-muted">Full overview of architectural film services for commercial interiors.</p>
+              <p className="mt-2 text-sm text-muted">Commercial architectural wrapping across sectors.</p>
             </Link>
           </div>
         </div>
       </section>
 
-      {/* CTA */}
       <section className="px-4 py-20">
         <div className="container mx-auto max-w-3xl">
           <div className="card-float border-2 border-accent/40 p-10 text-center md:p-12">
             <h2 className="text-2xl font-semibold text-foreground md:text-3xl">
-              Planning a restaurant refresh?
+              Planning a pub or restaurant refresh?
             </h2>
             <p className="mt-4 text-muted leading-relaxed">
-              We survey and scope restaurant wrapping programmes across South Yorkshire and the East Midlands. Tell us what surfaces you have — we&apos;ll advise on specification and overnight scheduling.
+              Share photos of bar, counter and washroom surfaces plus your service hours — we will advise on phasing, samples and price.
             </p>
             <Link href="/contact/" className="btn-primary mt-8 inline-block">
-              Request a Restaurant Survey →
+              Request a hospitality survey →
             </Link>
           </div>
         </div>

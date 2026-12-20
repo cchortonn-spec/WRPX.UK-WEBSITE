@@ -1,10 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { photosByName } from "@/lib/portfolio";
+import { ProjectPhotos } from "@/components/ProjectPhotos";
+
+const bradfordWorktops = photosByName(
+  "worktop-wrap-white-marble-bradford-01",
+  "worktop-wrap-white-marble-bradford-02",
+  "worktop-wrap-white-marble-bradford-03",
+);
 
 export const metadata: Metadata = {
-  title: "Kitchen Wrapping Bradford | 5-Year Guarantee | Free Survey | WRPX",
+  title: "Kitchen Wrapping in Bradford | A New Finish | WRPX",
   description:
-    "WRPX wraps kitchens across Bradford — doors, drawer fronts, worktops and frames in premium 3M and CoverStyl vinyl. 5-year guarantee. Free survey, fixed quote. Call 07398 395417.",
+    "Transform a dated Bradford kitchen without ripping it out. Supply and fit doors, worktops and panels in premium wood, stone and matt finishes. Free survey.",
   alternates: { canonical: "https://www.wrpx.co.uk/kitchen-wrapping-bradford/" },
 };
 
@@ -98,6 +106,16 @@ export default function KitchenWrappingBradfordPage() {
 
       <section className="py-12">
         <div className="container mx-auto max-w-3xl px-4">
+          <ProjectPhotos
+            title="Recent work in Bradford"
+            intro="Worktops and a curved island top wrapped in a white marble effect. The doors were left as they were."
+            photos={bradfordWorktops}
+          />
+        </div>
+      </section>
+
+      <section className="py-12">
+        <div className="container mx-auto max-w-3xl px-4">
           <h2 className="text-xl font-semibold text-foreground">
             Bradford kitchens — what we find
           </h2>
@@ -173,7 +191,7 @@ export default function KitchenWrappingBradfordPage() {
             Most Bradford kitchen wraps start from around <strong>£1,350</strong> with worktops.
             Worktop-only wraps start from around £350. See our{" "}
             <Link href="/kitchen-wrapping-cost/" className="text-accent hover:underline">
-              kitchen wrapping cost guide
+              UK kitchen wrapping prices
             </Link>{" "}
             for a full breakdown.
           </p>

@@ -1,7 +1,7 @@
 import { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/site-config";
 import { blogPosts } from "@/lib/blog-posts";
-import { getAllPageCombinations } from "@/lib/programmatic-pages";
+import { isRedirectedLocationPath } from "@/lib/location-redirects";
 
 const base = siteConfig.domain;
 
@@ -258,38 +258,31 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "architectural-wrap-hotels-coventry",
     "subcontract-vinyl-installer-thirsk",
     "subcontract-vinyl-installer-kirkham",
-    "blog/vinyl-wrapping-for-academy-trusts-multi-site-schools",
     "architectural-wrap-education-nottingham",
     "window-film/school-window-film-leeds",
     "architectural-wrap-hotels-derby",
     "subcontract-vinyl-installer-fleetwood",
     "subcontract-vinyl-installer-richmond",
-    "blog/school-window-film-compliance-guide",
     "window-film/school-window-film-nottingham",
     "architectural-wrap-education-manchester",
     "subcontract-vinyl-installer-boroughbridge",
     "subcontract-vinyl-installer-leyburn",
-    "blog/architectural-wrap-for-education-specification-guide",
     "window-film/school-window-film-manchester",
     "architectural-wrap-education-birmingham",
     "subcontract-vinyl-installer-bedale",
     "subcontract-vinyl-installer-great-harwood",
-    "blog/vinyl-wrap-for-student-accommodation-specification-guide",
     "window-film/school-window-film-birmingham",
     "architectural-wrap-education-coventry",
     "subcontract-vinyl-installer-pateley-bridge",
     "subcontract-vinyl-installer-masham",
-    "blog/window-film-for-care-homes-specification-guide",
     "window-film/school-window-film-coventry",
     "window-film/hotel-window-film-coventry",
     "subcontract-vinyl-installer-helmsley",
     "subcontract-vinyl-installer-hawes",
-    "blog/architectural-wrap-for-care-homes-specification-guide",
     "window-film/hotel-window-film-sheffield",
     "window-film/hotel-window-film-leeds",
     "subcontract-vinyl-installer-pickering",
     "subcontract-vinyl-installer-malton",
-    "blog/hotel-architectural-wrap-and-window-film-specifying-both",
     "kitchen-wrapping-training-sheffield",
     "window-film/hotel-window-film-nottingham",
     "window-film/hotel-window-film-manchester",
@@ -305,11 +298,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "kitchen-wrapping-training-birmingham",
     "window-film/restaurant-window-film-leeds",
     "subcontract-vinyl-installer-beverley",
-    "blog/vinyl-wrapping-for-school-canteens-and-education-serveries",
     "kitchen-wrapping-training-nottingham",
     "window-film/restaurant-window-film-nottingham",
     "subcontract-vinyl-installer-selby",
-    "blog/vinyl-wrapping-for-hotel-bathrooms-and-wet-areas",
     "kitchen-wrapping-training-coventry",
     "window-film/restaurant-window-film-manchester",
     "architectural-wrap-offices-coventry",
@@ -518,6 +509,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "architectural-wrap-care-homes-walsall",
     "architectural-wrap-student-accommodation-walsall",
     "window-film/gym-window-film-ipswich",
+    "subcontract-window-film-installation-ipswich",
+    "window-film/retail-window-film-ipswich",
+    "architectural-wrap-student-accommodation-ipswich",
+    "architectural-wrap-care-homes-ipswich",
+    "window-film/gym-window-film-peterborough",
+    "subcontract-window-film-installation-peterborough",
+    "window-film/retail-window-film-peterborough",
+    "architectural-wrap-student-accommodation-peterborough",
+    "window-film/gym-window-film-cambridge",
+    "subcontract-window-film-installation-cambridge",
+    "window-film/retail-window-film-cambridge",
+    "architectural-wrap-student-accommodation-cambridge",
+    "architectural-wrap-care-homes-cambridge",
+    "window-film/gym-window-film-exeter",
+    "subcontract-window-film-installation-exeter",
+    "window-film/gym-window-film-southampton",
+    "subcontract-window-film-installation-southampton",
   ];
 
   const furnitureLocations = siteConfig.areas.map((city) =>
@@ -544,13 +552,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "commercial-vinyl-graphics",
     "architectural-vinyl-film",
   ];
-  const programmaticPaths = programmaticCities.flatMap((city) =>
-    programmaticServices.map((service) => `locations/${city}/${service}`)
-  );
+  const programmaticPaths = programmaticCities
+    .flatMap((city) => programmaticServices.map((service) => `locations/${city}/${service}`))
+    .filter((path) => !isRedirectedLocationPath(path));
 
   const blogPaths = blogPosts.map((post) => `blog/${post.slug}`);
   const projectCaseStudies = [
+    "projects",
+    "projects/bar-counter-wrap-london",
+    "projects/grey-kitchen-wrap-huddersfield",
     "projects/reverse-vending-machine-wraps-doncaster",
+    "projects/post-office-counter-wrap-sheffield",
+    "projects/hollingwood-pub-washroom-wrap",
+    "projects/london-bar-counter-wrap",
   ];
   const paths = [
     ...core,
@@ -565,9 +579,36 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...projectCaseStudies,
   ];
 
+  // Blog dates come from lib/blog-posts.ts. The case study date is the
+  // stable date already recorded for that page. Other pages have no
+  // per-page date in the content data, so lastmod is omitted rather than
+  // stamped with the build time.
+  const blogLastModified = new Map<string, string>(
+    blogPosts.map((post) => [`blog/${post.slug}`, post.date])
+  );
   const fixedLastMod: Record<string, string> = {
+    "projects/bar-counter-wrap-london": "2026-12-13",
+    "projects/grey-kitchen-wrap-huddersfield": "2026-11-22",
     "projects/reverse-vending-machine-wraps-doncaster": "2026-11-20",
+    projects: "2026-12-14",
+    "projects/post-office-counter-wrap-sheffield": "2026-12-14",
+    "projects/hollingwood-pub-washroom-wrap": "2026-12-14",
+    "projects/london-bar-counter-wrap": "2026-12-14",
+    "architectural-wrap-retail": "2026-12-14",
+    "architectural-wrap-hotels": "2026-12-14",
+    "architectural-wrap-offices": "2026-12-14",
+    "architectural-wrap-restaurants": "2026-12-14",
+    "architectural-vinyl-film": "2026-12-14",
+    "architectural-vinyl-finishes": "2026-12-14",
   };
+
+  const seen = new Set<string>();
+  const uniquePaths = paths.filter((path) => {
+    if (seen.has(path)) return false;
+    seen.add(path);
+    return true;
+  });
+
 
   const highPriorityPaths = new Set([
     "kitchen-wrapping",
@@ -578,18 +619,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "bathroom-cabinet-wrapping",
     "bedroom-wardrobe-wrapping",
     "kitchen-wrapping-training",
+    "architectural-vinyl-film",
+    "architectural-wrap-retail",
+    "projects",
   ]);
 
-  return paths.map((path) => ({
-    url: path ? `${base}/${path}/` : `${base}/`,
-    lastModified: fixedLastMod[path] ? new Date(fixedLastMod[path]) : new Date(),
-    changeFrequency: "monthly" as const,
-    priority: path === "" ? 1
-      : highPriorityPaths.has(path) ? 0.9
-      : path === "blog" ? 0.85
-      : path.startsWith("blog/") ? 0.75
-      : path.startsWith("locations/") ? 0.7
-      : path.startsWith("worktop-wrapping-") ? 0.8
-      : 0.8,
-  }));
+  return uniquePaths.map((path) => {
+    const lastModified = blogLastModified.get(path) ?? fixedLastMod[path];
+    return {
+      url: path ? `${base}/${path}/` : `${base}/`,
+      ...(lastModified ? { lastModified } : {}),
+      changeFrequency: "monthly" as const,
+      priority: path === "" ? 1
+        : highPriorityPaths.has(path) ? 0.9
+        : path === "blog" ? 0.85
+        : path.startsWith("blog/") ? 0.75
+        : path.startsWith("locations/") ? 0.7
+        : path.startsWith("worktop-wrapping-") ? 0.8
+        : 0.8,
+    };
+  });
 }

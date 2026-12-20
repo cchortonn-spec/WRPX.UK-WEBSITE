@@ -9,10 +9,16 @@ const yorkPhotos = photosByName(
   "oak-effect-worktop-wrap-york-before-01",
 );
 
+const yorkTvPhotos = photosByName(
+  "tv-unit-wrap-oak-01",
+  "tv-unit-wrap-oak-03",
+  "tv-unit-wrap-oak-05",
+).map((photo) => ({ ...photo, href: "/furniture-wrapping/" }));
+
 export const metadata: Metadata = {
-  title: "Kitchen Wrapping York | 5-Year Guarantee | Free Survey | WRPX",
+  title: "Kitchen Wrapping in York | Keep Your Layout | WRPX",
   description:
-    "WRPX wraps kitchens across York — doors, drawer fronts, worktops and frames in premium 3M and CoverStyl vinyl. 5-year guarantee. Free survey, fixed quote. Call 07398 395417.",
+    "Your York kitchen can work perfectly and still look tired. We supply and fit a new matt, wood or stone finish, with a free survey before any quote.",
   alternates: { canonical: "https://www.wrpx.co.uk/kitchen-wrapping-york/" },
 };
 
@@ -132,11 +138,24 @@ export default function KitchenWrappingYorkPage() {
       </section>
 
       <section className="pt-12">
-        <div className="container mx-auto max-w-3xl px-4">
+        <div className="container mx-auto max-w-3xl space-y-8 px-4">
           <ProjectPhotos
             title="Recent York project — oak-effect worktop wrap"
             intro="Pale worktops and a breakfast bar wrapped in a natural oak effect. No new worktops, no fitters and no mess."
             photos={yorkPhotos}
+          />
+          <ProjectPhotos
+            title="Oak TV wall unit in York"
+            intro={
+              <>
+                A floating wall unit in warm oak, with white gloss doors.{" "}
+                <Link href="/furniture-wrapping/" className="text-accent hover:underline">
+                  Furniture wrapping
+                </Link>
+                .
+              </>
+            }
+            photos={yorkTvPhotos}
           />
         </div>
       </section>
@@ -192,11 +211,11 @@ export default function KitchenWrappingYorkPage() {
           <p className="mt-4 text-muted leading-relaxed">
             Most York kitchen wraps start from around <strong>£1,350</strong> with worktops. Worktop-only
             wraps start from around £350. Fixed price after the free survey — not a rough guide
-            that shifts. See our{" "}
+            that shifts. See{" "}
             <Link href="/kitchen-wrapping-cost/" className="text-accent hover:underline">
-              kitchen wrapping cost guide
-            </Link>{" "}
-            for a full breakdown.
+              how much a full kitchen wrap costs
+            </Link>
+            .
           </p>
         </div>
       </section>

@@ -4,12 +4,20 @@ import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { isInternalAnalyticsPath } from "@/lib/analytics-helpers";
 import type { LeadEventType } from "@/lib/analytics-types";
+import { placementOf } from "@/lib/ga";
+import { trackPublicEvent } from "@/lib/public-analytics";
 import { trackEvent } from "@/lib/track-client";
 
 function getFormEventType(
   pathname: string,
   form: HTMLFormElement
 ): LeadEventType | null {
+  // Some forms report themselves once, when the enquiry has really been sent
+  // (the kitchen quote wizard is multi-step: every "Next" press is a submit).
+  if (form.classList.contains("qw-shell") || form.dataset.analyticsSelf === "true") {
+    return null;
+  }
+
   const explicitEvent = form.dataset.analyticsEvent;
   if (explicitEvent === "contact_form" || explicitEvent === "quote_form") {
     return explicitEvent;
@@ -68,29 +76,41 @@ export function AnalyticsTracker() {
         return;
       }
 
-      const href = link.getAttribute("href") ?? "";
+      const hrefLower = (link.getAttribute("href") ?? "").trim().toLowerCase();
+      const linkLocation = placementOf(link);
 
-      if (href.startsWith("tel:")) {
+      if (hrefLower.startsWith("tel:")) {
         trackEvent({
           event_type: "phone_click",
           page_url: pageUrl,
+          link_location: linkLocation,
         });
+        trackPublicEvent("phone_click", { link_location: linkLocation });
         return;
       }
 
-      if (href.startsWith("mailto:")) {
+      if (hrefLower.startsWith("mailto:")) {
         trackEvent({
           event_type: "email_click",
           page_url: pageUrl,
+          link_location: linkLocation,
         });
+        trackPublicEvent("email_click", { link_location: linkLocation });
         return;
       }
 
-      if (href.includes("wa.me") || href.includes("whatsapp.com")) {
+      if (
+        hrefLower.includes("wa.me") ||
+        hrefLower.includes("api.whatsapp.com") ||
+        hrefLower.includes("whatsapp.com") ||
+        hrefLower.startsWith("whatsapp:")
+      ) {
         trackEvent({
           event_type: "whatsapp_click",
           page_url: pageUrl,
+          link_location: linkLocation,
         });
+        trackPublicEvent("whatsapp_click", { link_location: linkLocation });
       }
     }
 

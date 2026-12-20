@@ -50,7 +50,7 @@ export default function BlogIdeas2026Page() {
             <p>
               Kitchen wrapping typically costs 70–80% less than a like-for-like replacement and takes 1–3 days. If you&apos;re planning a refresh in 2026, a wrap can give you a new look without the mess and cost of a full rip-out. For typical price ranges see our{" "}
               <Link href="/kitchen-wrapping-cost/" className="text-accent hover:underline">
-                kitchen wrapping cost guide
+                kitchen wrapping prices
               </Link>
               . We cover Sheffield, Doncaster, Barnsley, Rotherham, Leeds, Huddersfield and Chesterfield — free survey, fixed quote, {siteConfig.guaranteeYears}-year guarantee.
             </p>

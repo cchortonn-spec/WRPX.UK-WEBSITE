@@ -4,9 +4,9 @@ import Image from "next/image";
  
 
 export const metadata: Metadata = {
-  title: "Kitchen Wrapping Chesterfield | 5-Year Guarantee | Free Survey",
+  title: "Kitchen Wrapping in Chesterfield | New Look | WRPX",
   description:
-    "WRPX wraps kitchens across Chesterfield — doors, drawer fronts, worktops and frames in premium 3M and CoverStyl vinyl. 5-year guarantee. Free survey, fixed quote. Call 07398 395417.",
+    "Want a Chesterfield kitchen that looks renewed, without the disruption of replacing it? Supply and fit in matt, wood and stone finishes. Free survey.",
   alternates: { canonical: "https://www.wrpx.co.uk/kitchen-wrapping-chesterfield/" },
 };
 
@@ -129,8 +129,8 @@ export default function KitchenWrappingChesterfieldPage() {
           </h2>
           <p className="mt-4 text-muted leading-relaxed">
             Most Chesterfield jobs start from around <strong>£1,350</strong> with worktops. Travel included in quote.
-            Worktop-only wraps from around £350. See the{" "}
-            <Link href="/kitchen-wrapping-cost/" className="text-accent hover:underline">kitchen wrapping cost guide</Link>.
+            Worktop-only wraps from around £350. See{" "}
+            <Link href="/kitchen-wrapping-cost/" className="text-accent hover:underline">how much it costs to wrap a kitchen</Link>.
           </p>
           <p className="mt-4 text-muted leading-relaxed">
             See recent completed jobs in our{" "}

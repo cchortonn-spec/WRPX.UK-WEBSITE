@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Kitchen Wrapping Wakefield | 5-Year Guarantee | Free Survey | WRPX",
+  title: "Wakefield Kitchen Wrapping | Supply and Fit | WRPX",
   description:
-    "WRPX wraps kitchens across Wakefield — doors, drawer fronts, worktops and frames in premium 3M and CoverStyl vinyl. 5-year guarantee. Free survey, fixed quote. Call 07398 395417.",
+    "A Wakefield kitchen with an outdated finish can look completely different. Supply and fit doors and worktops in matt, wood and stone. Book a free survey.",
   alternates: { canonical: "https://www.wrpx.co.uk/kitchen-wrapping-wakefield/" },
 };
 
@@ -185,11 +185,11 @@ export default function KitchenWrappingWakefieldPage() {
             Most Wakefield kitchen wraps start from around <strong>£1,350</strong> with worktops depending
             on door count, finish and whether worktops are included. Worktop-only wraps start from
             around £350. We give a fixed price after the free survey — not a ballpark that shifts
-            once we&apos;re on site. See our{" "}
+            once we&apos;re on site. See{" "}
             <Link href="/kitchen-wrapping-cost/" className="text-accent hover:underline">
-              kitchen wrapping cost guide
-            </Link>{" "}
-            for a full breakdown.
+              what kitchen wrapping prices look like
+            </Link>
+            .
           </p>
         </div>
       </section>

@@ -433,6 +433,11 @@ export default function SubcontractWindowFilmPage() {
               { href: "/subcontract-window-film-installation-wolverhampton/", label: "Wolverhampton" },
               { href: "/subcontract-window-film-installation-norwich/", label: "Norwich" },
               { href: "/subcontract-window-film-installation-walsall/", label: "Walsall" },
+              { href: "/subcontract-window-film-installation-ipswich/", label: "Ipswich" },
+              { href: "/subcontract-window-film-installation-peterborough/", label: "Peterborough" },
+              { href: "/subcontract-window-film-installation-cambridge/", label: "Cambridge" },
+              { href: "/subcontract-window-film-installation-exeter/", label: "Exeter" },
+              { href: "/subcontract-window-film-installation-southampton/", label: "Southampton" },
             ].map(({ href, label }) => (
               <Link key={href} href={href} className="card-float p-3 hover:border-accent/40 transition-colors">
                 <p className="text-sm font-medium text-foreground">{label}</p>

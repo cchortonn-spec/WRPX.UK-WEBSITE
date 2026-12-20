@@ -1,11 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
- 
+import { photosByName } from "@/lib/portfolio";
+import { ProjectPhotos } from "@/components/ProjectPhotos";
+
+const huddersfieldKitchenPhotos = photosByName(
+  "kitchen-wrap-grey-huddersfield-01",
+  "kitchen-wrap-grey-huddersfield-02",
+  "kitchen-wrap-grey-huddersfield-03",
+);
+
 
 export const metadata: Metadata = {
-  title: "Kitchen Wrapping Huddersfield | 5-Year Guarantee | Free Survey",
+  title: "Kitchen Wrapping Huddersfield | Stone and Wood | WRPX",
   description:
-    "WRPX wraps kitchens across Huddersfield — doors, drawer fronts, worktops and frames in premium 3M and CoverStyl vinyl. 5-year guarantee. Free survey, fixed quote. Call 07398 395417.",
+    "Thinking about wrapping a Huddersfield kitchen? We survey first, then supply and fit premium wood, stone and matt finishes if the surfaces are right.",
   alternates: { canonical: "https://www.wrpx.co.uk/kitchen-wrapping-huddersfield/" },
 };
 
@@ -54,6 +62,28 @@ export default function KitchenWrappingHuddersfieldPage() {
           <div className="mt-6 rounded-lg border-l-4 border-accent bg-background p-4">
             <p className="font-semibold text-foreground">5-year guarantee on materials and workmanship. Named on every job.</p>
           </div>
+        </div>
+      </section>
+
+      <section className="px-4 py-12">
+        <div className="container mx-auto max-w-3xl">
+          <ProjectPhotos
+            title="Recent kitchen in Huddersfield"
+            intro={
+              <>
+                Two kitchens, with cabinet doors, drawer fronts and end panels
+                in a smooth grey finish.{" "}
+                <Link
+                  href="/projects/grey-kitchen-wrap-huddersfield/"
+                  className="text-accent hover:underline"
+                >
+                  See the full kitchen
+                </Link>
+                .
+              </>
+            }
+            photos={huddersfieldKitchenPhotos}
+          />
         </div>
       </section>
 
@@ -116,8 +146,8 @@ export default function KitchenWrappingHuddersfieldPage() {
           </h2>
           <p className="mt-4 text-muted leading-relaxed">
             Full kitchens with worktops from around <strong>£1,350</strong>. Travel to HD postcodes is included.
-            Worktop-only wraps from around £350. See the{" "}
-            <Link href="/kitchen-wrapping-cost/" className="text-accent hover:underline">kitchen wrapping cost guide</Link>.
+            Worktop-only wraps from around £350. See{" "}
+            <Link href="/kitchen-wrapping-cost/" className="text-accent hover:underline">what a kitchen wrap costs</Link>.
           </p>
         </div>
       </section>

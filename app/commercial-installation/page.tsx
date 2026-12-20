@@ -518,28 +518,28 @@ export default function CommercialInstallationPage() {
               We also publish dedicated commercial vinyl location pages:
             </p>
             <div className="mt-3 flex flex-wrap gap-3 text-sm">
-              <Link href="/locations/sheffield/commercial-vinyl-graphics" className="text-accent hover:underline">
+              <Link href="/commercial-installation-sheffield/" className="text-accent hover:underline">
                 Sheffield
               </Link>
-              <Link href="/locations/leeds/commercial-vinyl-graphics" className="text-accent hover:underline">
+              <Link href="/commercial-installation-leeds/" className="text-accent hover:underline">
                 Leeds
               </Link>
-              <Link href="/locations/doncaster/commercial-vinyl-graphics" className="text-accent hover:underline">
+              <Link href="/commercial-installation-doncaster/" className="text-accent hover:underline">
                 Doncaster
               </Link>
-              <Link href="/locations/rotherham/commercial-vinyl-graphics" className="text-accent hover:underline">
+              <Link href="/commercial-installation-rotherham/" className="text-accent hover:underline">
                 Rotherham
               </Link>
-              <Link href="/locations/barnsley/commercial-vinyl-graphics" className="text-accent hover:underline">
+              <Link href="/commercial-installation-barnsley/" className="text-accent hover:underline">
                 Barnsley
               </Link>
-              <Link href="/locations/huddersfield/commercial-vinyl-graphics" className="text-accent hover:underline">
+              <Link href="/commercial-installation-huddersfield/" className="text-accent hover:underline">
                 Huddersfield
               </Link>
-              <Link href="/locations/chesterfield/commercial-vinyl-graphics" className="text-accent hover:underline">
+              <Link href="/commercial-installation-chesterfield/" className="text-accent hover:underline">
                 Chesterfield
               </Link>
-              <Link href="/locations/nottingham/commercial-vinyl-graphics" className="text-accent hover:underline">
+              <Link href="/commercial-installation-nottingham/" className="text-accent hover:underline">
                 Nottingham
               </Link>
             </div>
