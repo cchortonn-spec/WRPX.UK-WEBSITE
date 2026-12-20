@@ -44,6 +44,8 @@ const TRIDENT = "/images/gym-solar-film-liverpool";
 const GYM_WINDOW_GRAPHICS_LIVERPOOL = "/images/window-graphics-gym-liverpool";
 
 // November 2026 jobs
+const RVM = "/images/reverse-vending-machine-wrap-doncaster";
+const RVM_PAGE = "/projects/reverse-vending-machine-wraps-doncaster/";
 const GREY_KITCHEN = "/images/kitchen-wrap-grey-huddersfield";
 const GREY_KITCHEN_PAGE = "/projects/grey-kitchen-wrap-huddersfield/";
 const TV_OAK = "/images/tv-unit-wrap-oak";
@@ -149,6 +151,20 @@ const novemberProjects: PortfolioPhoto[] = [
   { src: `${BATH_GREY}/bathroom-vanity-wrap-grey-01.jpg`, alt: "Bathroom furniture run in a soft light grey, with a vanity, open shelves and a bath panel", caption: "Bathroom furniture run", projectLine: "Vanity, open shelves and bath panel in soft light grey", categories: ["bathrooms"] },
   { src: `${BATH_GREY}/bathroom-vanity-wrap-grey-03.jpg`, alt: "Close view of bathroom vanity doors in a soft light grey, beside the bath panel", caption: "Vanity doors", projectLine: "Vanity doors in a soft light grey", categories: ["bathrooms"] },
   { src: `${BATH_GREY}/bathroom-vanity-wrap-grey-04.jpg`, alt: "Open shelf unit beside the toilet, in a soft light grey", caption: "Open shelf unit", projectLine: "Open shelves beside the toilet", categories: ["bathrooms"] },
+
+  // Reverse vending machines — Doncaster
+  { src: `${RVM}/reverse-vending-machine-wrap-doncaster-01.jpg`, alt: "Red reverse vending machine, seen straight on, Doncaster", caption: "Red machine, Doncaster", projectLine: "Straight-on view of the red machine", categories: ["commercial"], town: "Doncaster", href: RVM_PAGE },
+  { src: `${RVM}/reverse-vending-machine-wrap-doncaster-02.jpg`, alt: "Red reverse vending machine from the side, the wrap turning the corner, Doncaster", caption: "Red machine, both faces, Doncaster", projectLine: "The wrap continues around both faces", categories: ["commercial"], town: "Doncaster", href: RVM_PAGE },
+  { src: `${RVM}/reverse-vending-machine-wrap-doncaster-03.jpg`, alt: "Green reverse vending machine, seen straight on, Doncaster", caption: "Green machine, Doncaster", projectLine: "Straight-on view of the green machine", categories: ["commercial"], town: "Doncaster", href: RVM_PAGE },
+  { src: `${RVM}/reverse-vending-machine-wrap-doncaster-04.jpg`, alt: "Green reverse vending machine from the side, Doncaster", caption: "Green machine, from the side, Doncaster", projectLine: "The green machine from the side", categories: ["commercial"], town: "Doncaster", href: RVM_PAGE },
+  { src: `${RVM}/reverse-vending-machine-wrap-doncaster-05.jpg`, alt: "Yellow reverse vending machine wrapped in printed vinyl graphics, Doncaster", caption: "Yellow machine, Doncaster", projectLine: "The vinyl turns cleanly round the corner", categories: ["commercial"], town: "Doncaster", href: RVM_PAGE, featured: true },
+  { src: `${RVM}/reverse-vending-machine-wrap-doncaster-06.jpg`, alt: "A closer look at the yellow reverse vending machine, Doncaster", caption: "Yellow machine, closer, Doncaster", projectLine: "A tighter view of the yellow machine", categories: ["commercial"], town: "Doncaster", href: RVM_PAGE },
+  { src: `${RVM}/reverse-vending-machine-wrap-doncaster-07.jpg`, alt: "Yellow reverse vending machine, straight on, Doncaster", caption: "Yellow machine, straight on, Doncaster", projectLine: "Front view of the yellow machine", categories: ["commercial"], town: "Doncaster", href: RVM_PAGE },
+  { src: `${RVM}/reverse-vending-machine-wrap-doncaster-08.jpg`, alt: "Yellow reverse vending machine, graphics on one face and the screen on the other, Doncaster", caption: "Yellow machine, both faces, Doncaster", projectLine: "Graphics on one face, the screen on the other", categories: ["commercial"], town: "Doncaster", href: RVM_PAGE },
+  { src: `${RVM}/reverse-vending-machine-wrap-doncaster-09.jpg`, alt: "Green reverse vending machine, with a yellow machine behind, Doncaster", caption: "Green machine, yellow behind, Doncaster", projectLine: "Green in front, yellow behind", categories: ["commercial"], town: "Doncaster", href: RVM_PAGE },
+  { src: `${RVM}/reverse-vending-machine-wrap-doncaster-10.jpg`, alt: "Green reverse vending machine standing in a warehouse aisle, Doncaster", caption: "Green machine in the aisle, Doncaster", projectLine: "The green machine in the aisle", categories: ["commercial"], town: "Doncaster", href: RVM_PAGE },
+  { src: `${RVM}/reverse-vending-machine-wrap-doncaster-11.jpg`, alt: "Four reverse vending machines in a row, Doncaster", caption: "Four machines together, Doncaster", projectLine: "All four machines together", categories: ["commercial"], town: "Doncaster", href: RVM_PAGE },
+  { src: `${RVM}/reverse-vending-machine-wrap-doncaster-12.jpg`, alt: "A closer view of the four wrapped machines, Doncaster", caption: "The lineup, closer, Doncaster", projectLine: "Closer to the lineup", categories: ["commercial"], town: "Doncaster", href: RVM_PAGE },
 
   // Stone-effect dining table + oak-effect worktops — Waverley
   { src: `${WAVERLEY}/open-plan-kitchen-dining-wrap-waverley-after-01.jpg`, alt: "Open-plan kitchen and dining area with a stone-effect wrapped table and oak-effect worktops, Sheffield", caption: "Open-plan kitchen and dining, Sheffield", projectLine: "Dining table and kitchen worktops wrapped in one visit", categories: ["kitchens", "furniture"], town: "Sheffield", featured: true },
