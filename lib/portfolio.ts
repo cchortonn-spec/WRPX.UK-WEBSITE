@@ -64,7 +64,6 @@ const MANCHESTER_NAVY = "/images/navy-kitchen-wrap-manchester";
 const SHEFFIELD_MARBLE = "/images/marble-worktop-splashback-wrap-sheffield";
 
 const BAR_LONDON = "/images/bar-wrap-london";
-const BAR_LONDON_PAGE = "/projects/bar-counter-wrap-london/";
 const SAGE_BARNSLEY = "/images/kitchen-wrap-sage-green-barnsley";
 const GREEN_OAK = "/images/kitchen-wrap-green-oak-splashback";
 const LIGHT_OAK_WARDROBES = "/images/wardrobe-wrap-light-oak";
@@ -73,15 +72,6 @@ const DARK_WOOD_SHEFFIELD = "/images/wardrobe-wrap-dark-wood-sheffield";
 const BLACK_DONCASTER = "/images/kitchen-wrap-black-doncaster";
 
 const decemberProjects: PortfolioPhoto[] = [
-  // Pale stone bar counters — London
-  { src: `${BAR_LONDON}/bar-wrap-london-01.jpg`, alt: "Horseshoe bar counter with its moulded top wrapped in a pale stone effect, London", caption: "Wrapped bar counter, London", projectLine: "Horseshoe bar top in a pale stone effect", categories: ["commercial"], town: "London", href: BAR_LONDON_PAGE },
-  { src: `${BAR_LONDON}/bar-wrap-london-02.jpg`, alt: "Pale stone-effect bar top curving round under crystal pendant lights", caption: "Horseshoe bar, wider view", projectLine: "Moulded edges wrapped in one clean line", categories: ["commercial"], town: "London", href: BAR_LONDON_PAGE },
-  { src: `${BAR_LONDON}/bar-wrap-london-03.jpg`, alt: "Long straight bar with a moulded pale stone-effect top beneath glass pendant lights", caption: "Long bar run", projectLine: "The straight bar, wrapped end to end", categories: ["commercial"], town: "London", href: BAR_LONDON_PAGE },
-  { src: `${BAR_LONDON}/bar-wrap-london-04.jpg`, alt: "Sunlight across a long bar counter with a pale stone-effect top and panelled front", caption: "Bar in natural light", projectLine: "Pale top against the dark panelled front", categories: ["commercial"], town: "London", href: BAR_LONDON_PAGE },
-  { src: `${BAR_LONDON}/bar-wrap-london-05.jpg`, alt: "Wide view of a horseshoe bar with a pale stone-effect top under a crystal chandelier, London", caption: "The finished horseshoe bar, London", projectLine: "The full bar from across the room", categories: ["commercial"], town: "London", href: BAR_LONDON_PAGE },
-  { src: `${BAR_LONDON}/bar-wrap-london-06.jpg`, alt: "Close-up of a pale stone-effect bar top fitted tightly around a panelled column", caption: "Detail around a column", projectLine: "Tight fit around the column base", categories: ["commercial"], town: "London", href: BAR_LONDON_PAGE },
-  { src: `${BAR_LONDON}/bar-wrap-london-07.jpg`, alt: "Moulded bar edge wrapped in a pale stone effect above a carved corbel", caption: "Moulded edge detail", projectLine: "Wrapped over the moulded edge", categories: ["commercial"], town: "London", href: BAR_LONDON_PAGE },
-
   // Sage green kitchen — Barnsley
   { src: `${SAGE_BARNSLEY}/kitchen-wrap-sage-green-barnsley-01.jpg`, alt: "Long sage green kitchen with white worktops either side of a dining table, Barnsley", caption: "Sage green kitchen, Barnsley", projectLine: "Doors and drawers wrapped in sage green", categories: ["kitchens"], town: "Barnsley" },
 
@@ -124,6 +114,13 @@ const novemberProjects: PortfolioPhoto[] = [
   { src: `${LONDON_BAR}/london-bar-counter-wrap-03.jpg`, alt: "Worn bar surface with architectural film partly applied, London", caption: "During — film going on, London", projectLine: "Damaged bar surface covered without full replacement", categories: ["commercial"], town: "London", href: LONDON_BAR_PAGE },
   { src: `${LONDON_BAR}/london-bar-counter-wrap-01.jpg`, alt: "Worn wooden bar countertop before wrapping, London", caption: "Before — worn bar top, London", projectLine: "Original countertop before the wrap", categories: ["commercial"], town: "London", href: LONDON_BAR_PAGE },
   { src: `${LONDON_BAR}/london-bar-counter-wrap-02.jpg`, alt: "Bar preparation area before architectural wrapping, London", caption: "Before — bar preparation, London", projectLine: "Surface prepared on site before film", categories: ["commercial"], town: "London", href: LONDON_BAR_PAGE },
+  { src: `${BAR_LONDON}/bar-wrap-london-01.jpg`, alt: "Horseshoe bar counter with its moulded top wrapped in a pale stone effect, London", caption: "Wrapped bar counter, London", projectLine: "Horseshoe bar top in a pale stone effect", categories: ["commercial"], town: "London", href: LONDON_BAR_PAGE },
+  { src: `${BAR_LONDON}/bar-wrap-london-02.jpg`, alt: "Pale stone-effect bar top curving round under crystal pendant lights", caption: "Horseshoe bar, wider view", projectLine: "Moulded edges wrapped in one clean line", categories: ["commercial"], town: "London", href: LONDON_BAR_PAGE },
+  { src: `${BAR_LONDON}/bar-wrap-london-03.jpg`, alt: "Long straight bar with a moulded pale stone-effect top beneath glass pendant lights", caption: "Long bar run", projectLine: "The straight bar, wrapped end to end", categories: ["commercial"], town: "London", href: LONDON_BAR_PAGE },
+  { src: `${BAR_LONDON}/bar-wrap-london-04.jpg`, alt: "Sunlight across a long bar counter with a pale stone-effect top and panelled front", caption: "Bar in natural light", projectLine: "Pale top against the dark panelled front", categories: ["commercial"], town: "London", href: LONDON_BAR_PAGE },
+  { src: `${BAR_LONDON}/bar-wrap-london-05.jpg`, alt: "Wide view of a horseshoe bar with a pale stone-effect top under a crystal chandelier, London", caption: "The finished horseshoe bar, London", projectLine: "The full bar from across the room", categories: ["commercial"], town: "London", href: LONDON_BAR_PAGE },
+  { src: `${BAR_LONDON}/bar-wrap-london-06.jpg`, alt: "Close-up of a pale stone-effect bar top fitted tightly around a panelled column", caption: "Detail around a column", projectLine: "Tight fit around the column base", categories: ["commercial"], town: "London", href: LONDON_BAR_PAGE },
+  { src: `${BAR_LONDON}/bar-wrap-london-07.jpg`, alt: "Moulded bar edge wrapped in a pale stone effect above a carved corbel", caption: "Moulded edge detail", projectLine: "Wrapped over the moulded edge", categories: ["commercial"], town: "London", href: LONDON_BAR_PAGE },
 
   // Hollingwood pub washrooms — Chesterfield. Pub refurbishment with Box Construction.
   { src: `${HOLLINGWOOD}/hollingwood-pub-washroom-wrap-06.jpg`, alt: "Pub washroom vanity wrapped in white marble-effect film with commercial sinks, Hollingwood", caption: "Washroom vanity wrap, Hollingwood", projectLine: "Marble-effect film on vanity tops and apron fronts", categories: ["commercial"], town: "Chesterfield", featured: true, href: HOLLINGWOOD_PAGE },
