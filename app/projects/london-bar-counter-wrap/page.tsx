@@ -21,6 +21,13 @@ const photos = photosByName(
   "london-bar-counter-wrap-03",
   "london-bar-counter-wrap-01",
   "london-bar-counter-wrap-02",
+  "bar-wrap-london-01",
+  "bar-wrap-london-02",
+  "bar-wrap-london-03",
+  "bar-wrap-london-04",
+  "bar-wrap-london-05",
+  "bar-wrap-london-06",
+  "bar-wrap-london-07",
 ).map((photo) => ({ ...photo, href: undefined }));
 
 export const metadata: Metadata = {

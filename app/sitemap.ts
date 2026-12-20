@@ -559,7 +559,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const blogPaths = blogPosts.map((post) => `blog/${post.slug}`);
   const projectCaseStudies = [
     "projects",
-    "projects/bar-counter-wrap-london",
     "projects/grey-kitchen-wrap-huddersfield",
     "projects/reverse-vending-machine-wraps-doncaster",
     "projects/post-office-counter-wrap-sheffield",
@@ -587,7 +586,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     blogPosts.map((post) => [`blog/${post.slug}`, post.date])
   );
   const fixedLastMod: Record<string, string> = {
-    "projects/bar-counter-wrap-london": "2026-12-13",
     "projects/grey-kitchen-wrap-huddersfield": "2026-11-22",
     "projects/reverse-vending-machine-wraps-doncaster": "2026-11-20",
     projects: "2026-12-14",
