@@ -63,6 +63,44 @@ const LEEDS_GREEN = "/images/forest-green-kitchen-wrap-leeds";
 const MANCHESTER_NAVY = "/images/navy-kitchen-wrap-manchester";
 const SHEFFIELD_MARBLE = "/images/marble-worktop-splashback-wrap-sheffield";
 
+const BAR_LONDON = "/images/bar-wrap-london";
+const SAGE_BARNSLEY = "/images/kitchen-wrap-sage-green-barnsley";
+const GREEN_OAK = "/images/kitchen-wrap-green-oak-splashback";
+const LIGHT_OAK_WARDROBES = "/images/wardrobe-wrap-light-oak";
+const MARBLE_BRADFORD = "/images/worktop-wrap-white-marble-bradford";
+const DARK_WOOD_SHEFFIELD = "/images/wardrobe-wrap-dark-wood-sheffield";
+const BLACK_DONCASTER = "/images/kitchen-wrap-black-doncaster";
+
+const decemberProjects: PortfolioPhoto[] = [
+  // Sage green kitchen — Barnsley
+  { src: `${SAGE_BARNSLEY}/kitchen-wrap-sage-green-barnsley-01.jpg`, alt: "Long sage green kitchen with white worktops either side of a dining table, Barnsley", caption: "Sage green kitchen, Barnsley", projectLine: "Doors and drawers wrapped in sage green", categories: ["kitchens"], town: "Barnsley" },
+
+  // Sage green and light oak kitchen. No town.
+  { src: `${GREEN_OAK}/kitchen-wrap-green-oak-splashback-01.jpg`, alt: "Sage green kitchen with light oak-effect worktops and splashback, a white sink under the window", caption: "Sage green and light oak kitchen", projectLine: "Green doors with oak-effect worktops and splashback", categories: ["kitchens"] },
+  { src: `${GREEN_OAK}/kitchen-wrap-green-oak-splashback-02.jpg`, alt: "Stepped light oak-effect splashback behind a black cooker, with green base units and wall cabinet", caption: "Matching oak-effect splashback", projectLine: "Splashback wrapped to match the worktop", categories: ["kitchens"] },
+  { src: `${GREEN_OAK}/kitchen-wrap-green-oak-splashback-03.jpg`, alt: "Green drawer unit with brushed gold handles under a light oak-effect worktop and sink", caption: "Gold handles on sage green", projectLine: "Green drawers with brushed gold handles", categories: ["kitchens"] },
+  { src: `${GREEN_OAK}/kitchen-wrap-green-oak-splashback-04.jpg`, alt: "Galley view of a sage green kitchen with light oak worktops and open shelving", caption: "The full kitchen", projectLine: "Whole kitchen finished in green and oak", categories: ["kitchens"] },
+
+  // Light oak wardrobes. No town.
+  { src: `${LIGHT_OAK_WARDROBES}/wardrobe-wrap-light-oak-01.jpg`, alt: "Corner fitted wardrobes in a warm light oak effect with long bar handles", caption: "Light oak wardrobes", projectLine: "Fitted wardrobes in a light oak effect", categories: ["bedrooms"] },
+  { src: `${LIGHT_OAK_WARDROBES}/wardrobe-wrap-light-oak-02.jpg`, alt: "Light oak wardrobe with one door open, beside a chest of drawers", caption: "Light oak, door open", projectLine: "Doors and interiors finished to match", categories: ["bedrooms"] },
+  { src: `${LIGHT_OAK_WARDROBES}/wardrobe-wrap-light-oak-03.jpg`, alt: "Light oak-effect wardrobe doors open to show the shelves inside", caption: "Inside the wardrobe", projectLine: "Clean edges on the opened doors", categories: ["bedrooms"] },
+
+  // White marble worktops — Bradford. Worktops and island top only.
+  { src: `${MARBLE_BRADFORD}/worktop-wrap-white-marble-bradford-01.jpg`, alt: "Kitchen island with a curved end, its top wrapped in soft white marble effect, Bradford", caption: "White marble island, Bradford", projectLine: "Island top wrapped in a white marble effect", categories: ["kitchens"], town: "Bradford" },
+  { src: `${MARBLE_BRADFORD}/worktop-wrap-white-marble-bradford-02.jpg`, alt: "White marble-effect worktop running past a black induction hob towards the sink", caption: "Hob and sink run", projectLine: "Marble effect carried along the main run", categories: ["kitchens"], town: "Bradford" },
+  { src: `${MARBLE_BRADFORD}/worktop-wrap-white-marble-bradford-03.jpg`, alt: "Close-up of the curved island end wrapped in white marble effect", caption: "Curved edge detail", projectLine: "Wrapped neatly around the curved end", categories: ["kitchens"], town: "Bradford" },
+  { src: `${MARBLE_BRADFORD}/worktop-wrap-white-marble-bradford-before-01.jpg`, alt: "The same kitchen island before, with a dark brown gloss worktop, Bradford", caption: "Before — dark brown worktop, Bradford", projectLine: "The island before wrapping", categories: ["kitchens"], town: "Bradford" },
+
+  // Dark wood wardrobe — Sheffield
+  { src: `${DARK_WOOD_SHEFFIELD}/wardrobe-wrap-dark-wood-sheffield-01.jpg`, alt: "Tall four-door wardrobe wrapped in a rich dark wood effect, Sheffield", caption: "Dark wood wardrobe, Sheffield", projectLine: "Wardrobe doors and carcass in a dark wood effect", categories: ["bedrooms"], town: "Sheffield" },
+  { src: `${DARK_WOOD_SHEFFIELD}/wardrobe-wrap-dark-wood-sheffield-02.jpg`, alt: "Angled view of a dark wood-effect wardrobe with slim silver handles", caption: "Dark wood finish, side view", projectLine: "The same wardrobe from the side", categories: ["bedrooms"], town: "Sheffield" },
+
+  // Matt black kitchen — Doncaster
+  { src: `${BLACK_DONCASTER}/kitchen-wrap-black-doncaster-01.jpg`, alt: "Matt black wall cabinets above a speckled worktop and dark marble-effect tiles, Doncaster", caption: "Matt black wall units, Doncaster", projectLine: "Wall cabinets wrapped in matt black", categories: ["kitchens"], town: "Doncaster" },
+  { src: `${BLACK_DONCASTER}/kitchen-wrap-black-doncaster-02.jpg`, alt: "Stack of matt black drawers with curved brushed-steel handles beside the oven", caption: "Drawer fronts in matt black", projectLine: "Drawers and doors in the same matt black", categories: ["kitchens"], town: "Doncaster" },
+];
+
 /**
  * Newest jobs first. Each job lists its finished photos first, then before / during.
  * Waverley is in Sheffield; the front-door frosted film (Memood) is in Nottingham.
@@ -76,6 +114,13 @@ const novemberProjects: PortfolioPhoto[] = [
   { src: `${LONDON_BAR}/london-bar-counter-wrap-03.jpg`, alt: "Worn bar surface with architectural film partly applied, London", caption: "During — film going on, London", projectLine: "Damaged bar surface covered without full replacement", categories: ["commercial"], town: "London", href: LONDON_BAR_PAGE },
   { src: `${LONDON_BAR}/london-bar-counter-wrap-01.jpg`, alt: "Worn wooden bar countertop before wrapping, London", caption: "Before — worn bar top, London", projectLine: "Original countertop before the wrap", categories: ["commercial"], town: "London", href: LONDON_BAR_PAGE },
   { src: `${LONDON_BAR}/london-bar-counter-wrap-02.jpg`, alt: "Bar preparation area before architectural wrapping, London", caption: "Before — bar preparation, London", projectLine: "Surface prepared on site before film", categories: ["commercial"], town: "London", href: LONDON_BAR_PAGE },
+  { src: `${BAR_LONDON}/bar-wrap-london-01.jpg`, alt: "Horseshoe bar counter with its moulded top wrapped in a pale stone effect, London", caption: "Wrapped bar counter, London", projectLine: "Horseshoe bar top in a pale stone effect", categories: ["commercial"], town: "London", href: LONDON_BAR_PAGE },
+  { src: `${BAR_LONDON}/bar-wrap-london-02.jpg`, alt: "Pale stone-effect bar top curving round under crystal pendant lights", caption: "Horseshoe bar, wider view", projectLine: "Moulded edges wrapped in one clean line", categories: ["commercial"], town: "London", href: LONDON_BAR_PAGE },
+  { src: `${BAR_LONDON}/bar-wrap-london-03.jpg`, alt: "Long straight bar with a moulded pale stone-effect top beneath glass pendant lights", caption: "Long bar run", projectLine: "The straight bar, wrapped end to end", categories: ["commercial"], town: "London", href: LONDON_BAR_PAGE },
+  { src: `${BAR_LONDON}/bar-wrap-london-04.jpg`, alt: "Sunlight across a long bar counter with a pale stone-effect top and panelled front", caption: "Bar in natural light", projectLine: "Pale top against the dark panelled front", categories: ["commercial"], town: "London", href: LONDON_BAR_PAGE },
+  { src: `${BAR_LONDON}/bar-wrap-london-05.jpg`, alt: "Wide view of a horseshoe bar with a pale stone-effect top under a crystal chandelier, London", caption: "The finished horseshoe bar, London", projectLine: "The full bar from across the room", categories: ["commercial"], town: "London", href: LONDON_BAR_PAGE },
+  { src: `${BAR_LONDON}/bar-wrap-london-06.jpg`, alt: "Close-up of a pale stone-effect bar top fitted tightly around a panelled column", caption: "Detail around a column", projectLine: "Tight fit around the column base", categories: ["commercial"], town: "London", href: LONDON_BAR_PAGE },
+  { src: `${BAR_LONDON}/bar-wrap-london-07.jpg`, alt: "Moulded bar edge wrapped in a pale stone effect above a carved corbel", caption: "Moulded edge detail", projectLine: "Wrapped over the moulded edge", categories: ["commercial"], town: "London", href: LONDON_BAR_PAGE },
 
   // Hollingwood pub washrooms — Chesterfield. Pub refurbishment with Box Construction.
   { src: `${HOLLINGWOOD}/hollingwood-pub-washroom-wrap-06.jpg`, alt: "Pub washroom vanity wrapped in white marble-effect film with commercial sinks, Hollingwood", caption: "Washroom vanity wrap, Hollingwood", projectLine: "Marble-effect film on vanity tops and apron fronts", categories: ["commercial"], town: "Chesterfield", featured: true, href: HOLLINGWOOD_PAGE },
@@ -84,6 +129,8 @@ const novemberProjects: PortfolioPhoto[] = [
   { src: `${HOLLINGWOOD}/hollingwood-pub-washroom-wrap-05.jpg`, alt: "Oak-effect architectural film panels with plumbing cut-outs during pub washroom wrapping, Hollingwood", caption: "Panel installation, Hollingwood", projectLine: "Panels wrapped then fitted around services", categories: ["commercial"], town: "Chesterfield", href: HOLLINGWOOD_PAGE },
   { src: `${HOLLINGWOOD}/hollingwood-pub-washroom-wrap-01.jpg`, alt: "Oak woodgrain architectural film sample prepared for washroom panels, Hollingwood", caption: "Oak film sample, Hollingwood", projectLine: "Woodgrain finish selected for the washroom panels", categories: ["commercial"], town: "Chesterfield", href: HOLLINGWOOD_PAGE },
   { src: `${HOLLINGWOOD}/hollingwood-pub-washroom-wrap-03.jpg`, alt: "Marble-effect wrapped washroom countertop during installation, Hollingwood", caption: "During — vanity wrap, Hollingwood", projectLine: "Marble-effect film on the vanity top", categories: ["commercial"], town: "Chesterfield", href: HOLLINGWOOD_PAGE },
+
+  ...decemberProjects,
 
   // Grey kitchen — Huddersfield. Doors, drawer fronts and end panels only.
   { src: `${GREY_KITCHEN}/kitchen-wrap-grey-huddersfield-01.jpg`, alt: "Long view down a finished kitchen wrapped in a smooth grey, Huddersfield", caption: "Finished kitchen, Huddersfield", projectLine: "Doors, drawer fronts and end panels in smooth grey", categories: ["kitchens"], town: "Huddersfield", href: GREY_KITCHEN_PAGE },

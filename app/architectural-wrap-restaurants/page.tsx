@@ -3,6 +3,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { photosByName } from "@/lib/portfolio";
 import { getServiceSchema } from "@/lib/schema";
+import { ProjectPhotos } from "@/components/ProjectPhotos";
+
+const londonBarPhotos = photosByName(
+  "bar-wrap-london-01",
+  "bar-wrap-london-03",
+  "bar-wrap-london-06",
+);
 
 const hollingwoodPhoto = photosByName("hollingwood-pub-washroom-wrap-06")[0];
 
@@ -172,6 +179,24 @@ export default function ArchitecturalWrapRestaurantsPage() {
               </p>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="px-4 pb-16">
+        <div className="container mx-auto max-w-4xl">
+          <ProjectPhotos
+            title="Bar counters in London"
+            intro={
+              <>
+                A horseshoe bar and a long straight bar, wrapped in a pale stone effect, moulded edges included.{" "}
+                <Link href="/projects/london-bar-counter-wrap/" className="text-accent hover:underline">
+                  See the bar counter wrap
+                </Link>
+                .
+              </>
+            }
+            photos={londonBarPhotos}
+          />
         </div>
       </section>
 
