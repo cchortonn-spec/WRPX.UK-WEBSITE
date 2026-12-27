@@ -10,6 +10,10 @@ const splashbackPhotos = photosByName(
   "kitchen-wrap-green-oak-splashback-01",
 );
 
+const navySplashbackPhotos = photosByName(
+  "kitchen-wrap-navy-marble-rotherham-04",
+).map((photo) => ({ ...photo, href: undefined }));
+
 export const metadata: Metadata = {
   title: "Splashback Wrapping South Yorkshire | Vinyl Tile & Glass Splashback Wrap | WRPX",
   description:
@@ -212,6 +216,12 @@ export default function SplashbackWrappingPage() {
             title="Light oak splashback"
             intro="A stepped splashback in the same light oak effect as the worktop. A thin board was fitted over the existing tiles and wrapped to match."
             photos={splashbackPhotos}
+          />
+
+          <ProjectPhotos
+            title="White marble-effect splashback"
+            intro="Navy units with a white marble-effect worktop, and the splashback wrapped to match."
+            photos={navySplashbackPhotos}
           />
 
           <div className="card-float p-8">

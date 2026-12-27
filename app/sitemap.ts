@@ -560,6 +560,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const projectCaseStudies = [
     "projects",
     "projects/grey-kitchen-wrap-huddersfield",
+    "projects/navy-kitchen-wrap-rotherham",
     "projects/reverse-vending-machine-wraps-doncaster",
     "projects/post-office-counter-wrap-sheffield",
     "projects/hollingwood-pub-washroom-wrap",
@@ -588,6 +589,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   );
   const fixedLastMod: Record<string, string> = {
     "projects/grey-kitchen-wrap-huddersfield": "2026-11-22",
+    "projects/navy-kitchen-wrap-rotherham": "2026-12-27",
     "projects/reverse-vending-machine-wraps-doncaster": "2026-11-20",
     projects: "2026-12-16",
     "projects/grand-hotel-lift-wrap-leicester": "2026-12-16",

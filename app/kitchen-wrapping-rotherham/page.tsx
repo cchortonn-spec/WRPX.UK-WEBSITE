@@ -1,6 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import { photosByName } from "@/lib/portfolio";
+import { ProjectPhotos } from "@/components/ProjectPhotos";
+
+const navyKitchenPhotos = photosByName(
+  "kitchen-wrap-navy-marble-rotherham-01",
+  "kitchen-wrap-navy-marble-rotherham-02",
+  "kitchen-wrap-navy-marble-rotherham-04",
+).map((photo) => ({ ...photo, href: undefined }));
 
 export const metadata: Metadata = {
   title: "Kitchen Wrapping in Rotherham | Free Survey | WRPX",
@@ -239,6 +247,16 @@ export default function KitchenWrappingRotherhamPage() {
               </figure>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="py-12">
+        <div className="container mx-auto max-w-3xl px-4">
+          <ProjectPhotos
+            title="Navy and marble kitchen, Rotherham"
+            intro="Cabinet doors, panels and the island wrapped in a deep navy, with white marble-effect worktops and a matching splashback."
+            photos={navyKitchenPhotos}
+          />
         </div>
       </section>
 
