@@ -65,6 +65,13 @@ const projects = [
     photo: photosByName("kitchen-wrap-grey-huddersfield-01")[0],
     sector: "Kitchen",
   },
+  {
+    href: "/projects/navy-kitchen-wrap-rotherham/",
+    title: "Navy kitchen wrap, Rotherham",
+    summary: "Cabinet doors, panels and the island wrapped in a deep navy, with white marble-effect worktops and splashback.",
+    photo: photosByName("kitchen-wrap-navy-marble-rotherham-01")[0],
+    sector: "Kitchen",
+  },
 ];
 
 export default function ProjectsIndexPage() {
