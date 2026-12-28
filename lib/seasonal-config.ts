@@ -25,6 +25,12 @@ const seasonList = {
     startsOn: "2026-11-09",
     endsOn: "2027-01-02",
   },
+  /** "Now booking January" banner at the top of the header, gone on 1 Feb. */
+  january: {
+    enabled: true,
+    startsOn: "2026-12-20",
+    endsOn: "2027-02-01",
+  },
 } satisfies Record<string, SeasonConfig>;
 
 export type Season = keyof typeof seasonList;

@@ -67,7 +67,7 @@ const photoIdeas = [
   "Any chips or damage",
 ];
 
-/** Scrolls so the element sits just under the sticky header (which is taller while the Christmas banner shows). */
+/** Scrolls so the element sits just under the sticky header (which is taller while the booking banner shows). */
 function scrollBelowHeader(element: HTMLElement | null, onlyIfHidden: boolean) {
   if (!element) return;
   const headerBottom = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;

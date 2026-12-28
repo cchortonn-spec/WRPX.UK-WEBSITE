@@ -8344,153 +8344,13 @@ html.qr-locked {
   }
 }
 
-/* ---------- "Book for Christmas" banner ----------
-   Deep red strip with a gold trim at the top of the header. A gold shine sweeps
-   across every few seconds and the button gently pulses to draw the eye. */
-.xmas-banner {
-  position: relative;
-  display: block;
-  overflow: hidden;
-  background: linear-gradient(
-    90deg,
-    var(--xmas-berry-deep) 0%,
-    var(--xmas-berry) 50%,
-    var(--xmas-berry-deep) 100%
-  );
-  border-bottom: 1px solid var(--xmas-gold-deep);
-  box-shadow: inset 0 -1px 0 rgba(255, 209, 102, 0.35);
-  color: var(--xmas-white);
-  text-decoration: none;
-}
-
-.xmas-banner::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    110deg,
-    transparent 35%,
-    rgba(255, 209, 102, 0.35) 50%,
-    transparent 65%
-  );
-  transform: translateX(-100%);
-  animation: xmas-shine 5s ease-in-out infinite;
-  pointer-events: none;
-}
-
-.xmas-banner-inner {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  max-width: 72rem;
-  margin: 0 auto;
-  padding: 0.45rem 1rem;
-  font-size: 0.875rem;
-  line-height: 1.25;
-}
-
-.xmas-banner-star {
-  color: var(--xmas-gold);
-  text-shadow: 0 0 8px rgba(255, 209, 102, 0.8);
-  animation: xmas-star 2.4s ease-in-out infinite;
-}
-
-.xmas-banner-text {
-  font-weight: 600;
-  letter-spacing: 0.01em;
-}
-
-.xmas-banner-short {
-  display: none;
-}
-
-.xmas-banner-urgency {
-  padding-left: 0.75rem;
-  border-left: 1px solid rgba(255, 209, 102, 0.45);
-  color: var(--xmas-gold);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.xmas-banner-cta {
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.3rem 0.85rem;
-  border-radius: 9999px;
-  background: linear-gradient(180deg, #ffe08a 0%, var(--xmas-gold) 55%, #e8b23a 100%);
-  color: var(--xmas-berry-deep);
-  font-size: 0.8125rem;
-  font-weight: 800;
-  white-space: nowrap;
-  animation: xmas-cta-pulse 2.2s ease-in-out infinite;
-  transition: transform 0.2s ease;
-}
-
-.xmas-banner:hover .xmas-banner-cta,
-.xmas-banner:focus-visible .xmas-banner-cta {
-  transform: scale(1.06);
-}
-
-.xmas-banner:focus-visible {
-  outline: 2px solid var(--xmas-gold);
-  outline-offset: -2px;
-}
-
-@keyframes xmas-shine {
-  0%,
-  55% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(100%);
-  }
-}
-
-@keyframes xmas-star {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1) rotate(0deg);
-  }
-  50% {
-    opacity: 0.6;
-    transform: scale(0.85) rotate(20deg);
-  }
-}
-
-@keyframes xmas-cta-pulse {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 rgba(255, 209, 102, 0.55);
-  }
-  50% {
-    box-shadow: 0 0 0 6px rgba(255, 209, 102, 0);
-  }
-}
-
-/* People who prefer less motion: no falling snow, lights glow steadily,
-   banner stays still */
+/* People who prefer less motion: no falling snow, lights glow steadily */
 @media (prefers-reduced-motion: reduce) {
   .xmas-flake {
     display: none;
   }
-  .xmas-light::after,
-  .xmas-banner::before,
-  .xmas-banner-star,
-  .xmas-banner-cta {
+  .xmas-light::after {
     animation: none;
-  }
-}
-
-@media (max-width: 767px) {
-  .xmas-banner-urgency {
-    display: none;
   }
 }
 
@@ -8500,38 +8360,145 @@ html.qr-locked {
   .xmas-light:nth-child(2n) {
     display: none;
   }
+}
 
-  /* Shorter wording so the banner stays on one line */
-  .xmas-banner-long {
+@media print {
+  .xmas-overlay,
+  .xmas-lights {
     display: none;
   }
-  .xmas-banner-short {
-    display: inline;
+}
+
+/* ---------- Booking banner (top of header) ----------
+   Matt black strip with a hairline pink edge. A faint light sweep crosses it
+   every few seconds; the pink button is the only colour. */
+.promo-banner {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: linear-gradient(90deg, #050505 0%, #161616 50%, #050505 100%);
+  border-bottom: 1px solid rgba(212, 0, 130, 0.55);
+  color: var(--foreground);
+  text-decoration: none;
+}
+
+.promo-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.08) 50%,
+    transparent 60%
+  );
+  transform: translateX(-100%);
+  animation: promo-shine 7s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.promo-banner-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  line-height: 1.25;
+}
+
+.promo-banner-text {
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: rgba(250, 250, 250, 0.82);
+}
+
+.promo-banner-text strong {
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.promo-banner-dash {
+  margin: 0 0.5rem;
+  color: var(--accent-pink);
+}
+
+.promo-banner-short {
+  display: none;
+}
+
+.promo-banner-cta {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.9rem;
+  border-radius: 9999px;
+  background: var(--accent-pink);
+  color: var(--accent-foreground);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.promo-banner:hover .promo-banner-cta,
+.promo-banner:focus-visible .promo-banner-cta {
+  background: #ec1a9a;
+  transform: translateX(2px);
+}
+
+.promo-banner:focus-visible {
+  outline: 2px solid var(--accent-pink);
+  outline-offset: -2px;
+}
+
+@keyframes promo-shine {
+  0%,
+  60% {
+    transform: translateX(-100%);
   }
-  /* One slim line on phones (it used to wrap onto two) */
-  .xmas-banner-inner {
-    gap: 0.5rem;
-    padding: 0.15rem 0.6rem;
-    /* Shrinks with the screen so very narrow phones never clip the words */
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .promo-banner::before {
+    animation: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .promo-banner-long {
+    display: none;
+  }
+  .promo-banner-short {
+    display: inline;
+    font-weight: 600;
+    color: var(--foreground);
+  }
+  .promo-banner-inner {
+    gap: 0.6rem;
+    padding: 0.2rem 0.6rem;
     font-size: min(0.75rem, 3.7vw);
   }
-  .xmas-banner-star {
-    display: none;
-  }
-  .xmas-banner-text {
+  .promo-banner-text {
     min-width: 0;
     white-space: nowrap;
   }
-  .xmas-banner-cta {
-    padding: 0.18rem 0.6rem;
+  .promo-banner-cta {
+    padding: 0.18rem 0.65rem;
     font-size: min(0.72rem, 3.5vw);
   }
 }
 
 @media print {
-  .xmas-overlay,
-  .xmas-lights,
-  .xmas-banner {
+  .promo-banner {
     display: none;
   }
 }
