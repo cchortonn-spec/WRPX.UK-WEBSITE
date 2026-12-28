@@ -391,6 +391,18 @@ const decemberWeeklyProjects: PortfolioPhoto[] = [
   { src: `${WORKTOP_ROTHERHAM}/worktop-wrap-light-marble-rotherham-04.jpg`, alt: "Close view of a worktop corner and upstand wrapped in a light marble-effect vinyl above cream drawers", caption: "Corner detail", projectLine: "A closer look at the soft veining in the light marble-effect finish.", categories: ["kitchens"], town: "Rotherham" },
 ];
 
+// Full kitchen wrap in deep navy and white marble effect, Rotherham
+const NAVY_MARBLE_ROTHERHAM = "/images/kitchen-wrap-navy-marble-rotherham";
+const NAVY_MARBLE_ROTHERHAM_PAGE = "/projects/navy-kitchen-wrap-rotherham/";
+
+const lateDecemberProjects: PortfolioPhoto[] = [
+  { src: `${NAVY_MARBLE_ROTHERHAM}/kitchen-wrap-navy-marble-rotherham-01.jpg`, alt: "Large kitchen wrapped in deep navy with white marble-effect worktops, a matching marble splashback and a navy island, Rotherham", caption: "Navy and white marble kitchen, Rotherham", projectLine: "Cabinet doors and island wrapped in a deep navy, with white marble-effect worktops and splashback, supplied and fitted by WRPX.", categories: ["kitchens"], town: "Rotherham", href: NAVY_MARBLE_ROTHERHAM_PAGE },
+  { src: `${NAVY_MARBLE_ROTHERHAM}/kitchen-wrap-navy-marble-rotherham-02.jpg`, alt: "Navy shaker-style kitchen island with a white marble-effect top, in front of matching navy units and a marble-effect splashback", caption: "Navy island with a marble-effect top", projectLine: "The island picks up the same navy finish, finished off with a white marble-effect top.", categories: ["kitchens"], town: "Rotherham", href: NAVY_MARBLE_ROTHERHAM_PAGE },
+  { src: `${NAVY_MARBLE_ROTHERHAM}/kitchen-wrap-navy-marble-rotherham-03.jpg`, alt: "Close view of a wrapped island with navy panels and a white marble-effect worktop with soft grey veining", caption: "Island close-up", projectLine: "Crisp edges and soft grey veining across the wrapped island top.", categories: ["kitchens"], town: "Rotherham", href: NAVY_MARBLE_ROTHERHAM_PAGE },
+  { src: `${NAVY_MARBLE_ROTHERHAM}/kitchen-wrap-navy-marble-rotherham-04.jpg`, alt: "Navy units under lit wall cabinets, with a white marble-effect worktop and matching splashback", caption: "Worktop and splashback detail", projectLine: "The marble effect carries from the worktop up the splashback for one seamless look.", categories: ["kitchens"], town: "Rotherham", href: NAVY_MARBLE_ROTHERHAM_PAGE },
+  { src: `${NAVY_MARBLE_ROTHERHAM}/kitchen-wrap-navy-marble-rotherham-before-01.jpg`, alt: "The same kitchen before its wrap, with grey shaker doors, dark speckled worktops and a copper-toned splashback", caption: "Before: grey doors and dark worktops", projectLine: "How the kitchen looked before: grey doors, dark speckled worktops and a copper-toned splashback.", categories: ["kitchens"], town: "Rotherham", href: NAVY_MARBLE_ROTHERHAM_PAGE },
+];
+
 const earlierProjects: PortfolioPhoto[] = [
   // Navy wood-effect + white marble kitchen wrap — Doncaster
   { src: "/images/Kitchen-navy-marble-doncaster/navy-marble-kitchen-wrap-doncaster-after-01.jpeg", alt: "Navy wood-effect kitchen wrap Doncaster — full kitchen with white marble worktop after", caption: "Navy marble kitchen wrap, Doncaster", projectLine: "Navy wood-effect wrap with white marble high-gloss worktop, Doncaster", categories: ["kitchens"], town: "Doncaster" },
@@ -535,7 +547,7 @@ const earlierProjects: PortfolioPhoto[] = [
 ];
 
 /** Every portfolio photo, newest projects first */
-export const portfolioPhotos: PortfolioPhoto[] = [...decemberWeeklyProjects, ...recentProjects, ...earlierProjects];
+export const portfolioPhotos: PortfolioPhoto[] = [...lateDecemberProjects, ...decemberWeeklyProjects, ...recentProjects, ...earlierProjects];
 
 export const featuredPhotos = portfolioPhotos.filter((p) => p.featured);
 
