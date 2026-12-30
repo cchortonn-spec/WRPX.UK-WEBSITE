@@ -31,10 +31,16 @@ const seasonList = {
     startsOn: "2026-12-30",
     endsOn: "2027-01-02",
   },
-  /** "Now booking January" banner at the top of the header, gone on 1 Feb. */
+  /** "Now booking January" banner at the top of the header, until New Year's Eve. */
   january: {
     enabled: true,
     startsOn: "2026-12-20",
+    endsOn: "2027-01-01",
+  },
+  /** Same banner, saying "Now booking February". From 1 Jan, gone on 1 Feb. */
+  february: {
+    enabled: true,
+    startsOn: "2027-01-01",
     endsOn: "2027-02-01",
   },
 } satisfies Record<string, SeasonConfig>;
