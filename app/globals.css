@@ -2359,7 +2359,29 @@ a[href^="tel"]:hover {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: rgba(0, 0, 0, 0.2);
+  /* Darker bottom-left, behind the text, so it reads on pale worktops */
+  background:
+    radial-gradient(
+      ellipse 75% 85% at 15% 95%,
+      rgba(5, 5, 5, 0.8) 0%,
+      rgba(5, 5, 5, 0.62) 45%,
+      transparent 100%
+    ),
+    rgba(0, 0, 0, 0.15);
+}
+
+/* Phones: text spans the full width, so fade up from the bottom instead */
+@media (max-width: 767px) {
+  .immersive-hero-scrim {
+    background:
+      linear-gradient(
+        0deg,
+        rgba(5, 5, 5, 0.82) 0%,
+        rgba(5, 5, 5, 0.66) 45%,
+        transparent 75%
+      ),
+      rgba(0, 0, 0, 0.12);
+  }
 }
 
 .immersive-hero-content {
@@ -2469,7 +2491,8 @@ a[href^="tel"]:hover {
 
   .immersive-hero-image-mobile {
     display: block !important;
-    object-position: center 40%;
+    /* First number slides the photo sideways: 40% centres the navy kitchen's island */
+    object-position: 40% 40%;
   }
 
   .immersive-hero-content {

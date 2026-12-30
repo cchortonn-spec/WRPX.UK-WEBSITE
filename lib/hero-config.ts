@@ -10,13 +10,12 @@ import { siteConfig } from "./site-config";
 export const useImmersiveHero = true;
 
 /**
- * HERO PHOTO TEST SWITCH
- * - true  = testing the new darker open-plan kitchen + dining photo
- * - false = back to the original dark kitchen hero
- *
- * To revert, change this to false and save. Nothing else to touch.
+ * HERO PHOTO SWITCH: change the word in quotes and save. Nothing else to touch.
+ * - "navy"     = navy + marble kitchen, Rotherham (being tested)
+ * - "dining"   = open-plan cream kitchen + dining photo
+ * - "original" = original dark kitchen hero
  */
-export const useTestHeroPhoto = true;
+const heroPhoto: "navy" | "dining" | "original" = "navy";
 
 const originalHeroDesktop = {
   src: "/images/hero-immersive-kitchen-v2.jpg",
@@ -47,14 +46,24 @@ const testHeroMobile = {
   height: 576,
 } as const;
 
-export const immersiveHeroImage = useTestHeroPhoto
-  ? testHeroDesktop
-  : originalHeroDesktop;
+/** Same photo on computers and phones; phones crop in on the middle. */
+const navyHero = {
+  src: "/images/kitchen-wrap-navy-marble-rotherham/kitchen-wrap-navy-marble-rotherham-01.jpg",
+  alt: "Navy blue wrapped kitchen with marble-effect worktops and island in Rotherham",
+  width: 2000,
+  height: 1500,
+} as const;
+
+const heroPhotos = {
+  navy: { desktop: navyHero, mobile: navyHero },
+  dining: { desktop: testHeroDesktop, mobile: testHeroMobile },
+  original: { desktop: originalHeroDesktop, mobile: originalHeroMobile },
+} as const;
+
+export const immersiveHeroImage = heroPhotos[heroPhoto].desktop;
 
 /** Portrait crop for phones — used only below the md breakpoint. */
-export const immersiveHeroImageMobile = useTestHeroPhoto
-  ? testHeroMobile
-  : originalHeroMobile;
+export const immersiveHeroImageMobile = heroPhotos[heroPhoto].mobile;
 
 export const heroImages = {
   before: {
