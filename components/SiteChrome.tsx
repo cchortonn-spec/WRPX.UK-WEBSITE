@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import { StickyCtaBar } from "@/components/StickyCtaBar";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { ChristmasOverlay } from "@/components/ChristmasOverlay";
+import { NewYearOverlay } from "@/components/NewYearOverlay";
 import { CookieConsentBanner } from "@/components/CookieConsentBanner";
 import { ViewportFit } from "@/components/ViewportFit";
 
@@ -28,6 +29,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
       <StickyCtaBar />
       <WhatsAppFloat />
       <ChristmasOverlay />
+      <NewYearOverlay />
       <CookieConsentBanner />
     </>
   );

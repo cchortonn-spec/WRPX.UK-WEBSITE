@@ -19,10 +19,16 @@ type SeasonConfig = {
 };
 
 const seasonList = {
-  /** From 9 Nov through New Year's Day, gone on 2 Jan. */
+  /** Snow and coloured lights. From 9 Nov, replaced by New Year on 30 Dec. */
   christmas: {
     enabled: true,
     startsOn: "2026-11-09",
+    endsOn: "2026-12-30",
+  },
+  /** Fireworks and confetti. Gone on 2 Jan. */
+  newyear: {
+    enabled: true,
+    startsOn: "2026-12-30",
     endsOn: "2027-01-02",
   },
   /** "Now booking January" banner at the top of the header, gone on 1 Feb. */
